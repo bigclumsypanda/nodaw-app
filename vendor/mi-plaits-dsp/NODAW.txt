@@ -1,0 +1,31 @@
+Vendored copy of github.com/sourcebox/mi-plaits-dsp-rs at revision
+effe9864bb67d23aaf5724722ac1ce165d4e7c9f (MIT; see LICENSE.txt). The port is of
+Mutable Instruments Plaits by Emilie Gillet (MIT).
+
+Why vendored: release builds must not depend on a git remote.
+The crate is always built: the drum synth (`crates/dsp/src/drums`)
+plays its drum models directly; the `plaits` feature only gates the
+macro-oscillator instrument kind.
+
+Local changes (everything else is verbatim):
+- src/utils/random.rs: the process-wide random state is thread-local on native
+  targets (const-initialized, no allocation), so two Plaits instruments rendering
+  on different threads (live playback and an offline listen/export render) can
+  no longer interleave draws from one shared random stream. wasm32 is
+  single-threaded and keeps the atomic.
+- src/utils/random.rs: `state()` is public, so an instrument saves its own
+  stream after a call without advancing it (a save that draws a word would make
+  the output depend on how the stream is cut into blocks).
+- src/lib.rs: `extern crate std` on non-wasm targets for `thread_local!`.
+- Cargo.toml: dev-dependencies, examples and tests dropped.
+- src/fm/voice.rs: `Voice::render_scaled` takes the attack/decay and release
+  time scales directly; `render` derives them from Plaits' morph as before.
+  The six-operator instrument (`crates/dsp/src/dx`) plays patches at
+  their own envelope rates (1, 1).
+- src/fm/algorithms.rs: `Algorithms::is_feedback_source` reports the operator
+  the patch feedback applies to (the instrument's `character` control moves
+  that operator's level with the feedback).
+
+Six-operator voice banks: src/resources/sysex.rs holds the three banks of the
+Plaits firmware (same MIT license as the rest of the port). NoDAW does not
+expose them as sounds; users import their own banks.

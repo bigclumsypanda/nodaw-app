@@ -1,0 +1,23 @@
+// In `toParams`/`toArray` order; mirrors Rust `DEFAULT_ZZFX`.
+export const DEFAULT_ZZFX: readonly number[] = [
+  1,
+  0.05,
+  220,
+  0,
+  0,
+  0.1,
+  0,
+  1.5,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+];

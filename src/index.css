@@ -1,0 +1,536 @@
+/* Scans the frontend sources only; scanning the whole repository reloaded the dev app on every Rust edit. */
+@import "tailwindcss" source(".");
+@import "tw-animate-css";
+@import "tw-shimmer";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.975 0.003 285);
+  --foreground: oklch(0.2 0.015 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.015 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.015 285);
+  --primary: oklch(0.54 0.1 252);
+  --primary-foreground: oklch(0.99 0.005 250);
+  --secondary: oklch(0.945 0.006 285);
+  --secondary-foreground: oklch(0.25 0.02 285);
+  --muted: oklch(0.945 0.005 285);
+  --muted-foreground: oklch(0.5 0.015 285);
+  --accent: oklch(0.94 0.008 285);
+  --accent-foreground: oklch(0.25 0.02 285);
+  --destructive: oklch(0.55 0.23 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.52 0.13 155);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.55 0.14 285);
+  --warning-foreground: oklch(0.985 0 0);
+  --info: oklch(0.5 0.15 250);
+  --info-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.006 285);
+  --input: oklch(0.89 0.008 285);
+  --ring: oklch(0.64 0.09 252);
+  --chart-1: oklch(0.68 0.17 45);
+  --chart-2: oklch(0.65 0.13 185);
+  --chart-3: oklch(0.6 0.16 255);
+  --chart-4: oklch(0.6 0.2 300);
+  --chart-5: oklch(0.64 0.2 355);
+  --chart-6: oklch(0.62 0.15 150);
+  --chart-7: oklch(0.7 0.15 95);
+  --chart-8: oklch(0.62 0.13 220);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.955 0.005 285);
+  --sidebar-foreground: oklch(0.3 0.015 285);
+  --sidebar-primary: oklch(0.54 0.1 252);
+  --sidebar-primary-foreground: oklch(0.99 0.005 250);
+  --sidebar-accent: oklch(0.915 0.008 285);
+  --sidebar-accent-foreground: oklch(0.25 0.02 285);
+  --sidebar-border: oklch(0.9 0.006 285);
+  --sidebar-ring: oklch(0.64 0.09 252);
+  --lane: oklch(0.985 0.002 285);
+  --lane-grid: oklch(0.92 0.005 285);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.165 0.008 285);
+  --foreground: oklch(0.96 0.005 285);
+  --card: oklch(0.2 0.01 285);
+  --card-foreground: oklch(0.96 0.005 285);
+  --popover: oklch(0.225 0.012 285);
+  --popover-foreground: oklch(0.96 0.005 285);
+  --primary: oklch(0.73 0.085 248);
+  --primary-foreground: oklch(0.18 0.03 252);
+  --secondary: oklch(0.26 0.012 285);
+  --secondary-foreground: oklch(0.96 0.005 285);
+  --muted: oklch(0.255 0.01 285);
+  --muted-foreground: oklch(0.7 0.015 285);
+  --accent: oklch(0.29 0.012 285);
+  --accent-foreground: oklch(0.97 0.005 285);
+  --destructive: oklch(0.68 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.74 0.14 155);
+  --success-foreground: oklch(0.15 0.03 155);
+  --warning: oklch(0.8 0.13 75);
+  --warning-foreground: oklch(0.2 0.04 75);
+  --info: oklch(0.74 0.13 245);
+  --info-foreground: oklch(0.15 0.03 245);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.66 0.08 248);
+  --chart-1: oklch(0.74 0.15 50);
+  --chart-2: oklch(0.74 0.12 185);
+  --chart-3: oklch(0.7 0.14 255);
+  --chart-4: oklch(0.7 0.17 300);
+  --chart-5: oklch(0.72 0.17 355);
+  --chart-6: oklch(0.74 0.14 150);
+  --chart-7: oklch(0.8 0.14 95);
+  --chart-8: oklch(0.74 0.12 220);
+  --sidebar: oklch(0.145 0.008 285);
+  --sidebar-foreground: oklch(0.82 0.01 285);
+  --sidebar-primary: oklch(0.73 0.085 248);
+  --sidebar-primary-foreground: oklch(0.18 0.03 252);
+  --sidebar-accent: oklch(0.25 0.012 285);
+  --sidebar-accent-foreground: oklch(0.97 0.005 285);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.66 0.08 248);
+  --lane: oklch(0.185 0.009 285);
+  --lane-grid: oklch(1 0 0 / 6%);
+}
+
+@theme inline {
+  --font-sans:
+    "Geist Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Noto Color Emoji";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-lane: var(--lane);
+  --color-lane-grid: var(--lane-grid);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+  }
+  @keyframes collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* The native window is transparent, so html/body stay unpainted; on Windows the OS draws border and corners. */
+  html {
+    background-color: transparent;
+    /* overflow hidden: dvh lags the native maximize by a frame, which painted a whole-window scrollbar. */
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: pan-x pan-y;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply text-foreground;
+
+    background-color: transparent;
+    overscroll-behavior: none;
+  }
+  #root {
+    background-color: var(--background);
+  }
+  html.windowed:not([data-platform="windows"]) #root {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  html.windowed:not([data-platform="windows"]) #root::after {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+    border-radius: 12px;
+    content: "";
+    pointer-events: none;
+  }
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable="false"]),
+  .nodaw-selectable,
+  .nodaw-selectable * {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  /* Tailwind v4 leaves buttons on the arrow cursor; this rule gives every clickable element and role the hand. */
+  button:not(:disabled),
+  a[href],
+  summary,
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"], [data-disabled]),
+  [role="switch"]:not(:disabled, [data-disabled]),
+  [role="checkbox"]:not(:disabled, [data-disabled]),
+  [role="radio"]:not(:disabled, [data-disabled]),
+  [role="combobox"]:not(:disabled, [data-disabled]),
+  [role="menuitem"]:not([data-disabled]),
+  [role="menuitemcheckbox"]:not([data-disabled]),
+  [role="menuitemradio"]:not([data-disabled]),
+  [role="option"]:not([data-disabled], [aria-disabled="true"]),
+  label:has(
+    button:not(:disabled),
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled)
+  ) {
+    cursor: pointer;
+  }
+}
+
+/* WebKit recomputes the cursor per element entered, so a shield covers the window; the rule must beat the library's !important. */
+.nodaw-drag-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: none;
+  cursor: none;
+}
+
+html:has([data-separator="active"], [data-drag-active]) .nodaw-drag-shield {
+  display: block;
+}
+
+html:has([data-separator="active"], [data-drag-active]) *,
+html:has([data-separator="active"], [data-drag-active]) *:hover {
+  cursor: none !important;
+}
+
+/* Unlayered so it wins over the utilities it remaps. */
+.nodaw-workspace-page :is(.text-xs, .md\:text-xs) {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+.nodaw-workspace-page .text-\[11px\] {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+.nodaw-workspace-page .text-\[10px\] {
+  font-size: 11px;
+}
+.nodaw-workspace-card > section {
+  gap: 0.875rem;
+  padding: 1.25rem 1.5rem;
+}
+
+/* Never set scrollbar-width/color: Chromium then ignores ::-webkit-scrollbar; WebKit keeps native overlay bars. */
+@layer base {
+  html[data-scrollbars="thin"] *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html[data-scrollbars="thin"] *::-webkit-scrollbar-button {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+
+  html[data-scrollbars="thin"] *::-webkit-scrollbar-track,
+  html[data-scrollbars="thin"] *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  html[data-scrollbars="thin"] *::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent);
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 9999px;
+  }
+
+  html[data-scrollbars="thin"] *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+  }
+}
+
+@property --nodaw-composer-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.nodaw-composer[data-running="true"] {
+  animation: nodaw-composer-breathe 2.4s ease-in-out infinite;
+}
+
+.nodaw-composer[data-running="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--nodaw-composer-angle),
+    transparent 0turn,
+    color-mix(in oklch, var(--foreground) 75%, transparent) 0.1turn,
+    transparent 0.25turn,
+    transparent 0.5turn,
+    color-mix(in oklch, var(--foreground) 35%, transparent) 0.6turn,
+    transparent 0.75turn
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: nodaw-composer-orbit 2.4s linear infinite;
+}
+
+@keyframes nodaw-composer-orbit {
+  to {
+    --nodaw-composer-angle: 1turn;
+  }
+}
+
+@keyframes nodaw-composer-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 0 0 1px transparent,
+      0 0 14px -6px color-mix(in oklch, var(--foreground) 25%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 0 0 1px color-mix(in oklch, var(--foreground) 6%, transparent),
+      0 0 28px -2px color-mix(in oklch, var(--foreground) 32%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+   ---break---
+   */
+
+@custom-variant data-open (&:where([data-state="open"], [data-open]:not([data-open="false"])));
+
+/*
+   ---break---
+   */
+
+@custom-variant data-closed (&:where([data-state="closed"], [data-closed]:not([data-closed="false"])));
+
+.nodaw-frozen-clip {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklch, var(--foreground) 9%, transparent) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+/* From @assistant-ui/react-markdown dot.css (MIT); first selector un-:where()d, as WebKit restyled every node on :empty. */
+@keyframes aui-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.aui-md[data-status="running"]:empty::after,
+:where(.aui-md[data-status="running"]) > :where(:not(ol):not(ul):not(pre)):last-child::after,
+:where(.aui-md[data-status="running"]) > pre:last-child code::after,
+:where(.aui-md[data-status="running"])
+  > :where(:is(ol, ul):last-child)
+  > :where(li:last-child:not(:has(* > li)))::after,
+:where(.aui-md[data-status="running"])
+  > :where(:is(ol, ul):last-child)
+  > :where(li:last-child)
+  > :where(:is(ol, ul):last-child)
+  > :where(li:last-child:not(:has(* > li)))::after,
+:where(.aui-md[data-status="running"])
+  > :where(:is(ol, ul):last-child)
+  > :where(li:last-child)
+  > :where(:is(ol, ul):last-child)
+  > :where(li:last-child)
+  > :where(:is(ol, ul):last-child)
+  > :where(li:last-child)::after {
+  animation: aui-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  font-family:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  --aui-content: "\25cf";
+  content: var(--aui-content);
+  margin-left: 0.25rem;
+  margin-right: 0.25rem;
+}
+
+.nodaw-progress-sweep {
+  animation: nodaw-progress-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes nodaw-progress-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nodaw-progress-sweep {
+    animation: none;
+    transform: translateX(75%);
+  }
+}
+
+.nodaw-grow-x {
+  transform-origin: left center;
+  animation: nodaw-grow-x 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nodaw-grow-y {
+  animation: nodaw-grow-y 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nodaw-ripple {
+  opacity: 0;
+  animation: nodaw-ripple 0.9s ease-out forwards;
+}
+
+@keyframes nodaw-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes nodaw-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes nodaw-ripple {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+[data-tip-pulse] {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  animation: nodaw-tip-pulse 2s ease-in-out infinite;
+}
+
+[data-tip-highlight] {
+  outline: 2px solid color-mix(in oklab, var(--primary) 70%, transparent);
+  outline-offset: 2px;
+  animation: nodaw-tip-in 0.3s ease-out both;
+}
+
+[data-tip-highlight="out"] {
+  animation: nodaw-tip-out 0.4s ease-in both;
+}
+
+@keyframes nodaw-tip-pulse {
+  0%,
+  100% {
+    outline-color: color-mix(in oklab, var(--primary) 85%, transparent);
+  }
+  50% {
+    outline-color: color-mix(in oklab, var(--primary) 20%, transparent);
+  }
+}
+
+@keyframes nodaw-tip-in {
+  from {
+    outline-color: transparent;
+  }
+}
+
+@keyframes nodaw-tip-out {
+  to {
+    outline-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tip-pulse],
+  [data-tip-highlight],
+  [data-tip-highlight="out"] {
+    animation: none;
+  }
+}

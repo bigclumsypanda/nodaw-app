@@ -1,0 +1,7190 @@
+{
+  "cases": [
+    {
+      "id": "brightness-bass-dark",
+      "control": "brightness",
+      "value": 0,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "wavetable",
+              "gainDb": -2.2,
+              "params": {
+                "table": 7,
+                "position": 0,
+                "morphLfoRateHz": 0.45,
+                "morphLfoAmount": 0.12,
+                "level": 0.9,
+                "voices": 6,
+                "transposeSemitones": 0,
+                "fineCents": 0,
+                "ampEnv": {
+                  "attackS": 0.002,
+                  "decayS": 0.8,
+                  "sustain": 0.35,
+                  "releaseS": 0.5
+                },
+                "velocityAmp": 0.7,
+                "glideS": 0
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 2,
+                  "lowHz": 120,
+                  "midGainDb": 0,
+                  "midHz": 1000,
+                  "midQ": 1,
+                  "highGainDb": -6,
+                  "highHz": 3000
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "7e6f092e31bba710"
+      }
+    },
+    {
+      "id": "brightness-bass-baseline",
+      "control": "brightness",
+      "value": null,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "wavetable",
+              "gainDb": -2.2,
+              "params": {
+                "table": 7,
+                "position": 0,
+                "morphLfoRateHz": 0.45,
+                "morphLfoAmount": 0.12,
+                "level": 0.9,
+                "voices": 6,
+                "transposeSemitones": 0,
+                "fineCents": 0,
+                "ampEnv": {
+                  "attackS": 0.002,
+                  "decayS": 0.8,
+                  "sustain": 0.35,
+                  "releaseS": 0.5
+                },
+                "velocityAmp": 0.7,
+                "glideS": 0
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "56ecbd3e31bba710"
+      }
+    },
+    {
+      "id": "brightness-bass-bright",
+      "control": "brightness",
+      "value": 1,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "wavetable",
+              "gainDb": -2.2,
+              "params": {
+                "table": 7,
+                "position": 0,
+                "morphLfoRateHz": 0.45,
+                "morphLfoAmount": 0.12,
+                "level": 0.9,
+                "voices": 6,
+                "transposeSemitones": 0,
+                "fineCents": 0,
+                "ampEnv": {
+                  "attackS": 0.002,
+                  "decayS": 0.8,
+                  "sustain": 0.35,
+                  "releaseS": 0.5
+                },
+                "velocityAmp": 0.7,
+                "glideS": 0
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": -2,
+                  "lowHz": 120,
+                  "midGainDb": 0,
+                  "midHz": 1000,
+                  "midQ": 1,
+                  "highGainDb": 6,
+                  "highHz": 3000
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "b385b3c031bba710"
+      }
+    },
+    {
+      "id": "brightness-drums-dark",
+      "control": "brightness",
+      "value": 0,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 2,
+                  "lowHz": 120,
+                  "midGainDb": 0,
+                  "midHz": 1000,
+                  "midQ": 1,
+                  "highGainDb": -6,
+                  "highHz": 3000
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "d88431a416a5da90"
+      }
+    },
+    {
+      "id": "brightness-drums-bright",
+      "control": "brightness",
+      "value": 1,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": -2,
+                  "lowHz": 120,
+                  "midGainDb": 0,
+                  "midHz": 1000,
+                  "midQ": 1,
+                  "highGainDb": 6,
+                  "highHz": 3000
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "eab4d5fa16a5da90"
+      }
+    },
+    {
+      "id": "punch-drums-off",
+      "control": "punch",
+      "value": 0,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "554cf18416a5da90"
+      }
+    },
+    {
+      "id": "punch-drums-on",
+      "control": "punch",
+      "value": 1,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "transient",
+                "params": {
+                  "attack": 1,
+                  "sustain": -0.2,
+                  "outputDb": 0
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42,
+              "velocity": 64,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 657730083,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 640952464,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758395797,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 741618178,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 724840559,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 708062940,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 825506273,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808728654,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 792098130,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 808875749,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 758542892,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42,
+              "velocity": 58,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 775320511,
+              "pitch": 42
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "b1630bd216a5da90"
+      }
+    },
+    {
+      "id": "punch-pad-off",
+      "control": "punch",
+      "value": 0,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": 9.3,
+              "params": {
+                "osc1": {
+                  "waveform": "saw",
+                  "level": 0.5,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0.4,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 9,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0.15,
+                "noiseLevel": 0,
+                "unison": 3,
+                "detuneCents": 14,
+                "spread": 0.8,
+                "filter": {
+                  "cutoffHz": 1100,
+                  "resonance": 1,
+                  "envAmount": 0.35,
+                  "envOctaves": 2,
+                  "keyTrack": 0.4
+                },
+                "filterEnv": {
+                  "attackS": 0.6,
+                  "decayS": 0.8,
+                  "sustain": 0.6,
+                  "releaseS": 0.9
+                },
+                "ampEnv": {
+                  "attackS": 0.5,
+                  "decayS": 0.6,
+                  "sustain": 0.85,
+                  "releaseS": 1.1
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 0.45,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0.25
+                },
+                "glideS": 0,
+                "mono": false,
+                "legato": false,
+                "velocityAmp": 0.6,
+                "velocityFilter": 0.3
+              }
+            },
+            "gainDb": -7.4,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [
+              {
+                "bus": "fx",
+                "gainDb": -12
+              }
+            ],
+            "inserts": [
+              {
+                "kind": "chorus",
+                "params": {
+                  "voices": 3,
+                  "rateHz": 0.35,
+                  "depthMs": 5.95,
+                  "spread": 0.9,
+                  "mix": 0.35
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "ToTape9",
+                  "values": {
+                    "input": 0.5,
+                    "flutter": 0.12,
+                    "flutspd": 0.25
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "Tube2",
+                  "values": {
+                    "input": 0.5,
+                    "tube": 0.149
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "hpf",
+                "params": {
+                  "cutoffHz": 65,
+                  "resonance": 0.71
+                }
+              },
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 0,
+                  "lowHz": 120,
+                  "midGainDb": -2,
+                  "midHz": 350,
+                  "midQ": 0.9,
+                  "highGainDb": 0,
+                  "highHz": 8000
+                }
+              },
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2,
+                  "attackMs": 20,
+                  "releaseMs": 200,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 68,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52,
+              "velocity": 69,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 70,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48,
+              "velocity": 61,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "0f349ef85b5ab4f0"
+      }
+    },
+    {
+      "id": "punch-pad-on",
+      "control": "punch",
+      "value": 1,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": 9.3,
+              "params": {
+                "osc1": {
+                  "waveform": "saw",
+                  "level": 0.5,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0.4,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 9,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0.15,
+                "noiseLevel": 0,
+                "unison": 3,
+                "detuneCents": 14,
+                "spread": 0.8,
+                "filter": {
+                  "cutoffHz": 1100,
+                  "resonance": 1,
+                  "envAmount": 0.35,
+                  "envOctaves": 2,
+                  "keyTrack": 0.4
+                },
+                "filterEnv": {
+                  "attackS": 0.6,
+                  "decayS": 0.8,
+                  "sustain": 0.6,
+                  "releaseS": 0.9
+                },
+                "ampEnv": {
+                  "attackS": 0.5,
+                  "decayS": 0.6,
+                  "sustain": 0.85,
+                  "releaseS": 1.1
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 0.45,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0.25
+                },
+                "glideS": 0,
+                "mono": false,
+                "legato": false,
+                "velocityAmp": 0.6,
+                "velocityFilter": 0.3
+              }
+            },
+            "gainDb": -7.4,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [
+              {
+                "bus": "fx",
+                "gainDb": -12
+              }
+            ],
+            "inserts": [
+              {
+                "kind": "chorus",
+                "params": {
+                  "voices": 3,
+                  "rateHz": 0.35,
+                  "depthMs": 5.95,
+                  "spread": 0.9,
+                  "mix": 0.35
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "ToTape9",
+                  "values": {
+                    "input": 0.5,
+                    "flutter": 0.12,
+                    "flutspd": 0.25
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "Tube2",
+                  "values": {
+                    "input": 0.5,
+                    "tube": 0.149
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "hpf",
+                "params": {
+                  "cutoffHz": 65,
+                  "resonance": 0.71
+                }
+              },
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 0,
+                  "lowHz": 120,
+                  "midGainDb": -2,
+                  "midHz": 350,
+                  "midQ": 0.9,
+                  "highGainDb": 0,
+                  "highHz": 8000
+                }
+              },
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2,
+                  "attackMs": 20,
+                  "releaseMs": 200,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "transient",
+                "params": {
+                  "attack": 1,
+                  "sustain": -0.2,
+                  "outputDb": 0
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 68,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52,
+              "velocity": 69,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 70,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48,
+              "velocity": 61,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "3d85e5dc5b5ab4f0"
+      }
+    },
+    {
+      "id": "width-pad-off",
+      "control": "width",
+      "value": 0,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": 9.3,
+              "params": {
+                "osc1": {
+                  "waveform": "saw",
+                  "level": 0.5,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0.4,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 9,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0.15,
+                "noiseLevel": 0,
+                "unison": 3,
+                "detuneCents": 14,
+                "spread": 0.8,
+                "filter": {
+                  "cutoffHz": 1100,
+                  "resonance": 1,
+                  "envAmount": 0.35,
+                  "envOctaves": 2,
+                  "keyTrack": 0.4
+                },
+                "filterEnv": {
+                  "attackS": 0.6,
+                  "decayS": 0.8,
+                  "sustain": 0.6,
+                  "releaseS": 0.9
+                },
+                "ampEnv": {
+                  "attackS": 0.5,
+                  "decayS": 0.6,
+                  "sustain": 0.85,
+                  "releaseS": 1.1
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 0.45,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0.25
+                },
+                "glideS": 0,
+                "mono": false,
+                "legato": false,
+                "velocityAmp": 0.6,
+                "velocityFilter": 0.3
+              }
+            },
+            "gainDb": -7.4,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [
+              {
+                "bus": "fx",
+                "gainDb": -12
+              }
+            ],
+            "inserts": [
+              {
+                "kind": "chorus",
+                "params": {
+                  "voices": 3,
+                  "rateHz": 0.35,
+                  "depthMs": 5.95,
+                  "spread": 0.9,
+                  "mix": 0.35
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "ToTape9",
+                  "values": {
+                    "input": 0.5,
+                    "flutter": 0.12,
+                    "flutspd": 0.25
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "Tube2",
+                  "values": {
+                    "input": 0.5,
+                    "tube": 0.149
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "hpf",
+                "params": {
+                  "cutoffHz": 65,
+                  "resonance": 0.71
+                }
+              },
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 0,
+                  "lowHz": 120,
+                  "midGainDb": -2,
+                  "midHz": 350,
+                  "midQ": 0.9,
+                  "highGainDb": 0,
+                  "highHz": 8000
+                }
+              },
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2,
+                  "attackMs": 20,
+                  "releaseMs": 200,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 68,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52,
+              "velocity": 69,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 70,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48,
+              "velocity": 61,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "0f349ef85b5ab4f0"
+      }
+    },
+    {
+      "id": "width-pad-on",
+      "control": "width",
+      "value": 1,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": 9.3,
+              "params": {
+                "osc1": {
+                  "waveform": "saw",
+                  "level": 0.5,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0.4,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 9,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0.15,
+                "noiseLevel": 0,
+                "unison": 3,
+                "detuneCents": 14,
+                "spread": 0.8,
+                "filter": {
+                  "cutoffHz": 1100,
+                  "resonance": 1,
+                  "envAmount": 0.35,
+                  "envOctaves": 2,
+                  "keyTrack": 0.4
+                },
+                "filterEnv": {
+                  "attackS": 0.6,
+                  "decayS": 0.8,
+                  "sustain": 0.6,
+                  "releaseS": 0.9
+                },
+                "ampEnv": {
+                  "attackS": 0.5,
+                  "decayS": 0.6,
+                  "sustain": 0.85,
+                  "releaseS": 1.1
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 0.45,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0.25
+                },
+                "glideS": 0,
+                "mono": false,
+                "legato": false,
+                "velocityAmp": 0.6,
+                "velocityFilter": 0.3
+              }
+            },
+            "gainDb": -4.4,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [
+              {
+                "bus": "fx",
+                "gainDb": -12
+              }
+            ],
+            "inserts": [
+              {
+                "kind": "chorus",
+                "params": {
+                  "voices": 3,
+                  "rateHz": 0.35,
+                  "depthMs": 5.95,
+                  "spread": 0.9,
+                  "mix": 0.35
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "ToTape9",
+                  "values": {
+                    "input": 0.5,
+                    "flutter": 0.12,
+                    "flutspd": 0.25
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "airwindows",
+                "params": {
+                  "algorithm": "Tube2",
+                  "values": {
+                    "input": 0.5,
+                    "tube": 0.149
+                  },
+                  "mix": 1
+                }
+              },
+              {
+                "kind": "hpf",
+                "params": {
+                  "cutoffHz": 65,
+                  "resonance": 0.71
+                }
+              },
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 0,
+                  "lowHz": 120,
+                  "midGainDb": -2,
+                  "midHz": 350,
+                  "midQ": 0.9,
+                  "highGainDb": 0,
+                  "highHz": 8000
+                }
+              },
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2,
+                  "attackMs": 20,
+                  "releaseMs": 200,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "chorus",
+                "params": {
+                  "voices": 3,
+                  "rateHz": 0.5,
+                  "depthMs": 9,
+                  "spread": 1,
+                  "mix": 0.35
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 68,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52,
+              "velocity": 69,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 70,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48,
+              "velocity": 84,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 86,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55,
+              "velocity": 87,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2333792776,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48,
+              "velocity": 61,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52,
+              "velocity": 62,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55,
+              "velocity": 63,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2350570395,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 691285321,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 196800,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 674507702,
+              "pitch": 55
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "989485a25b5ab4f0"
+      }
+    },
+    {
+      "id": "drive-bass-off",
+      "control": "drive",
+      "value": 0,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": 4.2,
+              "params": {
+                "osc1": {
+                  "waveform": "saw",
+                  "level": 0.9,
+                  "octave": -1,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0,
+                "noiseLevel": 0,
+                "unison": 1,
+                "detuneCents": 8,
+                "spread": 0,
+                "filter": {
+                  "cutoffHz": 220,
+                  "resonance": 5.5,
+                  "envAmount": 1,
+                  "envOctaves": 4.2,
+                  "keyTrack": 0.3
+                },
+                "filterEnv": {
+                  "attackS": 0.001,
+                  "decayS": 0.28,
+                  "sustain": 0,
+                  "releaseS": 0.15
+                },
+                "ampEnv": {
+                  "attackS": 0.002,
+                  "decayS": 0.3,
+                  "sustain": 0.6,
+                  "releaseS": 0.12
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 4.5,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0
+                },
+                "glideS": 0.08,
+                "mono": true,
+                "legato": true,
+                "velocityAmp": 0.5,
+                "velocityFilter": 0.7
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "d34a38cc31bba710"
+      }
+    },
+    {
+      "id": "drive-bass-on",
+      "control": "drive",
+      "value": 1,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 192000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "t",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": 4.2,
+              "params": {
+                "osc1": {
+                  "waveform": "saw",
+                  "level": 0.9,
+                  "octave": -1,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0,
+                "noiseLevel": 0,
+                "unison": 1,
+                "detuneCents": 8,
+                "spread": 0,
+                "filter": {
+                  "cutoffHz": 220,
+                  "resonance": 5.5,
+                  "envAmount": 1,
+                  "envOctaves": 4.2,
+                  "keyTrack": 0.3
+                },
+                "filterEnv": {
+                  "attackS": 0.001,
+                  "decayS": 0.28,
+                  "sustain": 0,
+                  "releaseS": 0.15
+                },
+                "ampEnv": {
+                  "attackS": 0.002,
+                  "decayS": 0.3,
+                  "sustain": 0.6,
+                  "releaseS": 0.12
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 4.5,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0
+                },
+                "glideS": 0.08,
+                "mono": true,
+                "legato": true,
+                "velocityAmp": 0.5,
+                "velocityFilter": 0.7
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "saturation",
+                "params": {
+                  "driveDb": 18,
+                  "tone": 0,
+                  "mix": 1
+                }
+              }
+            ]
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2233127062,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2249904681,
+              "pitch": 52
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2266682300,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2283459919,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2300237538,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "t",
+              "id": 2317015157,
+              "pitch": 52
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "be4887ec31bba710"
+      }
+    }
+  ]
+}

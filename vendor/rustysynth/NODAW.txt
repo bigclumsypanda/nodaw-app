@@ -1,0 +1,43 @@
+Vendored copy of the rustysynth 1.3.7 crate (github.com/sinshu/rustysynth,
+crates.io source, git 4a778db849dfe0798c7afb1bd3c6882a5d2baa61; MIT, see
+LICENSE.txt). RustySynth is a Rust port of MeltySynth by Nobuaki Tanaka.
+
+Why vendored: the General MIDI tier plays MuseScore_General.sf2,
+which programs its velocity response (filter, envelopes, attenuation) with
+SoundFont modulators. Upstream discards the pmod/imod chunks, which left the
+pianos 25-35 dB too quiet and filtered to ~300 Hz. Native and wasm32 renders
+must also be bit-identical, which std float functions do not guarantee.
+
+Local changes (everything else is verbatim):
+- src/modulator.rs (new): SoundFont 2.04 modulators. Sources known at note-on
+  (none, velocity, key; linear/concave/convex/switch, unipolar/bipolar, both
+  directions, absolute transform) are evaluated once per voice. Controller,
+  pressure, pitch-wheel and linked modulators are not evaluated: the
+  synthesizer's built-in channel handling covers the standard controllers.
+  The two default modulators the player applies itself (velocity to
+  attenuation, velocity to filter cutoff) apply unless a bank overrides them.
+- src/soundfont_parameters.rs, src/zone.rs: pmod/imod are parsed into zones
+  instead of discarded; out-of-range modulator lists are rejected.
+- src/instrument_region.rs, src/preset_region.rs: zone modulators merged per
+  section 9.5 (local replaces identical global; instrument level starts from
+  the defaults; preset modulators add to the instrument's).
+- src/region_pair.rs: per-note modulator sums added to the generators;
+  attenuation from modulators is kept apart (not scaled by 0.4); the filter Q
+  is clamped to the specified 0..960 cB (a negative modulated Q made the
+  resonance formula unstable).
+- src/voice.rs: the velocity curve comes from the modulators; the default one
+  equals the former built-in 40*log10(velocity/127) dB.
+- src/error.rs: `InvalidModulatorList`.
+- src/lib.rs: `mod modulator`; src/synthesizer.rs: note-on passes key and
+  velocity to the region pair.
+- src/soundfont_math.rs, src/bi_quad_filter.rs, src/oscillator.rs,
+  src/voice.rs, src/chorus.rs: `libm` instead of std float functions.
+- Cargo.toml: `libm` dependency; LICENSE.txt added from the upstream repository
+  (the crates.io package does not ship it).
+
+Measured against FluidSynth on all 136 GM instruments NoDAW exposes (C4, or
+D2 snare for kits, velocity 100 and 50): spectral tilt above 1.5 kHz within
+3 dB except Whistle (+14 dB), Drawbar Organ (+4.5 dB), FX 1 Rain (-3..-6 dB)
+and FX 2 Soundtrack (-4 dB at velocity 50). Levels differ by a constant
+(master volume) plus a few dB per program, which the pack's measured gainDb
+absorbs.

@@ -1,0 +1,35 @@
+Airwindows algorithms for NoDAW
+
+Source:    https://github.com/baconpaul/airwin2rack (Airwin Consolidated)
+Commit:    9b871163678d26bde17c7d258b14d37187f942a3
+Archive:   https://codeload.github.com/baconpaul/airwin2rack/tar.gz/9b871163678d26bde17c7d258b14d37187f942a3
+           sha256 f8c21e8031ed47ffeb39aab5e8650a5b961b896568e3426779991046f579219e
+Upstream:  https://github.com/airwindows/airwindows (submodule libs/airwindows at e718c9bcfcdd736deeddb08bffe6bce2aa8e0eea)
+Licenses:  MIT. LICENSE.md (Paul Walker, the consolidated adaptation) and
+           LICENSE-airwindows.txt (Chris Johnson, the algorithms).
+
+Vendored files (unchanged copies):
+  src/airwin_consolidated_base.h, src/airwin_consolidated_base.cpp
+  src/autogen_airwin/<Name>.h, <Name>.cpp, <Name>Proc.cpp for
+    ToTape9, Tube2, Galactic3, FireAmp, Cabs2 and
+    Verbity2, kCathedral5, kPlate140 (reverb spaces) and
+    GrindAmp, LeadAmp, BassAmp, Vibrato (instrument chains) and
+    Channel9 (console color of the master glue)
+
+Not vendored: the registry (AirwinRegistry.*, which embeds the docs through
+CMakeRC and registers all ~500 algorithms), the Rack/JUCE/CLAP front ends and
+every other algorithm. An algorithm is added by copying its three files,
+listing it in build.rs and native/nodaw_aw_shim.cpp, and adding it to the
+curated table in crates/dsp/src/fx/airwindows.rs, each addition justified by
+listening.
+
+Local changes: none in the vendored files. The build forces
+native/nodaw_aw_prelude.h into every vendored translation unit, which maps
+the algorithms' rand() seeding to a deterministic per-instance generator, and
+refuses sources that call malloc/calloc/realloc/free directly.
+
+Rule for additions: reset restores a byte image taken right after
+construction, so an algorithm's state must live inside the object. Containers
+(the `_canDo` set) are allowed only if they are never changed after
+construction. tests/airwindows.rs iterates every curated algorithm, so an
+algorithm with heap state fails "reset equals a fresh render".

@@ -1,0 +1,8 @@
+# Sound effects
+
+## The sound effect library
+
+- Sound effects (rail → Effects, `SoundEffectsPage`; `src/Application/SoundEffects`): The user's sound effects are a library every project shares (SQLite `sound_effects`, `SoundEffectLibrary`; a generated effect's samples in `<app data>/sound-effects/` through `sound_effects.keep_sample`/`load_sample`/`prune_samples`): an effect is a synthesis recipe with seeded variants (`sfx/<name>@<seed>:<n>`) or the clips the AI model generated (`sfx/<name>-<n>`, one variant each).
+- `make_sfx` and `write_sfx` keep what they make there too (`AgentSoundEffects`), `find_sounds role=fx` lists the library and the open project's own effects (`SoundEffectCandidates`, tier `user`), and `set_sound` copies a library effect into the project (`SoundEffectProjectCopy`) before a track plays it.
+- The page makes an effect from a description with the installed model (`SoundEffectGenerator`; where the model is missing or off it installs or turns it on in place), lists the library and the project's own effects the library lacks (`ProjectSoundEffects`: generated clips grouped by prompt, recipes that make one-shots; Keep in library) and the ready-made ones (built-in `sfx/<id>` and the installed packs' recordings): each card auditions its variants through the engine (`SoundEffectPlans`), adds one to the song as a new `fx` track that hits once at the start of the first section (`SoundEffectSongPlacer`, one Undo step), mentions it in the chat (`:sound[…]`, read as `@sound:<ref>`), exports every variant as WAVs (`SoundEffectExporter`) and deletes a library effect.
+- Recipes never show in the UI: the assistant edits them.

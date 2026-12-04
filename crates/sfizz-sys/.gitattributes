@@ -1,0 +1,2 @@
+# CMake rewrites this file on every configure, with CRLF on Windows.
+vendor/sfizz/src/sfizz/Config.h text eol=lf

@@ -1,0 +1,22 @@
+# Chiptune game loop: square lead, fast arpeggio, pulse bass, a sampled electro kit and a recorded power-up one-shot into B.
+song tempo=150 key=C:major meter=4/4 seed=55 gen=1 feel=off
+form A:8 B:8
+chords A: I | vi | IV | V
+chords B: IV | V | iii | vi
+track drums sound=sfz/sonic-pi-kits/electro role=drums
+track bass sound=synth/pluck-bass role=bass
+track arp sound=synth/pluck-arp role=arp
+track lead sound=synth/square-lead role=lead
+track fx sound=sfx/lib/retro/power-up-3 role=fx
+drums A,B "k . s . k k s . | k . s . k . s s" hats="x*8" humanize=0.05
+bass A,B line oct=-1 "c1 c1' c1 c1' c3 c1' c1 c1'"
+arp A,B arp rate=1/16 direction=up range=2 vel=64
+fx B line "1 . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . ."
+lead A melody vel=90 humanize=0.05 "1 3 5 1' 7 5 3 5 | 6 - 5 - 3 - - . | 4 6 1' 6 5 4 3 2 | 2 - 5, - 7, - . ."
+lead B melody vel=94 humanize=0.05 "6 - 5 4 5 - 1' - | 7 - 6 5 6 - 2' - | 3' - 2' 1' 7 5 3 5 | 6 - - - 6 . . ."
+macro drums.energy = gen.density range=0.4..1 default=0.8
+macro bass.decay = sound.decay range=0.05..1 default=0.3
+macro arp.decay = sound.decay range=0.05..1 default=0.25
+macro lead.level = sound.level range=-12..6 default=0
+macro lead.motion = sound.motion range=0..1 default=0.3
+master target=game profile=game-chiptune

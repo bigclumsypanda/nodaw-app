@@ -1,0 +1,83 @@
+{
+  "//": "Explicit, individually-justified exceptions to the check-module-size.mjs thresholds. `entries` covers the 700-line module cap (raised from 400 when the house style moved to Allman braces + blank-line-separated blocks, which adds roughly half again to a cohesive module's line count). `classEntries` covers the skill's 250-line per-class guideline. Every entry needs a real reason tied to the file's actual coupling, not a blanket grant. An entry that stops being true (the file/class shrinks under the cap, or gets split) must be deleted; the checker fails the build if a stale entry no longer matches an oversized module/class.",
+  "entries": [
+    {
+      "path": "src/Views/Layouts/AppShell.tsx",
+      "maxLines": 790,
+      "reason": "The composition surface of the window: every service the shell, the studio, Files and the assistant share is created and provided here once (the tips provider around the tree, which hears the assistant's edits and opens Settings from a tip's gear; it hands the assistant's open questions and the playback session to the chat panel and opens a folded assistant column when it asks; the song metadata provider around the tree, whose song and album dialogs and cover thumbnails the Songs page, the song switcher and the songs export share; it adds the take clips context and passes the clip store to playback, Files and the agents; the amp and cabinet library context; the Studio setup provider around the tree; it hands the session's render-ahead to the plugin editors, which keep a track live while its window is open, and the open project's id to playback, which counts that project's share of the prepared tracks on disk; the songs export provider, whose one dialog the Songs page and the transport open; the assistant's file services and their context for Settings; the sound effect library the Effects page and the agents share, and the page's place in the rail); the wiring itself already lives in hooks, and what remains is the provider tree and the props of the rail's pages. The project opening overlay (useProjectOpening) names the project while its file opens and until its first song is loaded, so the shell's open paths pass the project name to it, and it hears the plugin host start the song's plugins (their progress). It also hands the session's render-ahead store to the opening overlay, which waits for a newly opened song's heavy tracks to be prepared. The song workspace also receives the bridge as the app memory source of its status bar, and the shell keeps the providers' discovered model lists current (usePiModelListFreshness).",
+      "owner": "maintainers"
+    }
+  ],
+  "classEntries": [
+    {
+      "path": "src/Application/Persistence/Repositories/ProviderRepository.ts",
+      "className": "ProviderRepository",
+      "maxLines": 330,
+      "reason": "Provider profile/model repository: profile and model CRUD plus capability-verification invalidation and discovery-cache sync all share the same requireProfile/profileIdForModel guards, explicit-cascade semantics and transaction boundaries. Row decoding and SQL step building are already extracted into ProviderRowMapper/ProviderSqlSteps; a further split would duplicate the guarded-port surface across partial classes.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Application/Persistence/Repositories/ChatRepository.ts",
+      "className": "ChatRepository",
+      "maxLines": 320,
+      "reason": "Chat repository: session/message/tool-event operations form one transaction boundary (commitMessage/updateMessage) plus their reads, and every method shares requireSession and the explicit-cascade delete. It also adds the Pack/Frame scoped session list and the archive-flag update to the same guarded-port surface; archival row updates and scoped reads are already extracted as far as they go (ScopedChatArchiver/ScopedChatSessionCodec), and a further split would duplicate the guarded port across partial classes.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Application/Persistence/Models/ProviderRowMapper.ts",
+      "className": "ProviderRowMapper",
+      "maxLines": 275,
+      "reason": "Provider row decoder: profile/model/cache-state mapping plus the capability-JSON parsers all decode the same provider_models schema and share the capability normalizers. Only slightly over the class guideline. Cap raised 270 to 275: the nested-ternary rewrite into named booleans plus if/else added 2 lines with no logic change.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Application/Projects/ProjectFiles/Models/ProjectAutosaveCoordinator.ts",
+      "className": "ProjectAutosaveCoordinator",
+      "maxLines": 340,
+      "reason": "Revision-driven autosave state machine: debounce + max-latency timers, single-flight in-flight/pending revisions, external-conflict pause and persistence status all share the same timer/in-flight/conflict state. Timings config, dependencies interface and status type are already extracted; a further split would thread the same four mutable fields through extra interfaces without separating concerns.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Views/Models/Chat/Runtime/PiTurnEventHandler.ts",
+      "className": "PiTurnEventHandler",
+      "maxLines": 265,
+      "reason": "Turn-event reducer over one outcome/failure surface: stream deltas, tool calls, usage, errors and abort all converge on the same outcome/failure fields and emit path. A few lines over the guideline after the enforced blank line around a multi-line declaration, the per-request usage event and the finished turn's replay; splitting the reducer would scatter the outcome transitions it exists to centralize.",
+      "owner": "tech-debt-style-pilot"
+    },
+    {
+      "path": "src/Application/Projects/ProjectFiles/Models/ProjectFileService.ts",
+      "className": "ProjectFileService",
+      "maxLines": 377,
+      "reason": "Open-project coordinator: the project lifecycle (create, open, restore, close), identity-preserving metadata commits, the score transaction gate, asset edits (sound recipes, samples, pinned renders count as revisions through the same commit), serialized saves, autosave/recovery and content-lock reconciliation all share one commit path and one Undo history. The content-lock logic already lives in ProjectContentLocks; the class only wires it into the single commit point, and splitting the remaining surface would thread the same commit path through partial classes. It loads the project's reference recordings on open and saves only the referenced ones. Recovery snapshots carry and restore the project's sounds and generated samples. It wires the plugin lock (ProjectPluginLocks) into the same commit point and loads plugin state snapshots on open and restore. Songs: the active song is state of the open project the same commit path keeps valid (a deleted song moves it to its neighbour, Undo/Redo move it to the song their step touched, an open picks the song changed last); the song operations themselves live in ProjectSongService and the focus rules in ProjectSongFocus. Edit lock: the project owns ProjectEditLock (playback and agent turns) and its one Undo/Redo step waits while it holds; the lock itself is its own class. derivedChanged turns a finished take analysis into a revision through the same commit point, so the saved container carries it. The same serialized save awaits exact portable take sources, with asset-epoch guards before dispatch and on failure; source selection itself is extracted into TakeClipAssets and ProjectTakeAssets.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Application/Audio/Models/PatchNodeBuilder.ts",
+      "className": "PatchNodeBuilder",
+      "maxLines": 310,
+      "reason": "Patch-grammar dispatch: one table of per-kind argument aliases, defaults and construction for all twelve node kinds (`sample` is built by SampleNodeBuilder like zzfx). Every kind shares the same arg-map validation, number/integer parsing and error style; the effect kinds extend that dispatch instead of a parallel builder, and splitting per-kind builders would either duplicate the parsing or expose it through another helper class.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Application/Audio/Models/PlaybackSession.ts",
+      "className": "PlaybackSession",
+      "maxLines": 600,
+      "reason": "Playback session orchestrator: every public operation (compile/diff, transport, loop, telemetry, audition, mute/solo overlay) must pass through the same serialized operation chain plus plan/generation bookkeeping, and the concrete work is already extracted into PlaybackCompiler, PlaybackAudition and PlaybackTrackMix. It holds the board's arbitrary-range loop, currentPerformed accessor, the live mute/solo overlay wiring and the before/after audition delegates, loop-start play and the revision-keyed plan bookkeeping the per-card audition needs. The SFX one-shot preview and its canonical restore must full-load on the same chain (a diff against the canonical plan would leave stale graph state) and update the same generation counter. Splitting the remaining thin surface would thread the same chain and fields through partial classes. In the automatic-mix remix, measured stems recompile the same text on the same chain without recording an audition step, exports wait for it and the board subscribes to it. whenMixed waits for the whole measure chain (tracks, the mix before and through the master) with bounded rounds. Stop inside a loop goes back to the loop start on the same chain, so the next play starts there. The take clip step of the same background chain (clips are prepared before stems are measured, a recompile when a take's analysis or clean vocal arrives, and exports waiting for clean vocals) must share the operation chain and the remix bookkeeping; it queues recompiles and remixes inside the chain (the text is read there, so an older text never replaces a newer queued edit) and joins recompiles asked while one is queued. Playback quality: the session keeps the full plan for exports and auditions and hands the engine its reduced view at every load, diff and audition on the same chain (setQuality, engineView). Render-ahead (its queue and swap timing live in PlaybackRenderAhead): each loaded plan hands its tracks to prepare, and a plan whose prepared stems would not load falls back to playing them live on the same chain. Each loaded plan goes to the EQ editor's spectrum tap (PlaybackSpectrumTap keeps the target and resolves it), on the same chain as the mute/solo overlay. The Windows port holds a remix back while its mix still waits for a later stage (the mix before and through the master), so the measured mix reaches the engine in one step instead of one level change per stage; the decision needs the session's plan and revision on the same chain. It holds back the measurements of tracks the opening overlay still prepares (PlaybackRenderAhead.measurable), asked before the hold-back decision and again after the plan's render-ahead request, on the same chain. The session also owns the studio's readiness for the agent's tools (StudioReadiness over its preparation and render-ahead store), built beside them in its constructor. A sound tried on a track keeps its own text beside the canonical one on the same chain: a load of the unchanged canonical text plays the tried sound on, recompiles never measure or prepare it, and the engine view carries the live mute/solo overlay so a swapped-in graph starts soloed.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Application/Audio/Models/PatchTextParser.ts",
+      "className": "PatchTextParser",
+      "maxLines": 265,
+      "reason": "One reader of the recipe grammar: the line dispatch (sources, processors, modulators, param, vary and the generated line) shares the counters, id defaults and amp detection of the loop; node building and macro parsing already live in PatchNodeBuilder and PatchMacroLineParser.",
+      "owner": "maintainers"
+    },
+    {
+      "path": "src/Application/Audio/Models/RenderAheadStore.ts",
+      "className": "RenderAheadStore",
+      "maxLines": 435,
+      "reason": "The one place render-ahead state meets the native preparations: the queue, the ready stems, the failures and their retry time, the running jobs and the live tracks all change together on each request, and the snapshot the status bar and the opening overlay read is built from all of them at once. The opening of a song (RenderAheadOpening) and the live tracks (RenderAheadLiveTracks) already live in their own classes; what remains needs the ready map and the port together (forgetting pruned stems, keeping only the opened song's files on disk). Whether the opening still waits for a track (awaits, which holds back its automatic-mix measurement) reads the wanted, ready, failed and running maps at once, and a failed preparation or Play live meanwhile tells the session to measure. Renders that wait for tracks (listen, exports; docs/architecture/render-ahead.md) join the same queue: prepareNow moves a track first, cancels its low-priority job to start it again as urgent work and keeps it through playback's next request, and a refusal for memory queues it again; those steps read and change the queue, the running jobs and the port together. The demand counts and waits (RenderAheadDemands), the measurement holds (RenderAheadHolds) and the memory retries (RenderAheadMemoryRetries) live in their own classes. The review of the shared render sources added what the export barrier reads (unprepared, holdsSilent: the wanted tracks against the playing ones, the failures and the opening) and adopt settling a demand when a stem is found ready on disk, both on the same maps; the stem leases live in RenderAheadDisk.",
+      "owner": "maintainers"
+    }
+  ]
+}

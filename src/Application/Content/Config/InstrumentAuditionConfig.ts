@@ -1,0 +1,22 @@
+export const INSTRUMENT_AUDITION = {
+  tempo: 100,
+  bars: 2,
+  groove: { kick: "k . s . k k s . | k . s . k . s s", hats: "x*8" },
+  phrase: [
+    [0, "1/8"],
+    [4, "1/8"],
+    [7, "1/8"],
+    [12, "1/8"],
+    [11, "1/8"],
+    [7, "1/8"],
+    [4, "1/4"],
+    [5, "1/4"],
+    [9, "1/4"],
+    [7, "1/2"],
+  ],
+  span: 12,
+  velocity: 92,
+  defaultRange: [48, 84],
+  bassRange: [28, 55],
+  tailMs: 1500,
+} as const;

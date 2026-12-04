@@ -1,0 +1,32 @@
+[package]
+name = "nodaw-models"
+version = "0.2.0"
+edition = "2021"
+publish = false
+description = "NoDAW model-pack runtimes: perceptual scores and music analysis (ONNX Runtime), lyrics (whisper.cpp) and text-to-SFX (libsa3)"
+license = "MIT"
+
+[dependencies]
+claxon = "0.4"
+hound = "3.5.1"
+lewton = "0.10"
+nanomp3 = "0.2"
+libloading = "0.8.9"
+nodaw-dsp = { path = "../dsp", default-features = false }
+# load-dynamic: ONNX Runtime ships in the installer's runtimes folder, never in a pack.
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["load-dynamic"] }
+rustfft = "6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ts-rs = { version = "12.0.1", features = ["serde-compat", "no-serde-warnings"] }
+tokenizers = { version = "0.23.2", default-features = false, features = ["onig"] }
+
+[dev-dependencies]
+sha2 = "0.10"
+nodaw-dsp = { path = "../dsp" }
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] }

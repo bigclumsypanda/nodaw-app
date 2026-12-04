@@ -1,0 +1,1 @@
+export const TAKE_PLAYER_KEPT_BUFFERS = 6;

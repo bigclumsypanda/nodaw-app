@@ -1,0 +1,1750 @@
+{
+  "recipes": [
+    {
+      "recipe": {
+        "id": "coin",
+        "name": "Coin Pickup",
+        "tags": ["ui", "coin", "game", "bright", "reward"],
+        "description": "A classic rising coin pickup: a triangle blip jumps one step higher for a bright arcade reward.",
+        "text": "zzfx blip v=5 freq=988 shape=1 a=0.001 decay=0.6 svolume=0.5 rel=0.12 rnd=0 jump=330 jumptime=0.08 | filter f1 lp cutoff=6000 res=0.8 | gain g1 level=2.0 | env amp a=0.001 d=0.65 s=0 r=0.12 -> amp | vary blip.frequency range=950..1030 | vary blip.pitchJump range=300..360 | vary blip.decay range=0.55..0.65 | vary blip.shapeCurve range=1.3..1.7 | vary f1.cutoffHz range=5200..6800"
+      },
+      "variants": [
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "blip",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 959.6220795065165,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.12,
+                        "shape": 1,
+                        "shapeCurve": 1.343553805910051,
+                        "slide": 0,
+                        "deltaSlide": 0,
+                        "pitchJump": 355.0385528476909,
+                        "pitchJumpTime": 0.08,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.5,
+                        "decay": 0.5697895196499303,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 6671.544577181339,
+                      "resonance": 0.8
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 0.65,
+                      "sustain": 0,
+                      "releaseS": 0.12,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "eec2bac0b8d82ec8"
+        },
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "blip",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 986.7030272819102,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.12,
+                        "shape": 1,
+                        "shapeCurve": 1.4903870530426502,
+                        "slide": 0,
+                        "deltaSlide": 0,
+                        "pitchJump": 354.2153893131763,
+                        "pitchJumpTime": 0.08,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.5,
+                        "decay": 0.5667439570650459,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 5964.246008917689,
+                      "resonance": 0.8
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 0.65,
+                      "sustain": 0,
+                      "releaseS": 0.12,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "980ddde8b8d82ec8"
+        },
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "blip",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 968.1109048984945,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.12,
+                        "shape": 1,
+                        "shapeCurve": 1.4661044981330633,
+                        "slide": 0,
+                        "deltaSlide": 0,
+                        "pitchJump": 339.24296631943434,
+                        "pitchJumpTime": 0.08,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.5,
+                        "decay": 0.6191645546117798,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 6283.260590583086,
+                      "resonance": 0.8
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 0.65,
+                      "sustain": 0,
+                      "releaseS": 0.12,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "a2441102b8d82ec8"
+        },
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "blip",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 1028.3746812865138,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.12,
+                        "shape": 1,
+                        "shapeCurve": 1.4850947024300694,
+                        "slide": 0,
+                        "deltaSlide": 0,
+                        "pitchJump": 339.2761560715735,
+                        "pitchJumpTime": 0.08,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.5,
+                        "decay": 0.5524863038444892,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 6098.393485322595,
+                      "resonance": 0.8
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 0.65,
+                      "sustain": 0,
+                      "releaseS": 0.12,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "90dc9076b8d82ec8"
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "id": "laser",
+        "name": "Laser",
+        "tags": ["game", "laser", "sweep", "down", "retro"],
+        "description": "A retro laser shot: a saw one-shot sweeping down through drive, chorus and echo.",
+        "text": "zzfx zap v=5 freq=1700 shape=2 a=0.001 decay=1.0 svolume=0.85 rel=0.2 rnd=0 slide=-9 dslide=-30 | zzfx zap2 v=4 freq=850 shape=2 a=0.001 decay=1.0 svolume=0.6 rel=0.2 rnd=0 slide=-4.5 dslide=-15 | filter f1 lp cutoff=5200 res=1.0 | distortion dist1 drive=0.6 tone=0.6 mix=0.6 | gain g1 level=2.0 | chorus ch1 rate=2.2 depth=0.3 mix=0.3 | delay tail1 frames=4800 mix=0.34 feedback=0.45 | env amp a=0.001 d=1.0 s=0 r=0.25 -> amp | vary zap.frequency range=1550..1850 | vary zap.slide range=-11..-7 | vary zap.decay range=0.9..1 | vary dist1.drive range=0.5..0.7 | vary tail1.mix range=0.26..0.4"
+      },
+      "variants": [
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "zap",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 1611.189612490125,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -8.711444362998009,
+                        "deltaSlide": -30,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.85,
+                        "decay": 0.9036345394095406,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "zzfx",
+                      "id": "zap2",
+                      "params": {
+                        "volume": 4,
+                        "randomness": 0,
+                        "frequency": 850,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -4.5,
+                        "deltaSlide": -15,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.6,
+                        "decay": 1,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 5200,
+                      "resonance": 1
+                    },
+                    {
+                      "kind": "distortion",
+                      "id": "dist1",
+                      "drive": 0.6235516397282481,
+                      "tone": 0.6,
+                      "mix": 0.6
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    { "kind": "chorus", "id": "ch1", "rateHz": 2.2, "depth": 0.3, "mix": 0.3 },
+                    {
+                      "kind": "delay",
+                      "id": "tail1",
+                      "frames": 4800,
+                      "mix": 0.35633350986987355,
+                      "feedback": 0.45
+                    },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 1,
+                      "sustain": 0,
+                      "releaseS": 0.25,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "a4b5e5fab8d82ec8"
+        },
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "zap",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 1670.9457488264889,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -9.938042842783034,
+                        "deltaSlide": -30,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.85,
+                        "decay": 0.9626968571683392,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "zzfx",
+                      "id": "zap2",
+                      "params": {
+                        "volume": 4,
+                        "randomness": 0,
+                        "frequency": 850,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -4.5,
+                        "deltaSlide": -15,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.6,
+                        "decay": 1,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 5200,
+                      "resonance": 1
+                    },
+                    {
+                      "kind": "distortion",
+                      "id": "dist1",
+                      "drive": 0.5534257160499692,
+                      "tone": 0.6,
+                      "mix": 0.6
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    { "kind": "chorus", "id": "ch1", "rateHz": 2.2, "depth": 0.3, "mix": 0.3 },
+                    {
+                      "kind": "delay",
+                      "id": "tail1",
+                      "frames": 4800,
+                      "mix": 0.35542274452280254,
+                      "feedback": 0.45
+                    },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 1,
+                      "sustain": 0,
+                      "releaseS": 0.25,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "24d15cddb8d82ec8"
+        },
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "zap",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 1566.162408143282,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -10.25380077213049,
+                        "deltaSlide": -30,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.85,
+                        "decay": 0.915234342450276,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "zzfx",
+                      "id": "zap2",
+                      "params": {
+                        "volume": 4,
+                        "randomness": 0,
+                        "frequency": 850,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -4.5,
+                        "deltaSlide": -15,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.6,
+                        "decay": 1,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 5200,
+                      "resonance": 1
+                    },
+                    {
+                      "kind": "distortion",
+                      "id": "dist1",
+                      "drive": 0.5494760185480118,
+                      "tone": 0.6,
+                      "mix": 0.6
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    { "kind": "chorus", "id": "ch1", "rateHz": 2.2, "depth": 0.3, "mix": 0.3 },
+                    {
+                      "kind": "delay",
+                      "id": "tail1",
+                      "frames": 4800,
+                      "mix": 0.33184113615658134,
+                      "feedback": 0.45
+                    },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 1,
+                      "sustain": 0,
+                      "releaseS": 0.25,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "b7120bd2b8d82ec8"
+        },
+        {
+          "version": 1,
+          "engine": "0.0.1",
+          "gen": 1,
+          "sampleRate": 48000,
+          "durationFrames": 96000,
+          "tempoMap": { "bpm": 120, "changes": [{ "frame": 0, "bpm": 120 }] },
+          "tracks": [
+            {
+              "id": "t",
+              "instrument": {
+                "kind": "patch",
+                "gainDb": 4,
+                "params": {
+                  "nodes": [
+                    {
+                      "kind": "zzfx",
+                      "id": "zap",
+                      "params": {
+                        "volume": 5,
+                        "randomness": 0,
+                        "frequency": 1775.868052453734,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -8.877293604426086,
+                        "deltaSlide": -30,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.85,
+                        "decay": 0.988389932946302,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "zzfx",
+                      "id": "zap2",
+                      "params": {
+                        "volume": 4,
+                        "randomness": 0,
+                        "frequency": 850,
+                        "attack": 0.001,
+                        "sustain": 0,
+                        "release": 0.2,
+                        "shape": 2,
+                        "shapeCurve": 1.5,
+                        "slide": -4.5,
+                        "deltaSlide": -15,
+                        "pitchJump": 0,
+                        "pitchJumpTime": 0,
+                        "repeatTime": 0,
+                        "noise": 0,
+                        "modulation": 0,
+                        "bitCrush": 0,
+                        "delay": 0,
+                        "sustainVolume": 0.6,
+                        "decay": 1,
+                        "tremolo": 0
+                      }
+                    },
+                    {
+                      "kind": "filter",
+                      "id": "f1",
+                      "mode": "lowpass",
+                      "cutoffHz": 5200,
+                      "resonance": 1
+                    },
+                    {
+                      "kind": "distortion",
+                      "id": "dist1",
+                      "drive": 0.6810408762656152,
+                      "tone": 0.6,
+                      "mix": 0.6
+                    },
+                    { "kind": "gain", "id": "g1", "level": 2 },
+                    { "kind": "chorus", "id": "ch1", "rateHz": 2.2, "depth": 0.3, "mix": 0.3 },
+                    {
+                      "kind": "delay",
+                      "id": "tail1",
+                      "frames": 4800,
+                      "mix": 0.2958163789752871,
+                      "feedback": 0.45
+                    },
+                    {
+                      "kind": "env",
+                      "id": "amp",
+                      "attackS": 0.001,
+                      "decayS": 1,
+                      "sustain": 0,
+                      "releaseS": 0.25,
+                      "target": "amp",
+                      "amount": 1
+                    }
+                  ]
+                }
+              },
+              "gainDb": -12,
+              "pan": 0,
+              "mute": false,
+              "solo": false,
+              "bus": "music",
+              "sends": [],
+              "inserts": [
+                { "kind": "hpf", "params": { "cutoffHz": 30, "resonance": 0.71 } },
+                {
+                  "kind": "peq",
+                  "params": {
+                    "bands": [
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 },
+                      { "shape": "peak", "hz": 1000, "gainDb": 0, "q": 1 }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "buses": [
+            {
+              "id": "music",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": []
+            },
+            {
+              "id": "drums",
+              "gainDb": 0,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "compressor",
+                  "params": {
+                    "thresholdDb": -12,
+                    "ratio": 2.5,
+                    "attackMs": 12,
+                    "releaseMs": 150,
+                    "kneeDb": 6,
+                    "makeupDb": 0,
+                    "mix": 1,
+                    "sidechain": null
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fx",
+              "gainDb": -6,
+              "pan": 0,
+              "mute": false,
+              "output": "master",
+              "inserts": [
+                {
+                  "kind": "reverb",
+                  "params": {
+                    "space": "plate-dark",
+                    "room": 0.5,
+                    "mix": 1,
+                    "predelayFrames": 1500,
+                    "lowCutHz": 180,
+                    "highCutHz": 12000
+                  }
+                }
+              ]
+            }
+          ],
+          "master": {
+            "gainDb": 0,
+            "inserts": [
+              {
+                "kind": "eq3",
+                "params": {
+                  "lowGainDb": 1,
+                  "lowHz": 90,
+                  "midGainDb": -1,
+                  "midHz": 300,
+                  "midQ": 0.7,
+                  "highGainDb": 1,
+                  "highHz": 10000
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 1.5,
+                  "attackMs": 30,
+                  "releaseMs": 250,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              { "kind": "stereoImage", "params": { "monoBelowHz": 120, "width": 1 } },
+              { "kind": "loudnessGain", "params": { "gainDb": 2.4 } },
+              { "kind": "softClip", "params": { "ceilingDb": -0.3, "kneeDb": 3 } },
+              {
+                "kind": "limiter",
+                "params": { "ceilingDb": -1, "releaseMs": 120, "lookaheadMs": 3 }
+              }
+            ]
+          },
+          "events": [
+            {
+              "frame": 0,
+              "kind": {
+                "kind": "noteOn",
+                "track": "t",
+                "id": 2199571824,
+                "pitch": 60,
+                "velocity": 80,
+                "articulation": null,
+                "glide": false
+              }
+            },
+            {
+              "frame": 96000,
+              "kind": { "kind": "noteOff", "track": "t", "id": 2199571824, "pitch": 60 }
+            }
+          ],
+          "automation": [],
+          "dependencies": [],
+          "hash": "fab97085b8d82ec8"
+        }
+      ]
+    }
+  ]
+}

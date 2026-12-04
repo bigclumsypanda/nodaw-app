@@ -1,0 +1,11 @@
+{
+  "//": "Grandfathered violations of the one-file-one-class rule (scripts/check-file-organization.mjs). Every entry is debt, not permission: when a listed file is touched, extract the co-located declarations (types to Types/Interfaces, constants to Config) and delete the entry. The checker fails on stale entries and on any NEW mixed file or newly added co-located kind.",
+  "entries": [
+    {
+      "path": "src/Infrastructure/Native/Mock/Models/MockNativeBridge.ts",
+      "kinds": ["const", "type/interface/enum"],
+      "reason": "Deliberate exception, not debt: the TS mixin pattern requires the `MockNativeBridge` interface merge to stay in the same file as the class, the `Object.assign(prototype, ...)` wiring is the class's runtime composition, and the co-located completeness-proof types verify that wiring. The `export ... from ...` lines are barrel re-exports consumed via this path. Splitting churns imports with zero gate benefit.",
+      "owner": "tech-debt-style-pilot"
+    }
+  ]
+}

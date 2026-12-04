@@ -1,0 +1,7015 @@
+{
+  "combinations": [
+    {
+      "intensity": 1,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 384000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "bass",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": -3.3,
+              "params": {
+                "osc1": {
+                  "waveform": "sine",
+                  "level": 0.9,
+                  "octave": -1,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0.5,
+                "noiseLevel": 0,
+                "unison": 1,
+                "detuneCents": 8,
+                "spread": 0,
+                "filter": {
+                  "cutoffHz": 500,
+                  "resonance": 0.7,
+                  "envAmount": 0.25,
+                  "envOctaves": 1.5,
+                  "keyTrack": 0.3
+                },
+                "filterEnv": {
+                  "attackS": 0.005,
+                  "decayS": 0.4,
+                  "sustain": 0.6,
+                  "releaseS": 0.25
+                },
+                "ampEnv": {
+                  "attackS": 0.005,
+                  "decayS": 0.3,
+                  "sustain": 0.9,
+                  "releaseS": 0.18
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 4.5,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0
+                },
+                "glideS": 0,
+                "mono": false,
+                "legato": false,
+                "velocityAmp": 0.4,
+                "velocityFilter": 0.3
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -24,
+                  "ratio": 4,
+                  "attackMs": 10,
+                  "releaseMs": 180,
+                  "kneeDb": 3,
+                  "makeupDb": 0.7,
+                  "mix": 1,
+                  "sidechain": "drums"
+                }
+              }
+            ]
+          },
+          {
+            "id": "drums",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -9.010299956639813,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/soft",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -9.010299956639813,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/mid",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -6,
+            "pan": 0,
+            "mute": true,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/full",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -6,
+            "pan": 0,
+            "mute": true,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 724840559,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 926466177,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2873111266,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2940221742,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 724840559,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 926466177,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2873111266,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 909688558,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2940221742,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 909688558,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 708062940,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 960021415,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2956999361,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 708062940,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 960021415,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 943243796,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2956999361,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 943243796,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 825506273,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 993576653,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2906813599,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2233127062,
+              "pitch": 51,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 825506273,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 993576653,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 976799034,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2233127062,
+              "pitch": 51
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2906813599,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 976799034,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 808728654,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 758689987,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2890035980,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2249904681,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 808728654,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 758689987,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 741912368,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2249904681,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2890035980,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 741912368,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 792098130,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 993723748,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2889888885,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2940368837,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2266682300,
+              "pitch": 53,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 792098130,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 993723748,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2889888885,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1010501367,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2266682300,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2940368837,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1010501367,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 808875749,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1027278986,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2923591218,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2283459919,
+              "pitch": 53,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 808875749,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1027278986,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1044056605,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2283459919,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2923591218,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1044056605,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 758542892,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 926613272,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2839703123,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2300237538,
+              "pitch": 56,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 758542892,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 926613272,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 943390891,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2300237538,
+              "pitch": 56
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2839703123,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 943390891,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 775320511,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 960168510,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2822925504,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2317015157,
+              "pitch": 53,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 775320511,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 960168510,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 976946129,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2317015157,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2822925504,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 976946129,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 724987654,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 859502796,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2839556028,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2873258361,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2333792776,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 724987654,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 859502796,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2839556028,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 876280415,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 204250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2333792776,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2873258361,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 876280415,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 741765273,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3242071789,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2856480742,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2350570395,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 741765273,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3242071789,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3225294170,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 228250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2350570395,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2856480742,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3225294170,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 691432416,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3208516551,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 3041034551,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 691285321,
+              "pitch": 51,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 691432416,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3208516551,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3191738932,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 252250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 691285321,
+              "pitch": 51
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 3041034551,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3191738932,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 708210035,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3174961313,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 3024256932,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 674507702,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 708210035,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3174961313,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3158183694,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 276250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 674507702,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 3024256932,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3158183694,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 926319082,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3141406075,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2856333647,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 860194344,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 657730083,
+              "pitch": 55,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 926319082,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3141406075,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2856333647,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3124628456,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 300250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 657730083,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 860194344,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3124628456,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 943096701,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3107850837,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 876971963,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 640952464,
+              "pitch": 55,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 943096701,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3107850837,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3091073218,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 324250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 640952464,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 876971963,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3091073218,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 892910939,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2806000790,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 893749582,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 758395797,
+              "pitch": 59,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 892910939,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2806000790,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2822778409,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 348250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 758395797,
+              "pitch": 59
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 893749582,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2822778409,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 876133320,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2772445552,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 910527201,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 741618178,
+              "pitch": 55,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 876133320,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2772445552,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2789223171,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 372250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 741618178,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 384000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2789223171,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 408000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 910527201,
+              "pitch": 49
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "f3e0e51f4d9c9ce8"
+      }
+    },
+    {
+      "intensity": 2,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 384000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "bass",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": -3.3,
+              "params": {
+                "osc1": {
+                  "waveform": "sine",
+                  "level": 0.9,
+                  "octave": -1,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0.5,
+                "noiseLevel": 0,
+                "unison": 1,
+                "detuneCents": 8,
+                "spread": 0,
+                "filter": {
+                  "cutoffHz": 500,
+                  "resonance": 0.7,
+                  "envAmount": 0.25,
+                  "envOctaves": 1.5,
+                  "keyTrack": 0.3
+                },
+                "filterEnv": {
+                  "attackS": 0.005,
+                  "decayS": 0.4,
+                  "sustain": 0.6,
+                  "releaseS": 0.25
+                },
+                "ampEnv": {
+                  "attackS": 0.005,
+                  "decayS": 0.3,
+                  "sustain": 0.9,
+                  "releaseS": 0.18
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 4.5,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0
+                },
+                "glideS": 0,
+                "mono": false,
+                "legato": false,
+                "velocityAmp": 0.4,
+                "velocityFilter": 0.3
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -24,
+                  "ratio": 4,
+                  "attackMs": 10,
+                  "releaseMs": 180,
+                  "kneeDb": 3,
+                  "makeupDb": 0.7,
+                  "mix": 1,
+                  "sidechain": "drums"
+                }
+              }
+            ]
+          },
+          {
+            "id": "drums",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -10.771212547196624,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/soft",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -10.771212547196624,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/mid",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -10.771212547196624,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/full",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -6,
+            "pan": 0,
+            "mute": true,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 724840559,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 926466177,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2873111266,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2940221742,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 724840559,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 926466177,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2873111266,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 909688558,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2940221742,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 909688558,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 708062940,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 960021415,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2956999361,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 708062940,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 960021415,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 943243796,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2956999361,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 943243796,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 825506273,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 993576653,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2906813599,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2233127062,
+              "pitch": 51,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 825506273,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 993576653,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 976799034,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2233127062,
+              "pitch": 51
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2906813599,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 976799034,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 808728654,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 758689987,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2890035980,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2249904681,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 808728654,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 758689987,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 741912368,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2249904681,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2890035980,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 741912368,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 792098130,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 993723748,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2889888885,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2940368837,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2266682300,
+              "pitch": 53,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 792098130,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 993723748,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2889888885,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1010501367,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2266682300,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2940368837,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1010501367,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 808875749,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1027278986,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2923591218,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2283459919,
+              "pitch": 53,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 808875749,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1027278986,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1044056605,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2283459919,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2923591218,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1044056605,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 758542892,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 926613272,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2839703123,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2300237538,
+              "pitch": 56,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 758542892,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 926613272,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 943390891,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2300237538,
+              "pitch": 56
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2839703123,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 943390891,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 775320511,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 960168510,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2822925504,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2317015157,
+              "pitch": 53,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 775320511,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 960168510,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 976946129,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2317015157,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2822925504,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 976946129,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 724987654,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 859502796,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2839556028,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2873258361,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2333792776,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 724987654,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 859502796,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2839556028,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 876280415,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 204250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2333792776,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2873258361,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 876280415,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 741765273,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3242071789,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2856480742,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2350570395,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 741765273,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3242071789,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3225294170,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 228250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2350570395,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2856480742,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3225294170,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 691432416,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3208516551,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 3041034551,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 691285321,
+              "pitch": 51,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 691432416,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3208516551,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3191738932,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 252250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 691285321,
+              "pitch": 51
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 3041034551,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3191738932,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 708210035,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3174961313,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 3024256932,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 674507702,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 708210035,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3174961313,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3158183694,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 276250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 674507702,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 3024256932,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3158183694,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 926319082,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3141406075,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2856333647,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 860194344,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 657730083,
+              "pitch": 55,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 926319082,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3141406075,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2856333647,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3124628456,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 300250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 657730083,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 860194344,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3124628456,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 943096701,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3107850837,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 876971963,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 640952464,
+              "pitch": 55,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 943096701,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3107850837,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3091073218,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 324250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 640952464,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 876971963,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3091073218,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 892910939,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2806000790,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 893749582,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 758395797,
+              "pitch": 59,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 892910939,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2806000790,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2822778409,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 348250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 758395797,
+              "pitch": 59
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 893749582,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2822778409,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 876133320,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2772445552,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 910527201,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 741618178,
+              "pitch": 55,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 876133320,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2772445552,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2789223171,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 372250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 741618178,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 384000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2789223171,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 408000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 910527201,
+              "pitch": 49
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "f3824afa4d9c9ce8"
+      }
+    },
+    {
+      "intensity": 3,
+      "plan": {
+        "version": 1,
+        "engine": "0.0.1",
+        "gen": 1,
+        "sampleRate": 48000,
+        "durationFrames": 384000,
+        "tempoMap": {
+          "bpm": 120,
+          "changes": [
+            {
+              "frame": 0,
+              "bpm": 120
+            }
+          ]
+        },
+        "tracks": [
+          {
+            "id": "bass",
+            "instrument": {
+              "kind": "synth",
+              "gainDb": -3.3,
+              "params": {
+                "osc1": {
+                  "waveform": "sine",
+                  "level": 0.9,
+                  "octave": -1,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "osc2": {
+                  "waveform": "saw",
+                  "level": 0,
+                  "octave": 0,
+                  "semitone": 0,
+                  "fineCents": 0,
+                  "pulseWidth": 0.5
+                },
+                "subLevel": 0.5,
+                "noiseLevel": 0,
+                "unison": 1,
+                "detuneCents": 8,
+                "spread": 0,
+                "filter": {
+                  "cutoffHz": 500,
+                  "resonance": 0.7,
+                  "envAmount": 0.25,
+                  "envOctaves": 1.5,
+                  "keyTrack": 0.3
+                },
+                "filterEnv": {
+                  "attackS": 0.005,
+                  "decayS": 0.4,
+                  "sustain": 0.6,
+                  "releaseS": 0.25
+                },
+                "ampEnv": {
+                  "attackS": 0.005,
+                  "decayS": 0.3,
+                  "sustain": 0.9,
+                  "releaseS": 0.18
+                },
+                "lfo": {
+                  "shape": "sine",
+                  "rateHz": 4.5,
+                  "pitchSemitones": 0,
+                  "filterAmount": 0
+                },
+                "glideS": 0,
+                "mono": false,
+                "legato": false,
+                "velocityAmp": 0.4,
+                "velocityFilter": 0.3
+              }
+            },
+            "gainDb": -7,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "music",
+            "sends": [],
+            "inserts": [
+              {
+                "kind": "peq",
+                "params": {
+                  "bands": [
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    },
+                    {
+                      "shape": "peak",
+                      "hz": 1000,
+                      "gainDb": 0,
+                      "q": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -9,
+                  "ratio": 2.5,
+                  "attackMs": 10,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              },
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -24,
+                  "ratio": 4,
+                  "attackMs": 10,
+                  "releaseMs": 180,
+                  "kneeDb": 3,
+                  "makeupDb": 0.7,
+                  "mix": 1,
+                  "sidechain": "drums"
+                }
+              }
+            ]
+          },
+          {
+            "id": "drums",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -12,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/soft",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -12,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/mid",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -12,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          },
+          {
+            "id": "drums/full",
+            "instrument": {
+              "kind": "drum",
+              "gainDb": 3.2,
+              "params": {
+                "kick": {
+                  "tuneHz": 40,
+                  "decayS": 1.2,
+                  "pitchSweep": 2.6,
+                  "click": 0.2,
+                  "drive": 0.5,
+                  "levelDb": -3,
+                  "pan": 0
+                },
+                "snare": {
+                  "toneHz": 200,
+                  "decayS": 0.2,
+                  "toneMix": 0.35,
+                  "snap": 0.8,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "clap": {
+                  "decayS": 0.28,
+                  "toneHz": 1200,
+                  "spreadMs": 14,
+                  "levelDb": -6,
+                  "pan": 0
+                },
+                "hatClosed": {
+                  "decayS": 0.03,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "hatOpen": {
+                  "decayS": 0.22,
+                  "metallic": 0.85,
+                  "toneHz": 12000,
+                  "levelDb": -12,
+                  "pan": 0
+                },
+                "cymbal": {
+                  "decayS": 0.7,
+                  "metallic": 0.55,
+                  "toneHz": 4500,
+                  "levelDb": -15,
+                  "pan": 0
+                },
+                "tom": {
+                  "tuneHz": 140,
+                  "decayS": 0.5,
+                  "pitchSweep": 1.2,
+                  "noiseMix": 0.06,
+                  "levelDb": -8,
+                  "pan": 0
+                },
+                "perc": {
+                  "tuneHz": 1200,
+                  "decayS": 0.12,
+                  "fmAmount": 3,
+                  "fmRatio": 5,
+                  "noiseMix": 0.1,
+                  "levelDb": -10,
+                  "pan": 0
+                }
+              }
+            },
+            "gainDb": -12,
+            "pan": 0,
+            "mute": false,
+            "solo": false,
+            "bus": "drums",
+            "sends": [],
+            "inserts": []
+          }
+        ],
+        "buses": [
+          {
+            "id": "music",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": []
+          },
+          {
+            "id": "drums",
+            "gainDb": 0,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "compressor",
+                "params": {
+                  "thresholdDb": -12,
+                  "ratio": 2.5,
+                  "attackMs": 12,
+                  "releaseMs": 150,
+                  "kneeDb": 6,
+                  "makeupDb": 0,
+                  "mix": 1,
+                  "sidechain": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "fx",
+            "gainDb": -6,
+            "pan": 0,
+            "mute": false,
+            "output": "master",
+            "inserts": [
+              {
+                "kind": "reverb",
+                "params": {
+                  "space": "plate-dark",
+                  "room": 0.5,
+                  "mix": 1,
+                  "predelayFrames": 1500,
+                  "lowCutHz": 180,
+                  "highCutHz": 12000
+                }
+              }
+            ]
+          }
+        ],
+        "master": {
+          "gainDb": 0,
+          "inserts": [
+            {
+              "kind": "eq3",
+              "params": {
+                "lowGainDb": 1,
+                "lowHz": 90,
+                "midGainDb": -1,
+                "midHz": 300,
+                "midQ": 0.7,
+                "highGainDb": 1,
+                "highHz": 10000
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -9,
+                "ratio": 1.5,
+                "attackMs": 30,
+                "releaseMs": 250,
+                "kneeDb": 6,
+                "makeupDb": 0,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "stereoImage",
+              "params": {
+                "monoBelowHz": 120,
+                "width": 1
+              }
+            },
+            {
+              "kind": "loudnessGain",
+              "params": {
+                "gainDb": 2.4
+              }
+            },
+            {
+              "kind": "softClip",
+              "params": {
+                "ceilingDb": -0.3,
+                "kneeDb": 3
+              }
+            },
+            {
+              "kind": "limiter",
+              "params": {
+                "ceilingDb": -1,
+                "releaseMs": 120,
+                "lookaheadMs": 3
+              }
+            }
+          ]
+        },
+        "events": [
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 724840559,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 926466177,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2873111266,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 0,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2940221742,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2199571824,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 724840559,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 926466177,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2873111266,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 12000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 909688558,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 12250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2199571824,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2940221742,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 909688558,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 708062940,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 960021415,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2956999361,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 24250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2216349443,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 708062940,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 960021415,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 36000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 943243796,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 36250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2216349443,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2956999361,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 943243796,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 825506273,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 993576653,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2906813599,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 48250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2233127062,
+              "pitch": 51,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 825506273,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 993576653,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 60000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 976799034,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 60250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2233127062,
+              "pitch": 51
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2906813599,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 976799034,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 808728654,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 758689987,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2890035980,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 72250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2249904681,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 808728654,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 758689987,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 84000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 741912368,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 84250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2249904681,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2890035980,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 741912368,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 792098130,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 993723748,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2889888885,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2940368837,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 96250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2266682300,
+              "pitch": 53,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 792098130,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 993723748,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2889888885,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 108000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1010501367,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 108250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2266682300,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2940368837,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1010501367,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 808875749,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1027278986,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2923591218,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 120250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2283459919,
+              "pitch": 53,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 808875749,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1027278986,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 132000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 1044056605,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 132250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2283459919,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2923591218,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 1044056605,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 758542892,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 926613272,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2839703123,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 144250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2300237538,
+              "pitch": 56,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 758542892,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 926613272,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 156000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 943390891,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 156250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2300237538,
+              "pitch": 56
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2839703123,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 943390891,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 775320511,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 960168510,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2822925504,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 168250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2317015157,
+              "pitch": 53,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 775320511,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 960168510,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 180000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 976946129,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 180250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2317015157,
+              "pitch": 53
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2822925504,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 976946129,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 724987654,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 859502796,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2839556028,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2873258361,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 192250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2333792776,
+              "pitch": 48,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 724987654,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 859502796,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2839556028,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 204000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 876280415,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 204250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2333792776,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2873258361,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 876280415,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 741765273,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3242071789,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 2856480742,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 216250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 2350570395,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 741765273,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3242071789,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 228000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3225294170,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 228250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 2350570395,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 2856480742,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3225294170,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 691432416,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3208516551,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 3041034551,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 240250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 691285321,
+              "pitch": 51,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 691432416,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3208516551,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 252000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3191738932,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 252250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 691285321,
+              "pitch": 51
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 3041034551,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3191738932,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 708210035,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3174961313,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 3024256932,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 264250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 674507702,
+              "pitch": 48,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 708210035,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3174961313,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 276000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3158183694,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 276250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 674507702,
+              "pitch": 48
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 3024256932,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3158183694,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 926319082,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3141406075,
+              "pitch": 42,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/mid",
+              "id": 2856333647,
+              "pitch": 36,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 860194344,
+              "pitch": 49,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 288250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 657730083,
+              "pitch": 55,
+              "velocity": 80,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 926319082,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3141406075,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/mid",
+              "id": 2856333647,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 300000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3124628456,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 300250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 657730083,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 860194344,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3124628456,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 943096701,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3107850837,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 876971963,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 312250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 640952464,
+              "pitch": 55,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 943096701,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3107850837,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 324000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 3091073218,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 324250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 640952464,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 876971963,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 3091073218,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 892910939,
+              "pitch": 36,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2806000790,
+              "pitch": 42,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 893749582,
+              "pitch": 49,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 336250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 758395797,
+              "pitch": 59,
+              "velocity": 79,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 892910939,
+              "pitch": 36
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2806000790,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 348000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2822778409,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 348250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 758395797,
+              "pitch": 59
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 893749582,
+              "pitch": 49
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2822778409,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums",
+              "id": 876133320,
+              "pitch": 38,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2772445552,
+              "pitch": 42,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/full",
+              "id": 910527201,
+              "pitch": 49,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 360250,
+            "kind": {
+              "kind": "noteOn",
+              "track": "bass",
+              "id": 741618178,
+              "pitch": 55,
+              "velocity": 78,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums",
+              "id": 876133320,
+              "pitch": 38
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2772445552,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 372000,
+            "kind": {
+              "kind": "noteOn",
+              "track": "drums/soft",
+              "id": 2789223171,
+              "pitch": 42,
+              "velocity": 73,
+              "articulation": null,
+              "glide": false
+            }
+          },
+          {
+            "frame": 372250,
+            "kind": {
+              "kind": "noteOff",
+              "track": "bass",
+              "id": 741618178,
+              "pitch": 55
+            }
+          },
+          {
+            "frame": 384000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/soft",
+              "id": 2789223171,
+              "pitch": 42
+            }
+          },
+          {
+            "frame": 408000,
+            "kind": {
+              "kind": "noteOff",
+              "track": "drums/full",
+              "id": 910527201,
+              "pitch": 49
+            }
+          }
+        ],
+        "automation": [],
+        "dependencies": [],
+        "hash": "162ff8774d9c9ce8"
+      }
+    }
+  ]
+}

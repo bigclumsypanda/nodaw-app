@@ -1,0 +1,14 @@
+[package]
+name = "rustysynth"
+version = "1.3.7"
+authors = ["Nobuaki Tanaka"]
+edition = "2021"
+description = "A SoundFont MIDI synthesizer written in pure Rust (vendored for NoDAW, see NODAW.txt)"
+repository = "https://github.com/sinshu/rustysynth"
+license = "MIT"
+keywords = ["soundfont", "midi", "synthesizer", "audio", "music"]
+categories = ["multimedia::audio"]
+
+[dependencies]
+# Target-independent float math, so native and wasm32 renders are bit-identical.
+libm = "0.2.16"

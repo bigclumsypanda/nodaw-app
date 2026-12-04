@@ -1,0 +1,1 @@
+export const SONG_DELETED_NOTICE_MS = 8_000;

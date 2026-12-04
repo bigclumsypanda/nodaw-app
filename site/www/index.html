@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en-US" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>NoDAW: make music and sound effects by describing them</title>
+    <meta
+      name="description"
+      content="NoDAW is a free, open-source desktop studio for Windows, macOS and Linux. An assistant writes your song as a text score, NoDAW plays it with recorded instruments, a mix and a master, and every note stays editable."
+    />
+    <link rel="canonical" href="https://bigclumsypanda.github.io/nodaw-app/" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16151b" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NoDAW" />
+    <meta property="og:title" content="NoDAW: make music and sound effects by describing them" />
+    <meta
+      property="og:description"
+      content="A free, open-source desktop studio where an assistant writes the score and you keep every note."
+    />
+    <meta property="og:url" content="https://bigclumsypanda.github.io/nodaw-app/" />
+    <meta
+      property="og:image"
+      content="https://bigclumsypanda.github.io/nodaw-app/assets/social-512.png"
+    />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta
+      property="og:image:alt"
+      content="The NoDAW app icon: six white level bars on a violet rounded square"
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/logo-256.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/Geist-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script type="module" src="assets/js/site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NoDAW",
+        "description": "A desktop, AI-first workstation for instrumental music and sound effects. An assistant edits a text score through a compact set of tools, and a purpose-built audio engine plays it with recorded instruments, an automatic mix and a master.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS 14 or newer (Apple Silicon), Linux",
+        "url": "https://bigclumsypanda.github.io/nodaw-app/",
+        "downloadUrl": "https://github.com/bigclumsypanda/nodaw-app/releases/latest",
+        "image": "https://bigclumsypanda.github.io/nodaw-app/assets/social-512.png",
+        "license": "https://opensource.org/license/mit",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Andrii Plaksin" }
+      }
+    </script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="logo-gradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#241e52" />
+          <stop offset="1" stop-color="#553096" />
+        </linearGradient>
+      </defs>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path class="fill" d="M8 5.5v13l10.5-6.5z" />
+      </symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24">
+        <path class="fill" d="M7 7h10v10H7z" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path
+          d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"
+        />
+      </symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24">
+        <path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <path d="M9 9h10v11H9zM15 9V4H5v11h4" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="g-drums" viewBox="0 0 24 24">
+        <path
+          d="M3.5 15.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M7 15.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 9h6v4.5h-6zM18 13.5V21M1.5 5.5h8M5.5 5.5V10"
+        />
+      </symbol>
+      <symbol id="g-bass" viewBox="0 0 24 24">
+        <g transform="rotate(35 12 12)">
+          <path
+            d="M11 13 9.3 10.6c-.4-.5-1.2-.4-1.4.2C7.4 12.4 6.5 14 6.5 16.8c0 3 2.5 5.2 5.5 5.2s5.5-2.2 5.5-5c0-2-1-3.3-1.6-4.5-.3-.6-1-.6-1.3-.1L13 13M11 13V3.5h2V13M9.5 4H11M9.5 6.5H11M13 4h1.5M13 6.5h1.5M10.3 17.5h3.4"
+          />
+        </g>
+      </symbol>
+      <symbol id="g-epiano" viewBox="0 0 24 24">
+        <path d="M3 6h18v6H3zM3 9h18M7.5 9v3M12 9v3M16.5 9v3M7 12l10 8M17 12 7 20" />
+      </symbol>
+      <symbol id="g-piano" viewBox="0 0 24 24">
+        <path d="M3 11h18v3H3zM5 11 19 5M15 11V7M5 14v6M19 14v6M12 14v3" />
+      </symbol>
+      <symbol id="g-pad" viewBox="0 0 24 24">
+        <path
+          d="M2 7q2.5-2 5 0t5 0t5 0t5 0M2 12q2.5-2 5 0t5 0t5 0t5 0M2 17q2.5-2 5 0t5 0t5 0t5 0"
+        />
+      </symbol>
+      <symbol id="g-organ" viewBox="0 0 24 24">
+        <path
+          d="M2 21h20M3 21v-9l1-1 1 1v9M7 21V8l1-1 1 1v13M11 21V4l1-1 1 1v17M15 21V8l1-1 1 1v13M19 21v-9l1-1 1 1v9"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top" aria-label="NoDAW, back to top">
+          <svg class="brand-mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+            <rect
+              class="logo-tile"
+              x="92"
+              y="92"
+              width="840"
+              height="840"
+              rx="200"
+              fill="url(#logo-gradient)"
+            />
+            <rect class="logo-bar" x="228" y="402" width="64" height="219" rx="32" />
+            <rect class="logo-bar" x="329" y="318" width="64" height="387" rx="32" />
+            <rect class="logo-bar" x="430" y="234" width="64" height="555" rx="32" />
+            <rect class="logo-bar" x="530" y="343" width="64" height="337" rx="32" />
+            <rect class="logo-bar" x="631" y="276" width="64" height="471" rx="32" />
+            <rect class="logo-bar" x="732" y="385" width="64" height="253" rx="32" />
+          </svg>
+          <span>NoDAW</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="#assistant">How it works</a></li>
+            <li><a href="#studio">Studio</a></li>
+            <li><a href="#ai">Your AI</a></li>
+            <li><a href="#open-source">Open source</a></li>
+            <li><a href="https://github.com/bigclumsypanda/nodaw-app">GitHub</a></li>
+          </ul>
+        </nav>
+        <a class="button button-small" href="#download">Download</a>
+      </div>
+      <div class="scroll-head" aria-hidden="true"></div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Free and open source <span data-version>· Beta</span>
+            </p>
+            <h1 id="hero-title">Make music and sound effects by describing&nbsp;them.</h1>
+            <p class="lead">
+              NoDAW is a desktop studio built around an assistant. Tell it what you hear in your
+              head: it writes the song as a score of sections, tracks and patterns, and NoDAW's
+              audio engine plays it with recorded instruments, a mix and a master. Every note stays
+              yours to change.
+            </p>
+            <div class="cta-row">
+              <a
+                class="button button-primary"
+                href="https://github.com/bigclumsypanda/nodaw-app/releases/latest"
+                data-dl-primary
+              >
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#i-download" />
+                </svg>
+                <span data-dl-label>Download NoDAW</span>
+              </a>
+              <a class="button button-ghost" href="https://github.com/bigclumsypanda/nodaw-app">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code" /></svg>
+                <span>Source on GitHub</span>
+              </a>
+            </div>
+            <p class="cta-meta" data-dl-meta>
+              For Windows 10 and 11, macOS 14 or newer on Apple Silicon, and Linux. MIT license, no
+              account to create.
+            </p>
+          </div>
+
+          <figure class="session" aria-labelledby="session-caption">
+            <div class="session-chat">
+              <p class="bubble bubble-user">
+                <span class="visually-hidden">You:</span> A calm lo-fi loop in D dorian, 78 BPM
+              </p>
+              <ul class="tool-chips" aria-label="Tools the assistant called">
+                <li class="tool-chip">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-wrench" />
+                  </svg>
+                  set_song · form, chords
+                </li>
+                <li class="tool-chip">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-wrench" />
+                  </svg>
+                  write_tracks · drums, bass, keys
+                </li>
+                <li class="tool-chip">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#i-wave" />
+                  </svg>
+                  listen · A
+                </li>
+              </ul>
+              <p class="bubble bubble-agent">
+                <span class="visually-hidden">Assistant:</span> Done: swung drums, a round bass and
+                an electric piano on Dm7, Gm7, C and Fmaj7. Have a listen.
+              </p>
+            </div>
+            <div class="player">
+              <button class="play-button" type="button" data-sketch-toggle>
+                <svg class="icon icon-play" aria-hidden="true" focusable="false">
+                  <use href="#i-play" />
+                </svg>
+                <svg class="icon icon-stop" aria-hidden="true" focusable="false">
+                  <use href="#i-stop" />
+                </svg>
+                <span data-sketch-label>Play the sketch</span>
+              </button>
+              <svg class="logo-meter" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+                <rect
+                  class="logo-tile"
+                  x="92"
+                  y="92"
+                  width="840"
+                  height="840"
+                  rx="200"
+                  fill="url(#logo-gradient)"
+                />
+                <rect class="logo-bar" data-band x="228" y="402" width="64" height="219" rx="32" />
+                <rect class="logo-bar" data-band x="329" y="318" width="64" height="387" rx="32" />
+                <rect class="logo-bar" data-band x="430" y="234" width="64" height="555" rx="32" />
+                <rect class="logo-bar" data-band x="530" y="343" width="64" height="337" rx="32" />
+                <rect class="logo-bar" data-band x="631" y="276" width="64" height="471" rx="32" />
+                <rect class="logo-bar" data-band x="732" y="385" width="64" height="253" rx="32" />
+              </svg>
+              <p class="player-note">
+                <span class="player-time" data-sketch-time aria-hidden="true">8 bars · 25 s</span>
+                <span>Plays only when you press it</span>
+              </p>
+            </div>
+            <figcaption id="session-caption">
+              How a session starts. The sketch is synthesized in your browser for this page; NoDAW
+              plays the same score with recorded drums, an FM electric piano and a bass, mixed and
+              mastered.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="visually-hidden" role="status" data-sketch-status></p>
+      </section>
+
+      <section class="section section-why" id="why" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Not a DAW with AI bolted on</p>
+            <h2 id="why-title">Start from the sound in your head, not from a wall of buttons.</h2>
+            <p class="section-lead">
+              A conventional DAW asks you to place every note and wire every effect before you hear
+              an idea. In NoDAW you work with sections, tracks, sounds and a chat. Instruments,
+              performance, mix and master defaults live in the engine, so a first draft already
+              sounds like a song, and a stronger model composes better.
+            </p>
+          </div>
+          <ul class="benefits">
+            <li class="benefit">
+              <h3>Ask for a song</h3>
+              <p>
+                Say “a calm lo-fi loop in D dorian” and get sections, tracks and sounds you can
+                change.
+              </p>
+            </li>
+            <li class="benefit">
+              <h3>Change anything by hand</h3>
+              <p>
+                Notes, drums, sounds, effects, automation and the mix are all editable, and every
+                step can be undone.
+              </p>
+            </li>
+            <li class="benefit">
+              <h3>Make sound effects</h3>
+              <p>Describe a sound and keep its variations in a library every project shares.</p>
+            </li>
+            <li class="benefit">
+              <h3>Keep your work</h3>
+              <p>
+                A project is one <code>.nodaw</code> file on your computer with all its songs, and
+                unsaved work comes back after a crash.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="assistant" aria-labelledby="assistant-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">How the assistant works</p>
+            <h2 id="assistant-title">It edits a text score, one tool call at a time.</h2>
+            <p class="section-lead">
+              The score is the source of truth: a few readable lines name the form, the chords, the
+              tracks and what each one plays. The assistant changes it through a compact set of
+              tools, never by rewriting the whole song, and the engine expands it into notes and
+              audio the same way every time.
+            </p>
+          </div>
+
+          <div class="assistant-grid">
+            <ol class="steps">
+              <li>
+                <h3>You describe</h3>
+                <p>
+                  Ask for a whole song, a brighter chorus or a darker bass. Attach pictures,
+                  documents or audio takes, or type <kbd>@</kbd> to point at a track, section or
+                  file.
+                </p>
+              </li>
+              <li>
+                <h3>It writes the score</h3>
+                <p>
+                  Each change it makes is one Undo step. While it works, editing waits; faders, mute
+                  and solo stay live.
+                </p>
+              </li>
+              <li>
+                <h3>It listens</h3>
+                <p>
+                  <code>listen</code> renders a range and returns a strip of the real render with
+                  findings, so the assistant can check its work before it answers.
+                </p>
+              </li>
+              <li>
+                <h3>It asks when the choice is yours</h3>
+                <p>
+                  A question with up to three answers, or up to three sounds for a part that you try
+                  by ear and pick from.
+                </p>
+              </li>
+            </ol>
+
+            <div class="score-demo" data-score-demo>
+              <div
+                class="tool-cards"
+                role="group"
+                aria-label="Tool calls: pick one to see the lines it wrote"
+              >
+                <button class="tool-card" type="button" aria-pressed="true" data-tool="song">
+                  <span class="tool-name">set_song</span>
+                  <span class="tool-what">header, form and chords</span>
+                  <span class="tool-status">Completed · rev 2</span>
+                </button>
+                <button class="tool-card" type="button" aria-pressed="false" data-tool="tracks">
+                  <span class="tool-name">write_tracks</span>
+                  <span class="tool-what">drums, bass, keys</span>
+                  <span class="tool-status">Completed · rev 3</span>
+                </button>
+                <button class="tool-card" type="button" aria-pressed="false" data-tool="controls">
+                  <span class="tool-name">add_controls</span>
+                  <span class="tool-what">keys.drive, keys.brightness</span>
+                  <span class="tool-status">Completed · rev 4</span>
+                </button>
+                <button class="tool-card" type="button" aria-pressed="false" data-tool="mix">
+                  <span class="tool-name">set_mix</span>
+                  <span class="tool-what">master target and profile</span>
+                  <span class="tool-status">Completed · rev 5</span>
+                </button>
+              </div>
+              <figure class="score">
+                <figcaption class="score-title">
+                  <span>lofi.nds</span><span class="score-note">the song as text</span>
+                </figcaption>
+                <pre
+                  class="score-text"
+                  tabindex="0"
+                  aria-label="Score text"
+                ><code><span class="line" data-for="song">song tempo=78 key=D:dorian meter=4/4 swing=0.55 seed=21</span>
+<span class="line" data-for="song">form A:8</span>
+<span class="line" data-for="song">chords A: i7 | iv7 | bVII | bIIImaj7</span>
+<span class="line" data-for="tracks">track drums sound=sfz/big-rusty-drums/kit role=drums</span>
+<span class="line" data-for="tracks">track bass sound=fm/wood-bass role=bass</span>
+<span class="line" data-for="tracks">track keys sound=fm/e-piano role=keys chain=tape-keys</span>
+<span class="line" data-for="tracks">drums A "k . . k s . . . | k . k . s . . k" hats="x*8"</span>
+<span class="line" data-for="tracks">bass A line oct=-1 "c1 - . c1 . . c3 . | c1 - . . c2 . c3 ."</span>
+<span class="line" data-for="tracks">keys A chord voicing=spread vel=66 "1 . . 1 . . 1 ."</span>
+<span class="line" data-for="controls">macro keys.drive = sound.drive range=0..1 default=0.3</span>
+<span class="line" data-for="controls">macro keys.brightness = sound.cutoff range=0.1..0.9 curve=exp</span>
+<span class="line" data-for="mix">master target=streaming profile=lofi</span></code></pre>
+              </figure>
+              <p class="demo-note">
+                Lines adapted from one of NoDAW's reference songs. Tool names and statuses as the
+                chat shows them.
+              </p>
+            </div>
+          </div>
+
+          <div class="chords" data-chords>
+            <div class="chords-copy">
+              <h3>Chords are written as degrees</h3>
+              <p>
+                <code>i7 | iv7 | bVII | bIIImaj7</code> means the same progression in any key, so
+                parts move with the song when you change it. Pick a key and press a chord: it rings
+                for about two seconds.
+              </p>
+            </div>
+            <div class="chords-controls">
+              <fieldset class="keys">
+                <legend>Key</legend>
+                <label><input type="radio" name="chord-key" value="2" checked /> D dorian</label>
+                <label><input type="radio" name="chord-key" value="5" /> F minor</label>
+                <label><input type="radio" name="chord-key" value="9" /> A minor</label>
+              </fieldset>
+              <div class="chord-pads" role="group" aria-label="Chords of section A">
+                <button class="chord-pad" type="button" data-chord="0">
+                  <span class="degree">i7</span><span class="chord-name" data-chord-name>Dm7</span>
+                </button>
+                <button class="chord-pad" type="button" data-chord="1">
+                  <span class="degree">iv7</span><span class="chord-name" data-chord-name>Gm7</span>
+                </button>
+                <button class="chord-pad" type="button" data-chord="2">
+                  <span class="degree">bVII</span><span class="chord-name" data-chord-name>C</span>
+                </button>
+                <button class="chord-pad" type="button" data-chord="3">
+                  <span class="degree">bIIImaj7</span
+                  ><span class="chord-name" data-chord-name>Fmaj7</span>
+                </button>
+              </div>
+              <p class="chord-readout" role="status" data-chord-status></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-board" id="board" aria-labelledby="board-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Your hands on every part</p>
+            <h2 id="board-title">Everything the assistant writes stays editable.</h2>
+            <p class="section-lead">
+              Every section is a column and every track a row. Click a track's instrument to try
+              others by ear, open a clip in the piano roll or drum grid, drag an effect's EQ point,
+              draw automation. Faders, mute and solo stay live while the song plays.
+            </p>
+          </div>
+
+          <div class="board" data-board>
+            <div class="transport">
+              <button class="play-button" type="button" data-sketch-toggle>
+                <svg class="icon icon-play" aria-hidden="true" focusable="false">
+                  <use href="#i-play" />
+                </svg>
+                <svg class="icon icon-stop" aria-hidden="true" focusable="false">
+                  <use href="#i-stop" />
+                </svg>
+                <span data-sketch-label>Play the sketch</span>
+              </button>
+              <dl class="readouts">
+                <div>
+                  <dt>Tempo</dt>
+                  <dd>78 BPM</dd>
+                </div>
+                <div>
+                  <dt>Key</dt>
+                  <dd>D dorian</dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd>4/4</dd>
+                </div>
+                <div>
+                  <dt>Bar</dt>
+                  <dd><span data-bar>1</span> / 8</dd>
+                </div>
+              </dl>
+              <div class="meter meter-master" aria-hidden="true">
+                <span class="meter-label">Master</span>
+                <span class="meter-channel"
+                  ><span class="meter-lit" data-meter="master"></span
+                ></span>
+              </div>
+            </div>
+
+            <div class="lanes" data-lanes>
+              <div class="lane-head-spacer" aria-hidden="true"></div>
+              <div class="ruler" aria-hidden="true">
+                <span class="section-tag">A · 8 bars</span>
+                <span class="ruler-bars" data-ruler></span>
+              </div>
+
+              <div class="track" data-track="drums">
+                <div class="track-head">
+                  <span class="track-badge tone-1" role="img" aria-label="Drums · Drum kit">
+                    <svg class="glyph" aria-hidden="true" focusable="false">
+                      <use href="#g-drums" />
+                    </svg>
+                  </span>
+                  <span class="track-name" id="t-drums">drums</span>
+                  <button
+                    class="ms"
+                    type="button"
+                    aria-pressed="false"
+                    data-mute
+                    aria-label="Mute drums"
+                  >
+                    M
+                  </button>
+                  <button
+                    class="ms ms-solo"
+                    type="button"
+                    aria-pressed="false"
+                    data-solo
+                    aria-label="Solo drums"
+                  >
+                    S
+                  </button>
+                  <label class="fader">
+                    <span class="visually-hidden">drums level</span>
+                    <input type="range" min="-24" max="6" step="0.5" value="0" data-level />
+                    <output data-level-out>0 dB</output>
+                  </label>
+                  <span class="track-meter" aria-hidden="true"
+                    ><span class="meter-lit" data-meter="drums"></span
+                  ></span>
+                </div>
+                <div class="clip" aria-hidden="true">
+                  <svg class="clip-art" data-clip="drums" preserveAspectRatio="none"></svg>
+                </div>
+              </div>
+
+              <div class="track" data-track="bass">
+                <div class="track-head">
+                  <span class="track-badge tone-2" role="img" aria-label="Bass · Bass guitar">
+                    <svg class="glyph" aria-hidden="true" focusable="false">
+                      <use href="#g-bass" />
+                    </svg>
+                  </span>
+                  <span class="track-name">bass</span>
+                  <button
+                    class="ms"
+                    type="button"
+                    aria-pressed="false"
+                    data-mute
+                    aria-label="Mute bass"
+                  >
+                    M
+                  </button>
+                  <button
+                    class="ms ms-solo"
+                    type="button"
+                    aria-pressed="false"
+                    data-solo
+                    aria-label="Solo bass"
+                  >
+                    S
+                  </button>
+                  <label class="fader">
+                    <span class="visually-hidden">bass level</span>
+                    <input type="range" min="-24" max="6" step="0.5" value="0" data-level />
+                    <output data-level-out>0 dB</output>
+                  </label>
+                  <span class="track-meter" aria-hidden="true"
+                    ><span class="meter-lit" data-meter="bass"></span
+                  ></span>
+                </div>
+                <div class="clip" aria-hidden="true">
+                  <svg class="clip-art" data-clip="bass" preserveAspectRatio="none"></svg>
+                </div>
+              </div>
+
+              <div class="track" data-track="keys">
+                <div class="track-head">
+                  <span class="track-badge tone-3" role="img" aria-label="Keys · Electric piano">
+                    <svg class="glyph" aria-hidden="true" focusable="false">
+                      <use href="#g-epiano" />
+                    </svg>
+                  </span>
+                  <span class="track-name">keys</span>
+                  <button
+                    class="ms"
+                    type="button"
+                    aria-pressed="false"
+                    data-mute
+                    aria-label="Mute keys"
+                  >
+                    M
+                  </button>
+                  <button
+                    class="ms ms-solo"
+                    type="button"
+                    aria-pressed="false"
+                    data-solo
+                    aria-label="Solo keys"
+                  >
+                    S
+                  </button>
+                  <label class="fader">
+                    <span class="visually-hidden">keys level</span>
+                    <input type="range" min="-24" max="6" step="0.5" value="0" data-level />
+                    <output data-level-out>0 dB</output>
+                  </label>
+                  <span class="track-meter" aria-hidden="true"
+                    ><span class="meter-lit" data-meter="keys"></span
+                  ></span>
+                </div>
+                <div class="clip" aria-hidden="true">
+                  <svg class="clip-art" data-clip="keys" preserveAspectRatio="none"></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="macro-panel">
+              <div class="macro">
+                <p class="macro-title" id="macro-title">Macro</p>
+                <div
+                  class="knob"
+                  role="slider"
+                  tabindex="0"
+                  aria-labelledby="macro-title macro-name"
+                  aria-valuemin="0.1"
+                  aria-valuemax="0.9"
+                  aria-valuenow="0.45"
+                  aria-valuetext="0.45"
+                  data-knob
+                >
+                  <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                    <path class="knob-track" d="M14.7 49.3A24 24 0 1 1 49.3 49.3" />
+                    <path class="knob-value" data-knob-arc d="M14.7 49.3A24 24 0 1 1 49.3 49.3" />
+                    <g class="knob-cap" data-knob-cap>
+                      <circle cx="32" cy="32" r="16" />
+                      <path d="M32 18v8" />
+                    </g>
+                  </svg>
+                </div>
+                <p class="macro-name" id="macro-name">keys.brightness</p>
+                <p class="macro-value"><output data-knob-out>0.45</output></p>
+              </div>
+              <figure class="eq">
+                <svg
+                  class="eq-plot"
+                  viewBox="0 0 320 120"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <g class="eq-grid" data-eq-grid></g>
+                  <path class="eq-fill" data-eq-fill d="" />
+                  <path class="eq-curve" data-eq-curve d="" />
+                </svg>
+                <div class="eq-axis" data-eq-axis aria-hidden="true"></div>
+                <figcaption>
+                  The low-pass the macro moves on the keys, drawn from the same filter math the
+                  browser plays: <span data-eq-hz>1.5 kHz</span>.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="demo-note board-note">
+            A sketch made in your browser with the Web Audio API to show the controls: up to 25
+            seconds, at a modest level. In NoDAW the same score plays recorded drums, an FM electric
+            piano and a bass, mixed and mastered.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="studio" aria-labelledby="studio-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Studio sound</p>
+            <h2 id="studio-title">Recorded instruments, a mix and a master are built in.</h2>
+            <p class="section-lead">
+              You do not need to own a sample library or know how to mix to hear a finished song.
+              NoDAW plays recorded instruments itself, measures every track and masters the result.
+              The plugins, libraries and amp captures you already own join the same list.
+            </p>
+          </div>
+
+          <div class="studio-grid">
+            <article class="studio-card studio-wide">
+              <h3>Recorded instruments</h3>
+              <p>
+                Studio setup offers 50 free packs: grand and electric pianos, acoustic kits,
+                guitars, basses, saxophones, winds, orchestra, world percussion, sound effects,
+                cabinets and amp captures, with General MIDI as a safety net. Nothing downloads
+                until you choose, and every pack shows its license first.
+              </p>
+              <ul class="instrument-row" aria-label="Some of the kinds of instrument">
+                <li>
+                  <span class="track-badge tone-3" aria-hidden="true"
+                    ><svg class="glyph"><use href="#g-piano" /></svg></span
+                  >Pianos
+                </li>
+                <li>
+                  <span class="track-badge tone-1" aria-hidden="true"
+                    ><svg class="glyph"><use href="#g-drums" /></svg></span
+                  >Drums
+                </li>
+                <li>
+                  <span class="track-badge tone-2" aria-hidden="true"
+                    ><svg class="glyph"><use href="#g-bass" /></svg></span
+                  >Bass
+                </li>
+                <li>
+                  <span class="track-badge tone-3" aria-hidden="true"
+                    ><svg class="glyph"><use href="#g-epiano" /></svg></span
+                  >Electric pianos
+                </li>
+                <li>
+                  <span class="track-badge tone-4" aria-hidden="true"
+                    ><svg class="glyph"><use href="#g-pad" /></svg></span
+                  >Pads
+                </li>
+                <li>
+                  <span class="track-badge tone-3" aria-hidden="true"
+                    ><svg class="glyph"><use href="#g-organ" /></svg></span
+                  >Organs
+                </li>
+              </ul>
+            </article>
+
+            <article class="studio-card">
+              <h3>An automatic mix</h3>
+              <p>
+                Each track is rendered and measured, then trimmed to its role, high-passed under its
+                lowest note, compressed only when it needs it and cut where it masks a more
+                important part. Every decision shows in the Mix drawer and can be switched off.
+              </p>
+              <ul class="decisions" aria-label="Example decisions as the Mix drawer lists them">
+                <li><span class="decision-kind">Trim</span> −2.5 dB to the keys target</li>
+                <li><span class="decision-kind">High-pass</span> at 70 Hz from the lowest note</li>
+                <li>
+                  <span class="decision-kind">Masking cuts</span> −1.5 dB at 400 Hz under bass
+                </li>
+                <li><span class="decision-kind">Pan plan</span> −0.3</li>
+              </ul>
+            </article>
+
+            <article class="studio-card">
+              <h3>A master that measures</h3>
+              <p>
+                The master moves the tone toward a genre profile or a reference track you pick, then
+                sets the loudness for where the song goes.
+              </p>
+              <figure class="tone-chart">
+                <svg viewBox="0 0 300 110" aria-hidden="true" focusable="false">
+                  <path class="tone-band" data-tone-band d="" />
+                  <path class="tone-line" data-tone-line d="" />
+                  <g class="tone-axis" data-tone-axis></g>
+                </svg>
+                <figcaption>
+                  Shaded: NoDAW's lo-fi target. Line: an example mix before the master.
+                </figcaption>
+              </figure>
+              <ul class="chips" aria-label="Loudness targets">
+                <li>Streaming −14 LUFS</li>
+                <li>Apple Music −16</li>
+                <li>Game −18</li>
+                <li>Trailer −12</li>
+                <li>EBU R128 −23</li>
+              </ul>
+            </article>
+
+            <article class="studio-card">
+              <h3>Effects on every track</h3>
+              <p>
+                Tracks, buses and the master each carry their own chain: EQ with draggable points,
+                compressor, saturation, delay, sixteen reverb spaces, Airwindows color and your
+                plugin effects, all editable while the song plays.
+              </p>
+              <figure class="fx-figure">
+                <svg
+                  class="eq-plot eq-static"
+                  viewBox="0 0 320 110"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <g class="eq-grid" data-fx-grid></g>
+                  <path class="eq-fill" data-fx-fill d="" />
+                  <path class="eq-curve" data-fx-curve d="" />
+                </svg>
+                <div class="eq-axis" data-fx-axis aria-hidden="true"></div>
+                <figcaption>
+                  <code
+                    >fx keys = eq 250:-3 10k:+2:highshelf hp=90 | comp thr=-18 ratio=4 | delay 1/8.
+                    pingpong mix=0.2 | reverb plate-dark</code
+                  >
+                </figcaption>
+              </figure>
+            </article>
+
+            <article class="studio-card">
+              <h3>Your plugins</h3>
+              <p>
+                CLAP and VST3<sup>®</sup> plugins on your computer join the sound list, each in its
+                own helper process so a crash does not take NoDAW down. Free plugins such as Surge
+                XT, Dexed, OB-Xf, Dragonfly Reverb and CHOW Tape install from the Plugins page,
+                downloaded from their authors.
+              </p>
+            </article>
+
+            <article class="studio-card">
+              <h3>Amp captures and cabinets</h3>
+              <p>
+                Neural Amp Modeler captures (<code>.nam</code>) and cabinet impulse responses play
+                in NoDAW's own engine, with no plugin needed. Two free packs of high-gain heads and
+                4x12 cabinets are in Studio setup.
+              </p>
+            </article>
+
+            <article class="studio-card">
+              <h3>Your sample libraries</h3>
+              <p>
+                SFZ folders, SoundFont banks, Decent Sampler, Bitwig multisamples and DrumGizmo kits
+                play from where they are. NoDAW reads them and never moves or copies them.
+              </p>
+            </article>
+
+            <article class="studio-card">
+              <h3>Songs that leave the studio</h3>
+              <p>
+                Export a project's songs as MP3, WAV or FLAC with covers and credits, or a song as
+                stems, MIDI, a DAWproject or a REAPER project. A looped stretch exports as a
+                seamless loop with its loop points, or as assets for a game.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-sfx" id="sound-effects" aria-labelledby="sfx-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Sound effects</p>
+            <h2 id="sfx-title">Describe a sound effect, then keep its variants.</h2>
+            <p class="section-lead">
+              Ask for “eight UI clicks” or a heavy door. The assistant writes a synthesis recipe
+              with seeded variants, or the optional Stable Audio 3 Small SFX model makes four
+              variants from your words on your own computer. Effects live in a library every project
+              shares: add one to a song, mention it in the chat, or export it as WAV or MP3.
+            </p>
+          </div>
+
+          <ul class="sfx-grid" data-sfx>
+            <li class="sfx-card" data-sfx-id="coin">
+              <h3>Coin pickup</h3>
+              <code class="recipe"
+                >zzfx blip v=5 freq=988 shape=1 a=0.001 decay=0.6 jump=330 jumptime=0.08 | filter f1
+                lp cutoff=6000 | vary blip.frequency range=950..1030</code
+              >
+              <svg
+                class="sfx-wave"
+                viewBox="0 0 240 48"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path data-sfx-wave d="" />
+              </svg>
+              <div class="variants" role="group" aria-label="Play a variant of Coin pickup">
+                <button type="button" data-variant="1" aria-label="Coin pickup, variant 1">
+                  1
+                </button>
+                <button type="button" data-variant="2" aria-label="Coin pickup, variant 2">
+                  2
+                </button>
+                <button type="button" data-variant="3" aria-label="Coin pickup, variant 3">
+                  3
+                </button>
+                <button type="button" data-variant="4" aria-label="Coin pickup, variant 4">
+                  4
+                </button>
+              </div>
+            </li>
+            <li class="sfx-card" data-sfx-id="laser">
+              <h3>Laser</h3>
+              <code class="recipe"
+                >zzfx zap v=5 freq=1700 shape=2 decay=1.0 slide=-9 dslide=-30 | distortion dist1
+                drive=0.6 | delay tail1 mix=0.34 feedback=0.45</code
+              >
+              <svg
+                class="sfx-wave"
+                viewBox="0 0 240 48"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path data-sfx-wave d="" />
+              </svg>
+              <div class="variants" role="group" aria-label="Play a variant of Laser">
+                <button type="button" data-variant="1" aria-label="Laser, variant 1">1</button>
+                <button type="button" data-variant="2" aria-label="Laser, variant 2">2</button>
+                <button type="button" data-variant="3" aria-label="Laser, variant 3">3</button>
+                <button type="button" data-variant="4" aria-label="Laser, variant 4">4</button>
+              </div>
+            </li>
+            <li class="sfx-card" data-sfx-id="zap">
+              <h3>Zap</h3>
+              <code class="recipe"
+                >zzfx z v=4 freq=1400 shape=2 decay=0.6 slide=-8 dslide=-20 | filter f1 lp
+                cutoff=5000 | vary z.slide range=-10..-6</code
+              >
+              <svg
+                class="sfx-wave"
+                viewBox="0 0 240 48"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path data-sfx-wave d="" />
+              </svg>
+              <div class="variants" role="group" aria-label="Play a variant of Zap">
+                <button type="button" data-variant="1" aria-label="Zap, variant 1">1</button>
+                <button type="button" data-variant="2" aria-label="Zap, variant 2">2</button>
+                <button type="button" data-variant="3" aria-label="Zap, variant 3">3</button>
+                <button type="button" data-variant="4" aria-label="Zap, variant 4">4</button>
+              </div>
+            </li>
+            <li class="sfx-card" data-sfx-id="boom">
+              <h3>Boom</h3>
+              <code class="recipe"
+                >noise n1 level=0.95 | filter f1 lp cutoff=1200 | env fenv d=0.4 -&gt; filter.cutoff
+                | distortion dist1 drive=0.5 | reverb room1 room=0.7</code
+              >
+              <svg
+                class="sfx-wave"
+                viewBox="0 0 240 48"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path data-sfx-wave d="" />
+              </svg>
+              <div class="variants" role="group" aria-label="Play a variant of Boom">
+                <button type="button" data-variant="1" aria-label="Boom, variant 1">1</button>
+                <button type="button" data-variant="2" aria-label="Boom, variant 2">2</button>
+                <button type="button" data-variant="3" aria-label="Boom, variant 3">3</button>
+                <button type="button" data-variant="4" aria-label="Boom, variant 4">4</button>
+              </div>
+            </li>
+          </ul>
+          <p class="visually-hidden" role="status" data-sfx-status></p>
+          <p class="demo-note">
+            The recipes are NoDAW's own, shortened: two built-in effects and two score patches. The
+            page plays a browser imitation of each, about a second long, and draws its waveform.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="ai" aria-labelledby="ai-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Bring your own AI</p>
+            <h2 id="ai-title">Use the model you like, or the agent you already work with.</h2>
+          </div>
+          <div class="ai-grid">
+            <article class="ai-card">
+              <h3>The built-in assistant</h3>
+              <p>
+                Add a provider under AI providers: OpenAI, Anthropic, Google, xAI, Mistral,
+                DeepSeek, Moonshot, Groq, Together, OpenRouter or OpenCode with an API key, your
+                ChatGPT Plus or Pro subscription through a browser sign-in, or a server on your own
+                computer such as LM Studio, Ollama, llama.cpp, vLLM or Jan.
+              </p>
+              <p>
+                Keys are kept in the system's secure store, never in project files. Projects, chats
+                and settings stay on your computer; requests go only to the provider you configure.
+              </p>
+            </article>
+            <article class="ai-card">
+              <h3>Your own agent over MCP</h3>
+              <p>
+                NoDAW runs a local MCP server. Claude Code, Codex, Cursor, VS Code, Zed, LM Studio,
+                Gemini CLI and other MCP clients get the same music tools as the built-in chat, and
+                can set up your studio: install free plugins and content packs, add your sample
+                libraries and amp captures, export songs.
+              </p>
+              <div class="terminal">
+                <p class="terminal-label" id="cmd-claude-label">Claude Code</p>
+                <div class="terminal-line">
+                  <code id="cmd-claude"
+                    >claude mcp add --transport http nodaw http://127.0.0.1:7440/mcp</code
+                  >
+                  <button
+                    class="copy-button"
+                    type="button"
+                    data-copy="cmd-claude"
+                    aria-label="Copy the Claude Code command"
+                  >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="#i-copy" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="terminal-label" id="cmd-codex-label">Codex</p>
+                <div class="terminal-line">
+                  <code id="cmd-codex">codex mcp add nodaw --url http://127.0.0.1:7440/mcp</code>
+                  <button
+                    class="copy-button"
+                    type="button"
+                    data-copy="cmd-codex"
+                    aria-label="Copy the Codex command"
+                  >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="#i-copy" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="terminal-hint" role="status" data-copy-status>
+                  Start the server on NoDAW's MCP server page first. It listens on this computer
+                  only, unless you open it to your local network.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-open" id="open-source" aria-labelledby="open-title">
+        <div class="wrap open-grid">
+          <div>
+            <p class="eyebrow">Open source</p>
+            <h2 id="open-title">MIT licensed: read it, change it, share it.</h2>
+            <p class="section-lead">
+              The code is on GitHub under the MIT License, and the license and third-party notices
+              go with every copy. The music and sounds you make with NoDAW are yours.
+            </p>
+            <p class="link-row">
+              <a href="https://github.com/bigclumsypanda/nodaw-app">Source code</a>
+              <a href="https://github.com/bigclumsypanda/nodaw-app/blob/main/CONTRIBUTING.md"
+                >Contributing</a
+              >
+              <a href="https://github.com/bigclumsypanda/nodaw-app/issues">Report a problem</a>
+              <a href="https://github.com/bigclumsypanda/nodaw-app/blob/main/SECURITY.md"
+                >Security</a
+              >
+            </p>
+          </div>
+          <div class="not-covered">
+            <h3>What the MIT License does not cover</h3>
+            <ul>
+              <li>
+                The NoDAW name and logo. A fork or redistribution that changes the app should use
+                its own name and logo.
+              </li>
+              <li>
+                The VST Compatible logo, a trademark of Steinberg Media Technologies GmbH used under
+                Steinberg's VST Usage Guidelines.
+              </li>
+              <li>
+                The instruments, sample libraries, amp captures and AI models NoDAW downloads. Each
+                comes under its own license, shown before you install it.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-download" id="download" aria-labelledby="download-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Download</p>
+            <h2 id="download-title">Get NoDAW for your computer.</h2>
+            <p class="section-lead" data-version-long>
+              Every file comes from the latest release on GitHub.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="downloads">
+              <caption class="visually-hidden">
+                Installers of the latest release
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">System</th>
+                  <th scope="col">File</th>
+                  <th scope="col"><span class="visually-hidden">Download</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-asset="windows">
+                  <th scope="row">Windows 10 / 11</th>
+                  <td>
+                    <code data-asset-name>NoDAW_&lt;version&gt;_Beta_x64-setup.exe</code>
+                    <span class="size" data-asset-size></span>
+                  </td>
+                  <td>
+                    <a
+                      class="button button-small button-quiet"
+                      data-asset-link
+                      href="https://github.com/bigclumsypanda/nodaw-app/releases/latest"
+                      >Download<span class="visually-hidden"> for Windows</span></a
+                    >
+                  </td>
+                </tr>
+                <tr data-asset="mac">
+                  <th scope="row">macOS 14 or newer (Apple Silicon)</th>
+                  <td>
+                    <code data-asset-name>NoDAW_&lt;version&gt;_Beta_aarch64.dmg</code>
+                    <span class="size" data-asset-size></span>
+                  </td>
+                  <td>
+                    <a
+                      class="button button-small button-quiet"
+                      data-asset-link
+                      href="https://github.com/bigclumsypanda/nodaw-app/releases/latest"
+                      >Download<span class="visually-hidden"> for macOS</span></a
+                    >
+                  </td>
+                </tr>
+                <tr data-asset="appimage">
+                  <th scope="row">Linux, any distribution</th>
+                  <td>
+                    <code data-asset-name>NoDAW_&lt;version&gt;_Beta_amd64.AppImage</code>
+                    <span class="size" data-asset-size></span>
+                  </td>
+                  <td>
+                    <a
+                      class="button button-small button-quiet"
+                      data-asset-link
+                      href="https://github.com/bigclumsypanda/nodaw-app/releases/latest"
+                      >Download<span class="visually-hidden"> the AppImage</span></a
+                    >
+                  </td>
+                </tr>
+                <tr data-asset="deb">
+                  <th scope="row">Ubuntu 22.04 or newer, Debian 12</th>
+                  <td>
+                    <code data-asset-name>NoDAW_&lt;version&gt;_Beta_amd64.deb</code>
+                    <span class="size" data-asset-size></span>
+                  </td>
+                  <td>
+                    <a
+                      class="button button-small button-quiet"
+                      data-asset-link
+                      href="https://github.com/bigclumsypanda/nodaw-app/releases/latest"
+                      >Download<span class="visually-hidden"> the .deb package</span></a
+                    >
+                  </td>
+                </tr>
+                <tr data-asset="rpm">
+                  <th scope="row">Fedora</th>
+                  <td>
+                    <code data-asset-name>NoDAW_&lt;version&gt;_Beta_x86_64.rpm</code>
+                    <span class="size" data-asset-size></span>
+                  </td>
+                  <td>
+                    <a
+                      class="button button-small button-quiet"
+                      data-asset-link
+                      href="https://github.com/bigclumsypanda/nodaw-app/releases/latest"
+                      >Download<span class="visually-hidden"> the .rpm package</span></a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="download-note">
+            When you first start NoDAW, <strong>Studio setup</strong> offers instruments, sounds and
+            optional AI models to download. Pick what you like; you can come back to it any time.
+          </p>
+
+          <div class="launch-grid">
+            <div class="launch">
+              <h3>First launch</h3>
+              <p>
+                NoDAW is free, and its installers are not signed with paid certificates. Your system
+                asks once whether to trust it.
+              </p>
+              <ul class="launch-list">
+                <li>
+                  <strong>Windows:</strong> if SmartScreen says “Windows protected your PC”, click
+                  <b>More info → Run anyway</b>.
+                </li>
+                <li>
+                  <strong>macOS:</strong> drag NoDAW into <b>Applications</b> and open it. If macOS
+                  cannot verify the developer, open
+                  <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. If
+                  it says the app “is damaged”, run this once in Terminal:
+                  <span class="terminal-line terminal-inline">
+                    <code id="cmd-xattr"
+                      >xattr -dr com.apple.quarantine /Applications/NoDAW.app</code
+                    >
+                    <button
+                      class="copy-button"
+                      type="button"
+                      data-copy="cmd-xattr"
+                      aria-label="Copy the Terminal command"
+                    >
+                      <svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="#i-copy" />
+                      </svg>
+                    </button>
+                  </span>
+                </li>
+                <li>
+                  <strong>Linux:</strong> run <code>sudo apt install ./NoDAW_*_amd64.deb</code> or
+                  <code>sudo dnf install ./NoDAW_*_x86_64.rpm</code>, or make the AppImage
+                  executable and start it.
+                </li>
+              </ul>
+              <p>
+                Every release includes <code>SHA256SUMS</code> to verify a download. NoDAW updates
+                itself: it checks new versions against its signing key and asks you before it
+                restarts.
+              </p>
+            </div>
+            <div class="launch">
+              <h3>Getting started</h3>
+              <ol class="start-list">
+                <li>Create a project on the start screen.</li>
+                <li>
+                  Connect an AI under <b>AI providers</b>, or your own agent under
+                  <b>MCP server</b>.
+                </li>
+                <li>Tell the assistant what you want to hear, press play, and shape the result.</li>
+              </ol>
+              <p>
+                A short welcome tour opens on first start and again from its button in the title
+                bar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-support" id="support" aria-labelledby="support-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Support</p>
+            <h2 id="support-title">NoDAW is built by one developer.</h2>
+            <p class="section-lead">If you enjoy it, you can support its development.</p>
+          </div>
+          <ul class="support-grid">
+            <li>
+              <a class="support-card" href="https://en.tipeee.com/andriiplaksin/">
+                <span class="support-name">Tipeee</span>
+                <span>One-time or monthly tips.</span>
+              </a>
+            </li>
+            <li>
+              <a class="support-card" href="https://ko-fi.com/skystm">
+                <span class="support-name">Ko-fi</span>
+                <span>Buy me a coffee, no account needed.</span>
+              </a>
+            </li>
+            <li>
+              <a class="support-card" href="https://www.patreon.com/cw/SkySTM">
+                <span class="support-name">Patreon</span>
+                <span>Monthly support and development updates.</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="NoDAW, back to top">
+            <svg class="brand-mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+              <rect
+                class="logo-tile"
+                x="92"
+                y="92"
+                width="840"
+                height="840"
+                rx="200"
+                fill="url(#logo-gradient)"
+              />
+              <rect class="logo-bar" x="228" y="402" width="64" height="219" rx="32" />
+              <rect class="logo-bar" x="329" y="318" width="64" height="387" rx="32" />
+              <rect class="logo-bar" x="430" y="234" width="64" height="555" rx="32" />
+              <rect class="logo-bar" x="530" y="343" width="64" height="337" rx="32" />
+              <rect class="logo-bar" x="631" y="276" width="64" height="471" rx="32" />
+              <rect class="logo-bar" x="732" y="385" width="64" height="253" rx="32" />
+            </svg>
+            <span>NoDAW</span>
+          </a>
+          <p>© 2026 Andrii Plaksin. Released under the MIT License.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="https://github.com/bigclumsypanda/nodaw-app/releases">Releases</a></li>
+            <li>
+              <a href="https://github.com/bigclumsypanda/nodaw-app/blob/main/LICENSE.txt"
+                >License</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/bigclumsypanda/nodaw-app/blob/main/THIRD_PARTY_NOTICES.txt"
+                >Third-party notices</a
+              >
+            </li>
+            <li><a href="https://github.com/bigclumsypanda/nodaw-app/issues">Issues</a></li>
+          </ul>
+        </nav>
+        <p class="footer-fine">
+          VST is a registered trademark of Steinberg Media Technologies GmbH. This page sets no
+          cookies, has no trackers and loads nothing from other sites except GitHub's list of
+          release files. Its font is Geist, under the
+          <a href="assets/fonts/Geist-OFL.txt">SIL Open Font License</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

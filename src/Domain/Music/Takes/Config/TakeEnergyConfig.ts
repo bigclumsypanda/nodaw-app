@@ -1,0 +1,18 @@
+export const TAKE_ENERGY = {
+  spreadUnits: 1.25,
+  mixUnitDb: { min: 1.5, max: 4 },
+  vocalUnitDb: { min: 1.5, max: 4 },
+  pitchUnit: { min: 2.5, max: 5 },
+  unitCap: 1.5,
+  sungWeights: { mix: 0.35, vocal: 0.3, pitch: 0.35 },
+  tiers: { mid: -0.35, high: 0.2, peak: 0.6 },
+  voicedBeat: 0.3,
+  rangePercentiles: [0.1, 0.9],
+  heldBeats: 1,
+  blocks: "▁▂▃▄▅▆▇█",
+  blockRange: 1,
+  reasonUnits: 0.25,
+  curveLine: 64,
+  differentPitch: 2,
+  sameNotes: 0.5,
+} as const;

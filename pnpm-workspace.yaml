@@ -1,0 +1,18 @@
+allowBuilds:
+  "@google/genai": false
+  dprint: true
+  edgedriver: false
+  esbuild: true
+  geckodriver: false
+  protobufjs: false
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - "@earendil-works/chord@0.87.0"
+  - "@earendil-works/pi-agent-core@0.87.0"
+  - "@earendil-works/pi-ai@0.87.0"
+  - "@earendil-works/pi-telemetry@0.87.0"
+# Only these run install scripts; no other dependency may run postinstall scripts.
+onlyBuiltDependencies:
+  - dprint
+  - esbuild
+  - unrs-resolver

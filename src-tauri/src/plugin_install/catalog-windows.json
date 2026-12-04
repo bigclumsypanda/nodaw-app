@@ -1,0 +1,111 @@
+[
+  {
+    "id": "surge-xt",
+    "name": "Surge XT",
+    "vendor": "Surge Synth Team",
+    "version": "1.3.4",
+    "kind": "instrument",
+    "about": "Hybrid synth with about 3,000 factory and community patches: pads, leads, basses, keys.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/surge-synthesizer/surge/blob/main/LICENSE",
+    "homepage": "https://surge-synthesizer.github.io/",
+    "download": {
+      "url": "https://github.com/surge-synthesizer/releases-xt/releases/download/1.3.4/surge-xt-win64-1.3.4-pluginsonly.zip",
+      "sha256": "564e162c560af07ad4ed47fe1bfcd827cf97a575de30d06c48249aad2e7c35e6",
+      "bytes": 49093875,
+      "archive": "zip"
+    },
+    "files": ["Surge XT.clap", "Surge XT.vst3", "Surge XT Effects.clap", "Surge XT Effects.vst3"],
+    "content": {
+      "download": {
+        "url": "https://github.com/surge-synthesizer/releases-xt/releases/download/1.3.4/surge-xt-portable-content-1.3.4.tar.gz",
+        "sha256": "7ed24822eab69f73101d8558222979b1bceb4882a780292bb7087309b7b101bd",
+        "bytes": 252763750,
+        "archive": "tar.gz"
+      },
+      "from": "Surge Synth Team/SurgeXTData",
+      "to": "SurgeXTData"
+    }
+  },
+  {
+    "id": "ob-xf",
+    "name": "OB-Xf",
+    "vendor": "Surge Synth Team",
+    "version": "1.0.3",
+    "kind": "instrument",
+    "about": "Oberheim OB-X style analog polysynth: warm pads, brass and leads.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/surge-synthesizer/OB-Xf/blob/main/LICENSE",
+    "homepage": "https://surge-synthesizer.github.io/",
+    "download": {
+      "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-Windows-v1.0.3.zip",
+      "sha256": "149fda0649daf8a3aa0851801f92515f0dbf6203acf33c0edc7d3c445e80b1e7",
+      "bytes": 9222959,
+      "archive": "zip"
+    },
+    "files": ["obxf_products/OB-Xf.clap", "obxf_products/OB-Xf.vst3"]
+  },
+  {
+    "id": "dexed",
+    "name": "Dexed",
+    "vendor": "Digital Suburban",
+    "version": "1.0.1",
+    "kind": "instrument",
+    "about": "Six-operator FM synth, DX7 compatible: electric pianos, bells, basses.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/asb2m10/dexed/blob/master/LICENSE",
+    "homepage": "https://asb2m10.github.io/dexed/",
+    "download": {
+      "url": "https://github.com/asb2m10/dexed/releases/download/v1.0.1/Dexed-1.0.1-win.zip",
+      "sha256": "1f118445f2c5c411636bb41ddf8b456db09af74cd38f9ede8a93a01020505f05",
+      "bytes": 9742538,
+      "archive": "zip"
+    },
+    "files": ["Dexed.clap", "Dexed.vst3"]
+  },
+  {
+    "id": "six-sines",
+    "name": "Six Sines",
+    "vendor": "BaconPaul",
+    "version": "1.2.1",
+    "kind": "instrument",
+    "about": "Small six-operator FM synth from the Surge team.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/baconpaul/six-sines/blob/main/LICENSE.md",
+    "homepage": "https://github.com/baconpaul/six-sines",
+    "download": {
+      "url": "https://github.com/baconpaul/six-sines/releases/download/v1.2.1/six-sines-Windows-2026-07-20-18ecb36.zip",
+      "sha256": "9f7c7fa5cb1c5e11b53c0a9306ee443149cc7bc0a109380dbbe1578f3a7b6e5d",
+      "bytes": 22398434,
+      "archive": "zip"
+    },
+    "files": ["installer_copy/Six Sines.clap", "installer_copy/Six Sines.vst3"]
+  },
+  {
+    "id": "dragonfly-reverb",
+    "name": "Dragonfly Reverb",
+    "vendor": "Michael Willis",
+    "version": "3.2.10",
+    "kind": "effect",
+    "about": "Hall, room, plate and early-reflection reverbs.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/michaelwillis/dragonfly-reverb/blob/master/LICENSE",
+    "homepage": "https://michaelwillis.github.io/dragonfly-reverb/",
+    "download": {
+      "url": "https://github.com/michaelwillis/dragonfly-reverb/releases/download/3.2.10/dragonfly-reverb-3.2.10-win64.zip",
+      "sha256": "ca5f35f9dcd9a33f06490d3c92f04061a1a798cb81257d5ca5851bdda0824c66",
+      "bytes": 22447365,
+      "archive": "zip"
+    },
+    "files": [
+      "dragonfly-reverb-3.2.10/DragonflyEarlyReflections.clap",
+      "dragonfly-reverb-3.2.10/DragonflyEarlyReflections.vst3",
+      "dragonfly-reverb-3.2.10/DragonflyHallReverb.clap",
+      "dragonfly-reverb-3.2.10/DragonflyHallReverb.vst3",
+      "dragonfly-reverb-3.2.10/DragonflyPlateReverb.clap",
+      "dragonfly-reverb-3.2.10/DragonflyPlateReverb.vst3",
+      "dragonfly-reverb-3.2.10/DragonflyRoomReverb.clap",
+      "dragonfly-reverb-3.2.10/DragonflyRoomReverb.vst3"
+    ]
+  }
+]

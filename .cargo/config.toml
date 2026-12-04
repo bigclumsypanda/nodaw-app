@@ -1,0 +1,3 @@
+# 64-bit counters fit a JavaScript number (the song cap is 172.8M frames), so ts-rs exports u64/i64 as number.
+[env]
+TS_RS_LARGE_INT = "number"

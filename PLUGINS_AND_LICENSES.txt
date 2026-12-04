@@ -1,0 +1,40 @@
+Plugins and licenses
+
+What NoDAW does
+
+- NoDAW ships no third-party plugins. None of its sounds, presets, style
+  cards or templates depends on a plugin: plugin sounds are always optional,
+  and a song that uses a plugin you do not have plays a stand-in (or its
+  frozen recording) instead.
+- NoDAW loads only the CLAP and VST3® plugins you installed yourself, each
+  in a separate helper program (nodaw-plugin-host). The app talks to it through a
+  pipe and a shared audio buffer.
+- The helper is given the plugin's file, the shared audio buffer and the
+  control channel. It is not given your API keys or other secrets, NoDAW's
+  database or your project files, and its environment is cleared of NoDAW's
+  settings. A plugin still runs with your user rights and can read what you
+  can read: NoDAW keeps a crashing plugin from taking the app down; it does
+  not sandbox or vet plugins.
+
+Licenses of plugins
+
+- Every plugin is licensed by its own author. Many free plugins (Surge XT,
+  Dexed, OB-Xf, Dragonfly Reverb) are GPL-licensed; you get them from their
+  authors, and they run as separate programs. LSP Plugins are LGPL; Airwindows
+  Consolidated is MIT.
+- A plugin's sound content can have its own terms. Vital's source code is
+  GPL-3.0, but its factory presets and its name are not redistributable;
+  NoDAW never ships or indexes such content as its own.
+- VST is a registered trademark of Steinberg Media Technologies GmbH. NoDAW
+  names VST3 only to say which plugins it loads, shows the VST Compatible
+  Logo where it does, and follows Steinberg's VST Usage Guidelines.
+
+Libraries NoDAW uses to host plugins
+
+- The CLAP interface and the clack host library are licensed MIT or
+  Apache-2.0; the VST3 interface bindings (vst3 crate, generated from the
+  VST 3 SDK, which Steinberg licenses under MIT since version 3.8) are MIT or
+  Apache-2.0. Their notices are in Third-party licenses.
+
+This is an engineering reading of the licenses, not legal advice. Shipping
+plugins together with NoDAW would need its own legal review.

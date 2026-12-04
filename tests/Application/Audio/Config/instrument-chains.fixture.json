@@ -1,0 +1,2069 @@
+{
+  "chains": [
+    {
+      "id": "guitar-clean",
+      "makeupDb": 3.1,
+      "inserts": [
+        {
+          "kind": "compressor",
+          "params": {
+            "thresholdDb": -24,
+            "ratio": 3,
+            "attackMs": 10,
+            "releaseMs": 140,
+            "kneeDb": 6,
+            "makeupDb": 4,
+            "mix": 1,
+            "sidechain": null
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "FireAmp",
+            "values": {
+              "gain": 0.255,
+              "tone": 0.5,
+              "output": 0.8,
+              "drywet": 1
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Cabs2",
+            "values": {
+              "lowpass": 0.7,
+              "hipass": 0.15
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "FireAmp",
+                "values": {
+                  "gain": 0.15,
+                  "tone": 0.5,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.7,
+                  "hipass": 0.15
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "FireAmp",
+                "values": {
+                  "gain": 0.45,
+                  "tone": 0.5,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.7,
+                  "hipass": 0.15
+                },
+                "mix": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "FireAmp",
+                "values": {
+                  "gain": 0.255,
+                  "tone": 0.2,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.45,
+                  "hipass": 0.15
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "FireAmp",
+                "values": {
+                  "gain": 0.255,
+                  "tone": 0.8,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.95,
+                  "hipass": 0.15
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guitar-crunch",
+      "makeupDb": -8.5,
+      "inserts": [
+        {
+          "kind": "compressor",
+          "params": {
+            "thresholdDb": -24,
+            "ratio": 3,
+            "attackMs": 10,
+            "releaseMs": 140,
+            "kneeDb": 6,
+            "makeupDb": 4,
+            "mix": 1,
+            "sidechain": null
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "GrindAmp",
+            "values": {
+              "gain": 0.452,
+              "tone": 0.5,
+              "output": 0.8,
+              "drywet": 1
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Cabs2",
+            "values": {
+              "lowpass": 0.625,
+              "hipass": 0.2
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "GrindAmp",
+                "values": {
+                  "gain": 0.2,
+                  "tone": 0.5,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.625,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "GrindAmp",
+                "values": {
+                  "gain": 0.8,
+                  "tone": 0.5,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.625,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "GrindAmp",
+                "values": {
+                  "gain": 0.452,
+                  "tone": 0.2,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.4,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "GrindAmp",
+                "values": {
+                  "gain": 0.452,
+                  "tone": 0.8,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.85,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guitar-lead",
+      "makeupDb": -8.7,
+      "inserts": [
+        {
+          "kind": "compressor",
+          "params": {
+            "thresholdDb": -24,
+            "ratio": 3,
+            "attackMs": 10,
+            "releaseMs": 140,
+            "kneeDb": 6,
+            "makeupDb": 4,
+            "mix": 1,
+            "sidechain": null
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "LeadAmp",
+            "values": {
+              "gain": 0.6,
+              "tone": 0.55,
+              "output": 0.8,
+              "drywet": 1
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Cabs2",
+            "values": {
+              "lowpass": 0.625,
+              "hipass": 0.2
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "delay",
+          "params": {
+            "frames": 24000,
+            "feedback": 0.3,
+            "mix": 0.18,
+            "damping": 0.5,
+            "pingPong": false,
+            "sync": "1/8D",
+            "bpm": 120
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 0.3,
+                  "tone": 0.55,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.625,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.3,
+                "mix": 0.18,
+                "damping": 0.5,
+                "pingPong": false,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 0.9,
+                  "tone": 0.55,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.625,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.3,
+                "mix": 0.18,
+                "damping": 0.5,
+                "pingPong": false,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 0.6,
+                  "tone": 0.25,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.4,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.3,
+                "mix": 0.18,
+                "damping": 0.5,
+                "pingPong": false,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 0.6,
+                  "tone": 0.85,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.85,
+                  "hipass": 0.2
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.3,
+                "mix": 0.18,
+                "damping": 0.5,
+                "pingPong": false,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guitar-high-gain",
+      "makeupDb": -10.5,
+      "inserts": [
+        {
+          "kind": "gate",
+          "params": {
+            "thresholdDb": -58,
+            "rangeDb": -80,
+            "attackMs": 0.3,
+            "holdMs": 30,
+            "releaseMs": 70
+          }
+        },
+        {
+          "kind": "compressor",
+          "params": {
+            "thresholdDb": -24,
+            "ratio": 3,
+            "attackMs": 10,
+            "releaseMs": 140,
+            "kneeDb": 6,
+            "makeupDb": 4,
+            "mix": 1,
+            "sidechain": null
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "LeadAmp",
+            "values": {
+              "gain": 0.84,
+              "tone": 0.525,
+              "output": 0.8,
+              "drywet": 1
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Cabs2",
+            "values": {
+              "lowpass": 0.6,
+              "hipass": 0.3
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "gate",
+              "params": {
+                "thresholdDb": -58,
+                "rangeDb": -80,
+                "attackMs": 0.3,
+                "holdMs": 30,
+                "releaseMs": 70
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 0.6,
+                  "tone": 0.525,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.6,
+                  "hipass": 0.3
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "gate",
+              "params": {
+                "thresholdDb": -58,
+                "rangeDb": -80,
+                "attackMs": 0.3,
+                "holdMs": 30,
+                "releaseMs": 70
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 1,
+                  "tone": 0.525,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.6,
+                  "hipass": 0.3
+                },
+                "mix": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "min": [
+            {
+              "kind": "gate",
+              "params": {
+                "thresholdDb": -58,
+                "rangeDb": -80,
+                "attackMs": 0.3,
+                "holdMs": 30,
+                "releaseMs": 70
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 0.84,
+                  "tone": 0.25,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.4,
+                  "hipass": 0.3
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "gate",
+              "params": {
+                "thresholdDb": -58,
+                "rangeDb": -80,
+                "attackMs": 0.3,
+                "holdMs": 30,
+                "releaseMs": 70
+              }
+            },
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 3,
+                "attackMs": 10,
+                "releaseMs": 140,
+                "kneeDb": 6,
+                "makeupDb": 4,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "LeadAmp",
+                "values": {
+                  "gain": 0.84,
+                  "tone": 0.8,
+                  "output": 0.8,
+                  "drywet": 1
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.8,
+                  "hipass": 0.3
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass-di",
+      "makeupDb": -2.8,
+      "inserts": [
+        {
+          "kind": "compressor",
+          "params": {
+            "thresholdDb": -24,
+            "ratio": 4,
+            "attackMs": 15,
+            "releaseMs": 180,
+            "kneeDb": 6,
+            "makeupDb": 5,
+            "mix": 1,
+            "sidechain": null
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Tube2",
+            "values": {
+              "input": 0.5,
+              "tube": 0.304
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Cabs2",
+            "values": {
+              "lowpass": 0.82,
+              "hipass": 0
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.82,
+                  "hipass": 0
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.8
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.82,
+                  "hipass": 0
+                },
+                "mix": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.304
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 0.55,
+                  "hipass": 0
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.304
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Cabs2",
+                "values": {
+                  "lowpass": 1,
+                  "hipass": 0
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass-amp",
+      "makeupDb": -0.6,
+      "inserts": [
+        {
+          "kind": "compressor",
+          "params": {
+            "thresholdDb": -24,
+            "ratio": 4,
+            "attackMs": 15,
+            "releaseMs": 180,
+            "kneeDb": 6,
+            "makeupDb": 5,
+            "mix": 1,
+            "sidechain": null
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "BassAmp",
+            "values": {
+              "high": 0.6,
+              "dry": 0.4,
+              "dub": 0.352,
+              "sub": 0
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "BassAmp",
+                "values": {
+                  "high": 0.6,
+                  "dry": 0.4,
+                  "dub": 0.1,
+                  "sub": 0
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "BassAmp",
+                "values": {
+                  "high": 0.6,
+                  "dry": 0.4,
+                  "dub": 0.8,
+                  "sub": 0
+                },
+                "mix": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "BassAmp",
+                "values": {
+                  "high": 0.3,
+                  "dry": 0.4,
+                  "dub": 0.352,
+                  "sub": 0
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -24,
+                "ratio": 4,
+                "attackMs": 15,
+                "releaseMs": 180,
+                "kneeDb": 6,
+                "makeupDb": 5,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "BassAmp",
+                "values": {
+                  "high": 0.9,
+                  "dry": 0.4,
+                  "dub": 0.352,
+                  "sub": 0
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epiano",
+      "makeupDb": 2.5,
+      "inserts": [
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Tube2",
+            "values": {
+              "input": 0.5,
+              "tube": 0.245
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "tremolo",
+          "params": {
+            "rateHz": 4.5,
+            "depth": 0.3,
+            "spread": 0.8
+          }
+        },
+        {
+          "kind": "chorus",
+          "params": {
+            "voices": 2,
+            "rateHz": 0.5,
+            "depthMs": 4,
+            "spread": 0.7,
+            "mix": 0.2
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "tremolo",
+              "params": {
+                "rateHz": 4.5,
+                "depth": 0.3,
+                "spread": 0.8
+              }
+            },
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 2,
+                "rateHz": 0.5,
+                "depthMs": 4,
+                "spread": 0.7,
+                "mix": 0.2
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.7
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "tremolo",
+              "params": {
+                "rateHz": 4.5,
+                "depth": 0.3,
+                "spread": 0.8
+              }
+            },
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 2,
+                "rateHz": 0.5,
+                "depthMs": 4,
+                "spread": 0.7,
+                "mix": 0.2
+              }
+            }
+          ]
+        },
+        {
+          "name": "motion",
+          "min": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.245
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "tremolo",
+              "params": {
+                "rateHz": 4.5,
+                "depth": 0,
+                "spread": 0.8
+              }
+            },
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 2,
+                "rateHz": 0.5,
+                "depthMs": 4,
+                "spread": 0.7,
+                "mix": 0.2
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.245
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "tremolo",
+              "params": {
+                "rateHz": 4.5,
+                "depth": 0.75,
+                "spread": 0.8
+              }
+            },
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 2,
+                "rateHz": 0.5,
+                "depthMs": 4,
+                "spread": 0.7,
+                "mix": 0.2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tape-keys",
+      "makeupDb": 1.2,
+      "inserts": [
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "ToTape9",
+            "values": {
+              "input": 0.485,
+              "flutter": 0.4,
+              "flutspd": 0.3
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Vibrato",
+            "values": {
+              "speed": 0.12,
+              "depth": 0.21,
+              "fmspeed": 0.3,
+              "fmdepth": 0.1,
+              "invwet": 1
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.35,
+                  "flutter": 0.4,
+                  "flutspd": 0.3
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Vibrato",
+                "values": {
+                  "speed": 0.12,
+                  "depth": 0.21,
+                  "fmspeed": 0.3,
+                  "fmdepth": 0.1,
+                  "invwet": 1
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.8,
+                  "flutter": 0.4,
+                  "flutspd": 0.3
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Vibrato",
+                "values": {
+                  "speed": 0.12,
+                  "depth": 0.21,
+                  "fmspeed": 0.3,
+                  "fmdepth": 0.1,
+                  "invwet": 1
+                },
+                "mix": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "motion",
+          "min": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.485,
+                  "flutter": 0.4,
+                  "flutspd": 0.3
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Vibrato",
+                "values": {
+                  "speed": 0.12,
+                  "depth": 0,
+                  "fmspeed": 0.3,
+                  "fmdepth": 0.1,
+                  "invwet": 1
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.485,
+                  "flutter": 0.4,
+                  "flutspd": 0.3
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Vibrato",
+                "values": {
+                  "speed": 0.12,
+                  "depth": 0.7,
+                  "fmspeed": 0.3,
+                  "fmdepth": 0.1,
+                  "invwet": 1
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pad-lush",
+      "makeupDb": 2.6,
+      "inserts": [
+        {
+          "kind": "chorus",
+          "params": {
+            "voices": 3,
+            "rateHz": 0.35,
+            "depthMs": 5.95,
+            "spread": 0.9,
+            "mix": 0.35
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "ToTape9",
+            "values": {
+              "input": 0.5,
+              "flutter": 0.12,
+              "flutspd": 0.25
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Tube2",
+            "values": {
+              "input": 0.5,
+              "tube": 0.149
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 3,
+                "rateHz": 0.35,
+                "depthMs": 5.95,
+                "spread": 0.9,
+                "mix": 0.35
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.5,
+                  "flutter": 0.12,
+                  "flutspd": 0.25
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 3,
+                "rateHz": 0.35,
+                "depthMs": 5.95,
+                "spread": 0.9,
+                "mix": 0.35
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.5,
+                  "flutter": 0.12,
+                  "flutspd": 0.25
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.55
+                },
+                "mix": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "motion",
+          "min": [
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 3,
+                "rateHz": 0.35,
+                "depthMs": 1,
+                "spread": 0.9,
+                "mix": 0.35
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.5,
+                  "flutter": 0.12,
+                  "flutspd": 0.25
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.149
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "chorus",
+              "params": {
+                "voices": 3,
+                "rateHz": 0.35,
+                "depthMs": 12,
+                "spread": 0.9,
+                "mix": 0.35
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "ToTape9",
+                "values": {
+                  "input": 0.5,
+                  "flutter": 0.12,
+                  "flutspd": 0.25
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.149
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluck-room",
+      "makeupDb": 2,
+      "inserts": [
+        {
+          "kind": "reverb",
+          "params": {
+            "space": "room-small",
+            "room": 0.45,
+            "mix": 0.202,
+            "predelayFrames": 480,
+            "lowCutHz": 250,
+            "highCutHz": 9000
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "motion",
+          "min": [
+            {
+              "kind": "reverb",
+              "params": {
+                "space": "room-small",
+                "room": 0.45,
+                "mix": 0.08,
+                "predelayFrames": 480,
+                "lowCutHz": 250,
+                "highCutHz": 9000
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "reverb",
+              "params": {
+                "space": "room-small",
+                "room": 0.45,
+                "mix": 0.4,
+                "predelayFrames": 480,
+                "lowCutHz": 250,
+                "highCutHz": 9000
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lead-delay",
+      "makeupDb": 0,
+      "inserts": [
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Tube2",
+            "values": {
+              "input": 0.5,
+              "tube": 0.304
+            },
+            "mix": 1
+          }
+        },
+        {
+          "kind": "delay",
+          "params": {
+            "frames": 24000,
+            "feedback": 0.28,
+            "mix": 0.16,
+            "damping": 0.55,
+            "pingPong": true,
+            "sync": "1/8D",
+            "bpm": 120
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.28,
+                "mix": 0.16,
+                "damping": 0.55,
+                "pingPong": true,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.8
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.28,
+                "mix": 0.16,
+                "damping": 0.55,
+                "pingPong": true,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ]
+        },
+        {
+          "name": "motion",
+          "min": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.304
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.1,
+                "mix": 0.16,
+                "damping": 0.55,
+                "pingPong": true,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.304
+                },
+                "mix": 1
+              }
+            },
+            {
+              "kind": "delay",
+              "params": {
+                "frames": 24000,
+                "feedback": 0.5,
+                "mix": 0.16,
+                "damping": 0.55,
+                "pingPong": true,
+                "sync": "1/8D",
+                "bpm": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth-bass",
+      "makeupDb": 0,
+      "inserts": [
+        {
+          "kind": "compressor",
+          "params": {
+            "thresholdDb": -20,
+            "ratio": 3,
+            "attackMs": 20,
+            "releaseMs": 160,
+            "kneeDb": 6,
+            "makeupDb": 3,
+            "mix": 1,
+            "sidechain": null
+          }
+        },
+        {
+          "kind": "airwindows",
+          "params": {
+            "algorithm": "Tube2",
+            "values": {
+              "input": 0.5,
+              "tube": 0.248
+            },
+            "mix": 1
+          }
+        }
+      ],
+      "macros": [
+        {
+          "name": "drive",
+          "min": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -20,
+                "ratio": 3,
+                "attackMs": 20,
+                "releaseMs": 160,
+                "kneeDb": 6,
+                "makeupDb": 3,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0
+                },
+                "mix": 1
+              }
+            }
+          ],
+          "max": [
+            {
+              "kind": "compressor",
+              "params": {
+                "thresholdDb": -20,
+                "ratio": 3,
+                "attackMs": 20,
+                "releaseMs": 160,
+                "kneeDb": 6,
+                "makeupDb": 3,
+                "mix": 1,
+                "sidechain": null
+              }
+            },
+            {
+              "kind": "airwindows",
+              "params": {
+                "algorithm": "Tube2",
+                "values": {
+                  "input": 0.5,
+                  "tube": 0.75
+                },
+                "mix": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

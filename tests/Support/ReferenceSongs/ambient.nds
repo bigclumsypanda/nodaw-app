@@ -1,0 +1,24 @@
+# Ambient pad piece: slow lydian swells, drone, a modelled glass resonance, sparse modelled glass bells, a modelled bowed string answering in B and a granular cloud under the pad. Synth and modelled only, no drums by design.
+song tempo=66 key=D:lydian meter=4/4 seed=66 gen=1 feel=off
+form A:8 B:8 A:4
+chords A: Imaj7 | II | Imaj7 | vii
+chords B: IV | II | vi | Imaj7
+track drone sound=synth/drone role=pad
+track pad sound=synth/shimmer-pad role=pad
+track glass sound=wavetable/glass-pad role=pad
+track bells sound=fm/glass-bell role=lead
+track bow sound=elements/bowed-vibraphone role=lead
+drone A,B line oct=-1 "c1 - - - - - - -"
+pad A,B chord voicing=spread vel=60 "1 - - - - - - -"
+glass B chord voicing=drop2 oct=1 vel=50 humanize=0.2 ". . . . 1 - - -"
+bow B melody oct=-1 vel=64 dyn=mp shape=arch phrase=4 humanize=0.2 "3 - - - - - 2 - | 1 - - - - - - - | 6, - - - 7, - - - | 1 - - - - - - -"
+bells A,B melody vel=58 humanize=0.35 "5 . . . 3' . . . | . . 2' . . . . . | 1' . . 7 . . . . | . . . . 5 . . ."
+macro drone.level = sound.level range=-24..0 default=-6
+macro pad.brightness = sound.cutoff range=0.1..0.9 curve=exp default=0.45
+macro pad.motion = sound.motion range=0..1 default=0.5
+macro glass.level = sound.level range=-24..0 default=-8
+macro bells.density = gen.density range=0..1 default=0.5
+macro bells.space = send.space range=0..1 default=0.6
+macro bow.breath = sound.motion range=0.1..0.9 default=0.5
+mix bells space=0.6 ; glass space=0.5 ; bow space=0.45 ; pad texture=0.5
+master target=streaming reverb=hall profile=ambient

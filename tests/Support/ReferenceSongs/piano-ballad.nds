@@ -1,0 +1,16 @@
+# Solo piano ballad: left-hand chords pedalled with the harmony and a right-hand melody phrased in two-bar arches (soft verse, rising chorus) on the Salamander grand. Sampled.
+song tempo=68 key=C:major meter=4/4 seed=88 gen=1 feel=laidback feel.amount=0.5
+form A:8 B:8 A:8
+chords A: I | vi | IV | V | I | iii | IV | V7sus4
+chords B: vi | IV | I | V | vi | IV | ii7 | V
+track left sound=sfz/salamander/grand role=keys
+track right sound=sfz/salamander/grand role=lead
+left A,B chord voicing=spread vel=58 dyn=p humanize=0.25 "1 . 1 . 1 . 1 ."
+right A melody vel=74 dyn=mp shape=arch phrase=2 humanize=0.3 "3 - 2 1 | 6, - - . | 4 - 3 2 | 5 - - . | 3 - 4 5 | 7 - 6 5 | 6 - 5 4 | 2 - - ."
+right B melody vel=82 dyn=mf shape=rise phrase=4 humanize=0.3 "1' - 7 6 | 4 - 5 6 | 5 - 3 - | 2 - - . | 1' - 2' 3' | 4' - 3' 1' | 2' - 1' 7 | 5 - - ."
+macro left.level = sound.level range=-24..6 default=-3
+macro left.feel = gen.humanize range=0..0.6 default=0.25
+macro right.level = sound.level range=-24..6 default=0
+macro right.room = send.space range=0..0.8 default=0.3
+mix right space=0.3 ; left space=0.3
+master target=streaming reverb=studio profile=pop

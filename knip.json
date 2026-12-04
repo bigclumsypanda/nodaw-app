@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [
+    "src-tauri/**",
+    "scripts/write-checksums.mjs",
+    "src/Application/Audio/Types/**",
+    "public/**",
+    "crates/sfizz-sys/vendor/**",
+    "scripts/content/content-root.d.mts"
+  ],
+  "ignoreExportsUsedInFile": true,
+  "ignoreIssues": {
+    "src/Views/Components/Vendor/**": ["files", "exports", "types", "nsExports", "nsTypes"],
+    "site/**": ["files"]
+  },
+  "ignoreBinaries": ["ffmpeg", "cmake", "uv", "rustc", "dpkg-deb", "cc", "^c\\+\\+$"]
+}

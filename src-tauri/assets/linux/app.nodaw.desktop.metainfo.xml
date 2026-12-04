@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata: Ubuntu's App Center and GNOME Software read the
+     developer, summary and links of an installed package from here. -->
+<component type="desktop-application">
+  <id>app.nodaw.desktop</id>
+  <name>NoDAW</name>
+  <summary>AI-first music and sound-effects workstation</summary>
+  <developer id="io.github.bigclumsypanda">
+    <name>Andrii Plaksin</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <description>
+    <p>
+      NoDAW is a desktop workstation for instrumental music and sound effects.
+      Describe what you want in the chat and shape the result with sections,
+      tracks, sounds and simple controls.
+    </p>
+  </description>
+  <launchable type="desktop-id">NoDAW.desktop</launchable>
+  <url type="homepage">https://github.com/bigclumsypanda/nodaw-app</url>
+  <url type="bugtracker">https://github.com/bigclumsypanda/nodaw-app/issues</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Music</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -1,0 +1,3 @@
+# sfizz rewrites this header (via Config.h.tmp) on every CMake configure; a change must not restart `tauri dev`.
+vendor/sfizz/src/sfizz/Config.h
+vendor/sfizz/src/sfizz/Config.h.tmp

@@ -1,0 +1,1 @@
+export const SCORE_PARSE_MEMO_ENTRIES = 256;

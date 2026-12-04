@@ -1,0 +1,6 @@
+{
+  "title": "Something went wrong",
+  "subtitle": "NoDAW hit an unrecoverable error. Reload NoDAW; if the problem persists, export diagnostics.",
+  "detail": "Error detail",
+  "reload": "Reload NoDAW"
+}

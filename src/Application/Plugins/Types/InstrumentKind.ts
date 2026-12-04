@@ -1,0 +1,18 @@
+export type InstrumentKind =
+  | "piano"
+  | "epiano"
+  | "organ"
+  | "synth-poly"
+  | "synth-bass"
+  | "synth-lead"
+  | "pad"
+  | "orchestral-strings"
+  | "brass"
+  | "woodwinds"
+  | "mallets"
+  | "guitar"
+  | "bass-guitar"
+  | "drums-acoustic"
+  | "drums-electronic"
+  | "world"
+  | "fx";

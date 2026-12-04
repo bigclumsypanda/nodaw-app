@@ -1,0 +1,21 @@
+export type TakeClipPlan = { readonly ok: false; readonly reason: string } | {
+  readonly ok: true;
+  readonly file: string | null;
+  readonly sourceSha256: string | null;
+  readonly missing: boolean;
+  readonly fileStartSeconds: number;
+  readonly separation: "clean" | "fast";
+  readonly clean: { readonly start: number; readonly end: number } | null;
+  readonly sourceBeats: readonly number[];
+  readonly targetBeats: readonly number[];
+  readonly semitones: number;
+  readonly keepFormants: boolean;
+  readonly reverse: boolean;
+  readonly atSeconds: number;
+  readonly playSeconds: number;
+  readonly gainDb: number;
+  readonly fadeInSeconds: number;
+  readonly fadeOutSeconds: number;
+  readonly sourceSpan: { readonly start: number; readonly end: number };
+  readonly warnings: readonly string[];
+};

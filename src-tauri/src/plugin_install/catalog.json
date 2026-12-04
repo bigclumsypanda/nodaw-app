@@ -1,0 +1,197 @@
+[
+  {
+    "id": "surge-xt",
+    "name": "Surge XT",
+    "vendor": "Surge Synth Team",
+    "version": "1.3.4",
+    "kind": "instrument",
+    "about": "Hybrid synth with about 3,000 factory and community patches: pads, leads, basses, keys.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/surge-synthesizer/surge/blob/main/LICENSE",
+    "homepage": "https://surge-synthesizer.github.io/",
+    "download": {
+      "url": "https://github.com/surge-synthesizer/releases-xt/releases/download/1.3.4/surge-xt-linux-1.3.4-pluginsonly.tar.gz",
+      "sha256": "dd431b75f5fa197c4bffa6ca27ca46970f0a94c834119bb1db7decdeec4c28db",
+      "bytes": 97294804,
+      "archive": "tar.gz"
+    },
+    "files": ["Surge XT.clap", "Surge XT.vst3", "Surge XT Effects.clap", "Surge XT Effects.vst3"],
+    "minGlibc": "2.27",
+    "content": {
+      "download": {
+        "url": "https://github.com/surge-synthesizer/releases-xt/releases/download/1.3.4/surge-xt-portable-content-1.3.4.tar.gz",
+        "sha256": "7ed24822eab69f73101d8558222979b1bceb4882a780292bb7087309b7b101bd",
+        "bytes": 252763750,
+        "archive": "tar.gz"
+      },
+      "from": "Surge Synth Team/SurgeXTData",
+      "to": "SurgeXTData"
+    }
+  },
+  {
+    "id": "ob-xf",
+    "name": "OB-Xf",
+    "vendor": "Surge Synth Team",
+    "version": "1.0.3",
+    "kind": "instrument",
+    "about": "Oberheim OB-X style analog polysynth: warm pads, brass and leads.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/surge-synthesizer/OB-Xf/blob/main/LICENSE",
+    "homepage": "https://surge-synthesizer.github.io/",
+    "download": {
+      "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-Linux-v1.0.3.zip",
+      "sha256": "72b60c83cf6426337031df744c34a047104a9d95f1feaf6cd048ecfa39f74c96",
+      "bytes": 21867343,
+      "archive": "zip"
+    },
+    "files": ["obxf_products/OB-Xf.clap", "obxf_products/OB-Xf.vst3"],
+    "minGlibc": "2.30"
+  },
+  {
+    "id": "dexed",
+    "name": "Dexed",
+    "vendor": "Digital Suburban",
+    "version": "1.0.1",
+    "kind": "instrument",
+    "about": "Six-operator FM synth, DX7 compatible: electric pianos, bells, basses.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/asb2m10/dexed/blob/master/LICENSE",
+    "homepage": "https://asb2m10.github.io/dexed/",
+    "download": {
+      "url": "https://github.com/asb2m10/dexed/releases/download/v1.0.1/Dexed-1.0.1-lnx.zip",
+      "sha256": "2bac3d0c4237e8c22c4274b6d5b59fe6329fcae72864f81b5830393eff354fc1",
+      "bytes": 7725160,
+      "archive": "zip"
+    },
+    "files": ["Dexed.clap", "Dexed.vst3"],
+    "minGlibc": "2.38"
+  },
+  {
+    "id": "six-sines",
+    "name": "Six Sines",
+    "vendor": "BaconPaul",
+    "version": "1.2.1",
+    "kind": "instrument",
+    "about": "Small six-operator FM synth from the Surge team.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/baconpaul/six-sines/blob/main/LICENSE.md",
+    "homepage": "https://github.com/baconpaul/six-sines",
+    "download": {
+      "url": "https://github.com/baconpaul/six-sines/releases/download/v1.2.1/six-sines-Linux-2026-07-20-18ecb36.zip",
+      "sha256": "9b5353eebfec3e462c80ed8c0f53c965e6262bb38537518159cce71de7eace41",
+      "bytes": 28862299,
+      "archive": "zip"
+    },
+    "files": ["six-sines_assets/Six Sines.clap", "six-sines_assets/Six Sines.vst3"],
+    "minGlibc": "2.35"
+  },
+  {
+    "id": "dragonfly-reverb",
+    "name": "Dragonfly Reverb",
+    "vendor": "Michael Willis",
+    "version": "3.2.10",
+    "kind": "effect",
+    "about": "Hall, room, plate and early-reflection reverbs.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/michaelwillis/dragonfly-reverb/blob/master/LICENSE",
+    "homepage": "https://michaelwillis.github.io/dragonfly-reverb/",
+    "download": {
+      "url": "https://github.com/michaelwillis/dragonfly-reverb/releases/download/3.2.10/dragonfly-reverb-3.2.10-linux-x86_64.tar.xz",
+      "sha256": "59f1593120de82e31dd194e2ab1536af14fec2b3ec6ec45abf6d9c8ac02ef430",
+      "bytes": 2267368,
+      "archive": "tar.xz"
+    },
+    "files": [
+      "dragonfly-reverb-3.2.10/DragonflyEarlyReflections.clap",
+      "dragonfly-reverb-3.2.10/DragonflyEarlyReflections.vst3",
+      "dragonfly-reverb-3.2.10/DragonflyHallReverb.clap",
+      "dragonfly-reverb-3.2.10/DragonflyHallReverb.vst3",
+      "dragonfly-reverb-3.2.10/DragonflyPlateReverb.clap",
+      "dragonfly-reverb-3.2.10/DragonflyPlateReverb.vst3",
+      "dragonfly-reverb-3.2.10/DragonflyRoomReverb.clap",
+      "dragonfly-reverb-3.2.10/DragonflyRoomReverb.vst3"
+    ],
+    "minGlibc": "2.29"
+  },
+  {
+    "id": "lsp-plugins",
+    "name": "LSP Plugins",
+    "vendor": "Linux Studio Plugins Project",
+    "version": "1.2.35",
+    "kind": "effect",
+    "about": "Linux Studio Plugins: EQs, compressors, limiters, gates, delays and more.",
+    "licence": "LGPL-3.0-or-later (source) + binary EULA",
+    "licenceUrl": "https://github.com/lsp-plugins/lsp-plugins/blob/master/COPYING",
+    "homepage": "https://lsp-plug.in/",
+    "download": {
+      "url": "https://github.com/lsp-plugins/lsp-plugins/releases/download/1.2.35/lsp-plugins-1.2.35-Linux-x86_64.7z",
+      "sha256": "4ef3b2f63b29a522fdaf3a18f879c1c85c82f0bdd1e0b3c849a5f3c4b08d2550",
+      "bytes": 38793460,
+      "archive": "7z"
+    },
+    "files": [
+      "lsp-plugins-1.2.35-Linux-x86_64/CLAP/lsp-plugins.clap",
+      "lsp-plugins-1.2.35-Linux-x86_64/CLAP/liblsp-r3d-glx-lib.so",
+      "lsp-plugins-1.2.35-Linux-x86_64/VST3/lsp-plugins.vst3"
+    ],
+    "minGlibc": "2.29",
+    "terms": "LSP's binary licence (EULA.txt in the archive) applies to downloading and using the official build: free for personal and professional use; its proprietary assets may not be reused in other distributions."
+  },
+  {
+    "id": "chow-tape-model",
+    "name": "CHOW Tape Model",
+    "vendor": "chowdsp",
+    "version": "2.11.4",
+    "kind": "effect",
+    "about": "Analog tape saturation and wow/flutter.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/jatinchowdhury18/AnalogTapeModel/blob/master/LICENSE",
+    "homepage": "https://chowdsp.com/products.html",
+    "download": {
+      "url": "https://github.com/jatinchowdhury18/AnalogTapeModel/releases/download/v2.11.4/ChowTapeModel-Linux-x64-2.11.4.deb",
+      "sha256": "71aaae1c454ac83ac16b248d4cc99c12bf6d11452a87376fcb6b1e79060e3a5c",
+      "bytes": 5112948,
+      "archive": "deb"
+    },
+    "files": ["usr/lib/clap/CHOWTapeModel.clap", "usr/lib/vst3/CHOWTapeModel.vst3"],
+    "minGlibc": "2.29"
+  },
+  {
+    "id": "chow-byod",
+    "name": "BYOD",
+    "vendor": "chowdsp",
+    "version": "1.3.0",
+    "kind": "effect",
+    "about": "Guitar amp and pedal modeller: drive, fuzz, amps, cabinets.",
+    "licence": "GPL-3.0-or-later",
+    "licenceUrl": "https://github.com/Chowdhury-DSP/BYOD/blob/main/LICENSE",
+    "homepage": "https://chowdsp.com/products.html",
+    "download": {
+      "url": "https://github.com/Chowdhury-DSP/BYOD/releases/download/v1.3.0/BYOD-Linux-x64-1.3.0.deb",
+      "sha256": "c1803ae57b717bab04ef2072c10284bcb7d44fbe352d42645075b0c6875c9aeb",
+      "bytes": 22194032,
+      "archive": "deb"
+    },
+    "files": ["usr/lib/clap/BYOD.clap", "usr/lib/vst3/BYOD.vst3"],
+    "minGlibc": "2.30"
+  },
+  {
+    "id": "chow-centaur",
+    "name": "ChowCentaur",
+    "vendor": "chowdsp",
+    "version": "1.4.0",
+    "kind": "effect",
+    "about": "Klon Centaur overdrive pedal model.",
+    "licence": "BSD-3-Clause",
+    "licenceUrl": "https://github.com/jatinchowdhury18/KlonCentaur/blob/master/LICENSE",
+    "homepage": "https://github.com/jatinchowdhury18/KlonCentaur",
+    "download": {
+      "url": "https://github.com/jatinchowdhury18/KlonCentaur/releases/download/v1.4.0/ChowCentaur-Linux-x64-1.4.0.deb",
+      "sha256": "abd0fda32e5b45f0b144ac3d4559009e3b837a9be0b859d99a82c4bba9c52303",
+      "bytes": 2523664,
+      "archive": "deb"
+    },
+    "files": ["usr/lib/vst3/ChowCentaur.vst3"],
+    "minGlibc": "2.27"
+  }
+]

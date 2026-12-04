@@ -1,0 +1,17 @@
+[package]
+name = "fx-sys"
+version = "0.2.0"
+edition = "2021"
+publish = false
+description = "Builds the curated native DSP libraries (Airwindows, CloudSeed, the Rings resonator; MIT) and their C shims"
+license = "MIT"
+links = "nodaw_fx"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+alloc-guard = []
+
+[build-dependencies]
+cc = "1"

@@ -1,0 +1,212 @@
+{
+  "dialog": {
+    "title": "Welcome to NoDAW",
+    "description": "A short tour of how NoDAW works, in {{count}} steps.",
+    "steps": "Tour steps",
+    "step": "Step {{current}} of {{total}}",
+    "goTo": "Step {{index}}: {{title}}",
+    "skip": "Skip tour",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Get started",
+    "screenshot": "Screenshot of NoDAW: {{title}}",
+    "stepRole": "step"
+  },
+  "slides": {
+    "welcome": {
+      "eyebrow": "About two minutes",
+      "title": "Make music by describing it",
+      "body": "Tell the assistant what you hear in your head. It writes a plan of the song — sections, tracks, harmony and patterns — and NoDAW's engine plays it with real instruments, a mix and a master. Every note stays yours to change.",
+      "art": {
+        "describe": "You describe",
+        "describeSample": "Warm synthwave at 110 BPM with a slow build",
+        "score": "The assistant writes the plan",
+        "play": "The engine plays it"
+      }
+    },
+    "mcp": {
+      "eyebrow": "Recommended start",
+      "title": "Bring your own agent over MCP",
+      "body": "NoDAW runs a local MCP server. Connect Claude Code, Codex or any MCP client to it first: your agent can then set up the studio for you — install free plugins and sound packs, add your sample libraries and amp captures — and write, mix and export songs with the same tools as the built-in chat.",
+      "points": {
+        "p1": "Open MCP in the sidebar, on Home or in any project.",
+        "p2": "Start the server; it can start with NoDAW every time.",
+        "p3": "Pick your app or terminal agent and paste its ready entry; Cursor, VS Code and LM Studio add NoDAW in a click."
+      }
+    },
+    "connectAi": {
+      "eyebrow": "For the built-in chat",
+      "title": "Connect an AI model",
+      "body": "The chat inside NoDAW talks to a model of your choice: OpenAI-compatible services or models running on your own computer. Open AI providers in the sidebar, on Home or in a project.",
+      "points": {
+        "p1": "Add a provider: a hosted service, a subscription or a local endpoint.",
+        "p2": "Keys are kept in the system's secure store, never in project files.",
+        "p3": "Pick the default model the assistant answers with."
+      }
+    },
+    "assistant": {
+      "eyebrow": "The assistant",
+      "title": "Talk it through",
+      "body": "The chat on the right is where most songs begin. Ask for a whole song, a brighter chorus or a darker bass: the assistant edits the song and can listen to the result.",
+      "points": {
+        "p1": "Attach images, documents or audio files, or type @ to point at a track, section or file.",
+        "p2": "When a choice is yours, it asks: a question with answers to pick, or a few sounds to try by ear.",
+        "p3": "Each change it makes is one Undo step; while it works, editing waits, faders and mute stay live."
+      },
+      "art": {
+        "user": "Make the chorus brighter and add an arp",
+        "reply": "Done — the chorus pad opens up and a new arp follows the chords. Take a listen.",
+        "toolWrite": "write_tracks · arp",
+        "toolListen": "listen · chorus",
+        "composer": "Ask for a change…",
+        "offer": "Pick the lead",
+        "offerA": "Retro lead",
+        "offerB": "Saw lead",
+        "offerC": "Sync lead"
+      }
+    },
+    "board": {
+      "eyebrow": "The song",
+      "title": "Your song on one board",
+      "body": "Every section of the song is a column and every track a row, grouped by part (drums, bass, keys…). Press Space to play or stop.",
+      "points": {
+        "p1": "Transport: play, loop, tempo, key and time signature; export on the right.",
+        "p2": "The song structure: its sections, as wide as their bars.",
+        "p3": "Tracks: the instrument, level, mute, solo and the track's effects.",
+        "p4": "Clips: what each track plays in each section."
+      }
+    },
+    "sound": {
+      "eyebrow": "Instruments",
+      "title": "Pick an instrument by ear",
+      "body": "Click a track's instrument on the board and the Sound tab opens on it. Recorded instruments, modeled ones, synths, General MIDI and your plugins are all in one list.",
+      "points": {
+        "p1": "What plays now, with Listen to hear the track alone.",
+        "p2": "Categories, one search and the sources as chips.",
+        "p3": "The play button beside a sound plays the track with it; a click keeps it.",
+        "p4": "Shape it: quick controls and a ready-made tone, like an amp or a tape."
+      }
+    },
+    "drawer": {
+      "eyebrow": "Every detail",
+      "title": "Select anything and change it",
+      "body": "Click a clip, track or section and the bottom panel opens it. Everything the assistant writes can be edited by hand.",
+      "points": {
+        "p1": "The selected clip on the board.",
+        "p2": "Clip, Sound, Effects, Inspector and Mix: notes, instrument, effects, details and the mix.",
+        "p3": "The piano roll beside how the clip plays: its style, phrasing and articulation.",
+        "p4": "The selection becomes the chat's focus, so “make this busier” knows what this is."
+      }
+    },
+    "effects": {
+      "eyebrow": "Effects",
+      "title": "Shape every track with effects",
+      "body": "The assistant gives each part an effect chain, and every effect stays yours to change, also while the song plays.",
+      "points": {
+        "p1": "A track's effects under its fader; click one to open it.",
+        "p2": "Every chain: the tracks, the buses and the master.",
+        "p3": "Add effect: single effects, ready-made chains and your plugin effects.",
+        "p4": "The effect's settings: an EQ curve to drag, a compressor with its gain reduction, and more."
+      }
+    },
+    "agent": {
+      "eyebrow": "Your assistant, your way",
+      "title": "Teach the assistant how you work",
+      "body": "The Assistant page holds what the assistant should know in this project. It gets it with every message, in the chat and over MCP.",
+      "points": {
+        "p1": "Project instructions: your style, references, what to avoid. Write anything there.",
+        "p2": "Asking you: let it ask questions and offer sounds to pick, or let it decide alone.",
+        "p3": "Skills: know-how it loads when a task needs it, shared by every project."
+      }
+    },
+    "studio": {
+      "eyebrow": "Sounds and tools",
+      "title": "Grow your studio",
+      "body": "Recorded instruments, plugins, your sample libraries and sound effects are shared with the assistant, so it chooses from what you have.",
+      "points": {
+        "p1": "Studio setup offers recommended packs and free plugins; nothing downloads until you choose.",
+        "p2": "Content, Plugins and Effects are in the sidebar, Files in every project."
+      },
+      "art": {
+        "content": "Sound packs",
+        "contentHint": "Recorded instruments and kits",
+        "plugins": "Plugins",
+        "pluginsHint": "CLAP and VST3 on this computer",
+        "libraries": "Your sample libraries",
+        "librariesHint": "SFZ, SF2, Decent Sampler",
+        "amps": "Amps and cabinets",
+        "ampsHint": "NAM captures and cabinet IRs",
+        "soundEffects": "Sound effects",
+        "soundEffectsHint": "Made from a description, kept for every project",
+        "files": "Project files",
+        "filesHint": "Images, documents, audio files"
+      }
+    },
+    "ready": {
+      "eyebrow": "Ready",
+      "title": "Start your first project",
+      "body": "A project holds as many songs as you like, together with their sounds, files and chats.",
+      "points": {
+        "p1": "The Songs page plays any song and exports them all as MP3, WAV or FLAC, with covers and credits.",
+        "p2": "Undo and Redo cover every change, yours and the assistant's; unsaved work comes back after a crash.",
+        "p3": "Small tips point at what the assistant just did; this tour opens again from its button in the title bar."
+      },
+      "art": {
+        "project": "My first project",
+        "songs": "3 songs",
+        "song1": "Opening theme",
+        "song2": "Night drive",
+        "song3": "Credits",
+        "undo": "Undo",
+        "recovery": "Unsaved work"
+      }
+    }
+  },
+  "tips": {
+    "ok": "OK",
+    "hide": "Don't show again",
+    "settings": "Tip settings",
+    "items": {
+      "chatFocus": {
+        "title": "The assistant knows what you selected",
+        "body": "Your next message carries this selection: \"make this busier\" or \"add strings here\" means the selected section or track. Shift-click to add sections; a request about the whole song still covers all of it. Remove a chip to leave it out."
+      },
+      "cpuLoad": {
+        "title": "Playback is working hard",
+        "body": "A lighter playback quality eases the load and keeps playback smooth; exports always render at full quality.",
+        "step": "Click the meter to choose Playback quality"
+      },
+      "trackSound": {
+        "title": "The assistant picked this instrument",
+        "body": "Want another sound for this part? Try others by ear: each one plays the track before you keep it.",
+        "step": "Click the instrument's name"
+      },
+      "trackEffects": {
+        "title": "The assistant added effects",
+        "body": "They shape how this track sounds, and every setting is yours to change.",
+        "step": "Click an effect to open its settings"
+      },
+      "soundEffects": {
+        "title": "A new sound effect",
+        "body": "The assistant made a sound effect and kept it with your sound effects. Listen to its variants, add one to the song or export it.",
+        "step": "Open Effects in the sidebar"
+      },
+      "export": {
+        "title": "Ready to share",
+        "body": "Export the song as MP3, WAV or FLAC, or a loop or the stems, from this menu."
+      },
+      "projectInstructions": {
+        "title": "Tell the assistant how you work",
+        "body": "The project instructions on the Assistant page go to the assistant with every message: your style, references, what to avoid. Write anything there."
+      },
+      "projectSkills": {
+        "title": "Teach the assistant skills",
+        "body": "Skills are know-how the assistant loads when a task needs it, such as a genre's habits or your mixing rules. Turn them on for this project on the Assistant page."
+      },
+      "welcomeTour": {
+        "title": "The welcome tour, any time",
+        "body": "A minute's walk through the board, the bottom panel and your studio. Open it again from here whenever you like."
+      }
+    }
+  }
+}

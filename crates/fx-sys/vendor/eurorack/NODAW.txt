@@ -1,0 +1,57 @@
+Vendored subset of Mutable Instruments' Eurorack firmware sources, used for the
+`rings` instrument (crates/dsp/src/rings), the `elements` instrument
+and the `granular` effect (crates/dsp/src/elements,
+crates/dsp/src/fx/granular*.rs):
+
+- github.com/pichenettes/eurorack at 08460a69a7e1f7a81c5a2abcc7189c9a6b7208d4
+  (2023-08-16): rings/dsp/{dsp.h, fm_voice.*, follower.h, fx/fx_engine.h,
+  fx/reverb.h, limiter.h, note_filter.h, part.*, patch.h, performance_state.h,
+  plucker.h, resonator.*, string.*} and rings/resources.*;
+  elements/dsp/{dsp.h, exciter.*, fx/{diffuser.h, fx_engine.h, reverb.h},
+  multistage_envelope.*, ominous_voice.*, part.*, patch.h, resonator.*,
+  string.*, tube.*, voice.*}, elements/drivers/debug_pin.h and
+  elements/resources.*;
+  clouds/dsp/{audio_buffer.h, correlator.*, frame.h, fx/{diffuser.h,
+  fx_engine.h, pitch_shifter.h, reverb.h}, grain.h, granular_processor.*,
+  granular_sample_player.h, looping_sample_player.h, mu_law.*, parameters.h,
+  pvoc/*, sample_rate_converter.h, window.h, wsola_sample_player.h},
+  clouds/drivers/debug_pin.h and clouds/resources.*.
+- github.com/pichenettes/stmlib at e3bd7c9cc00e4364166f9905c0509b6ffd0535ec
+  (2023-05-30, the eurorack submodule commit): stmlib.h, dsp/{cosine_oscillator.h,
+  delay_line.h, dsp.h, filter.h, parameter_interpolator.h, units.*, atan.*,
+  rsqrt.h}, fft/shy_fft.h, utils/{buffer_allocator.h, dsp.h, random.*}, LICENSE.
+
+License: MIT (the eurorack README licenses the STM32 projects, Rings, Elements
+and Clouds among them, under MIT; every vendored file carries the MIT notice; stmlib/LICENSE). Copyright
+Emilie Gillet. "Mutable Instruments" is a registered trademark and module names
+are not used in NoDAW product naming or UI copy; they appear only in internal
+identifiers and notices.
+
+Build: compiled with TEST defined (portable C++ instead of the ARM assembly for
+Sqrt/Clip16, as host builds of this code do). Rings runs at 48 kHz in 24-sample
+blocks as on the module. Elements (16-sample blocks) and Clouds (32-frame 16-bit
+blocks) run at their native 32 kHz behind NoDAW's allocation-free 2:3 / 3:2
+polyphase resampler (crates/dsp/src/dsp/rational.rs, 36 frames of delay at
+48 kHz each way, reported as latency). The upstream firmware (UI, drivers,
+calibration, strummer, string synth "easter egg" part, Clouds' codec and
+settings storage) is not vendored. build.rs refuses vendored or shim sources
+that call the C allocator (malloc/calloc/realloc/free; members named `free` and
+`.free()` calls are not allocator calls).
+
+Sanity check: the unmodified upstream Elements part and Clouds
+granular processor, built with `g++ -O2 -DTEST` at 32 kHz, produce bit-identical
+output to the shims at the same seed and controls.
+
+Local changes (everything else is verbatim):
+- stmlib/utils/random.{h,cc}: `Random::rng_state_` is `thread_local`; the shims
+  (native/nodaw_{rings,elements,clouds}_shim.cpp) seed each instance's stream
+  and save/restore it around every call, so an instrument sounds the same whichever thread renders
+  it and whatever else renders beside it.
+- rings/resources.cc, elements/resources.cc: the unused empty lookup-table
+  arrays (`lookup_table_int16_table`, `lookup_table_uint32_table`) hold one
+  `nullptr`; a zero-length array is a GCC extension MSVC refuses.
+- Elements and Clouds sources are otherwise verbatim. Upstream relies on static (zeroed)
+  storage for members `Init` leaves unset (Elements' `Part::panic_`), so the
+  shims build every handle on zeroed memory (`nodaw_new_zeroed`) instead of
+  patching `Init`; `new X{}` is not enough, since the classes' empty
+  user-provided constructors run without zeroing anything.

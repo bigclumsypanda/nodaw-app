@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["src-tauri", "crates/dsp", "crates/dsp-wasm", "crates/sfizz-sys", "crates/fx-sys", "crates/models", "crates/plugin-ipc", "crates/plugin-host", "crates/plugin-host/fixtures", "crates/plugin-host/fixtures-vst3"]
+exclude = ["vendor/mi-plaits-dsp", "vendor/rustysynth"]
+
+# Profiles live at the workspace root; member manifests' profiles are ignored.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev.package.nodaw-dsp]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# No LTO here: float arithmetic is unchanged, so the bit-exact parity comparison still holds.
+[profile.parity]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false

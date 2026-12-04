@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>NoDAW reads your sample libraries, amp captures and the files you or your assistant add to a project, and saves projects and exports where you choose.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>NoDAW reads the audio, pictures and documents you or your assistant add to a project from the Desktop, and saves projects and exports there when you choose.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>NoDAW reads the audio, pictures, documents and sample libraries you or your assistant add from Downloads.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>NoDAW reads sample libraries and project files kept on removable drives.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>NoDAW reads sample libraries and project files kept on network drives.</string>
+</dict>
+</plist>

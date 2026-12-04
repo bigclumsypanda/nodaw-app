@@ -1,0 +1,6 @@
+[toolchain]
+# Pinned for reproducible local gates; do not switch to a floating `stable` channel.
+channel = "1.96.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"
+targets = ["wasm32-unknown-unknown", "x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin"]

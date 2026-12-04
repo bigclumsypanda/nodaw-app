@@ -1,0 +1,1 @@
+export const PROJECT_CHAT_MODEL_ID_SEPARATOR = ":";

@@ -1,0 +1,66 @@
+import { AtSign, AudioLines, Bot, Paperclip, Play, Wrench } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+import { cn } from "@/Views/Lib/Cn/cn";
+import { WELCOME_TOUR_POP, WELCOME_TOUR_RISE } from "@/Views/Models/App/Config/WelcomeTourMotionConfig";
+
+const OFFERS = ["offerA", "offerB", "offerC"] as const;
+const CHIP = "inline-flex items-center gap-1 rounded-md border bg-muted/60 px-2 py-0.5 font-mono text-[10px] text-muted-foreground";
+
+export function WelcomeTourAssistantArt()
+{
+  const { t } = useTranslation("onboarding");
+
+  return (
+    <div className="flex animate-in flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm duration-500 ease-out fill-mode-both fade-in zoom-in-95" style={{ animationDelay: "150ms" }}>
+      <p
+        className="max-w-[85%] animate-in self-end rounded-xl rounded-br-sm bg-primary px-3 py-2 text-xs leading-snug text-primary-foreground duration-500 ease-out fill-mode-both fade-in slide-in-from-right-6"
+        style={{ animationDelay: "450ms" }}
+      >
+        {t("slides.assistant.art.user")}
+      </p>
+      <div className="flex gap-2">
+        <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground", WELCOME_TOUR_POP)} style={{ animationDelay: "850ms" }}>
+          <Bot aria-hidden="true" className="size-3.5" />
+        </span>
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            <span className={cn(CHIP, WELCOME_TOUR_POP)} style={{ animationDelay: "1000ms" }}>
+              <Wrench aria-hidden="true" className="size-3" />
+              {t("slides.assistant.art.toolWrite")}
+            </span>
+            <span className={cn(CHIP, WELCOME_TOUR_POP)} style={{ animationDelay: "1250ms" }}>
+              <AudioLines aria-hidden="true" className="size-3" />
+              {t("slides.assistant.art.toolListen")}
+            </span>
+          </div>
+          <p className={cn("text-xs leading-snug", WELCOME_TOUR_RISE)} style={{ animationDelay: "1550ms" }}>{t("slides.assistant.art.reply")}</p>
+        </div>
+      </div>
+      <div className={cn("flex flex-col gap-2 rounded-lg border bg-muted/40 p-2.5", WELCOME_TOUR_RISE)} style={{ animationDelay: "1850ms" }}>
+        <span className="text-[11px] font-medium">{t("slides.assistant.art.offer")}</span>
+        <div className="flex gap-1.5">
+          {OFFERS.map((offer, index) => (
+            <span
+              key={offer}
+              className={cn(
+                "inline-flex min-w-0 flex-1 items-center gap-1.5 rounded-md border bg-background px-2 py-1 text-[11px]",
+                index === 0 && "border-primary/60 bg-primary/10 text-foreground",
+                WELCOME_TOUR_POP,
+              )}
+              style={{ animationDelay: `${2050 + index * 150}ms` }}
+            >
+              <Play aria-hidden="true" className="size-3 shrink-0 text-primary" />
+              <span className="truncate">{t(`slides.assistant.art.${offer}`)}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className={cn("flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-xs text-muted-foreground", WELCOME_TOUR_RISE)} style={{ animationDelay: "2500ms" }}>
+        <Paperclip aria-hidden="true" className="size-3.5 shrink-0" />
+        <span className="min-w-0 flex-1 truncate">{t("slides.assistant.art.composer")}</span>
+        <AtSign aria-hidden="true" className="size-3.5 shrink-0" />
+      </div>
+    </div>
+  );
+}

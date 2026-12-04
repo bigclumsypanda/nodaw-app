@@ -1,0 +1,51 @@
+import {
+  Activity,
+  ArrowDownToLine,
+  ArrowUpDown,
+  AudioWaveform,
+  Footprints,
+  Gauge,
+  Ghost,
+  Guitar,
+  Hand,
+  MoveRight,
+  Music2,
+  PenLine,
+  Piano,
+  Rows3,
+  Ruler,
+  Shuffle,
+  Spline,
+  TrendingUp,
+  Volume2,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+export const CLIP_STYLE_ICONS: Readonly<Record<string, LucideIcon>> = {
+  block: Piano,
+  written: PenLine,
+  strum: Guitar,
+  pick: Hand,
+  piano: Piano,
+  root8: Rows3,
+  walking: Footprints,
+  octave: ArrowUpDown,
+  syncopated: Shuffle,
+};
+
+export const CLIP_PARAM_ICONS: Readonly<Record<string, LucideIcon>> = {
+  strumSpeed: Gauge,
+  tuning: Music2,
+  pick: Hand,
+  leftHand: Hand,
+  roll: ArrowUpDown,
+  approach: TrendingUp,
+  ghost: Ghost,
+  slide: MoveRight,
+  dynamics: Volume2,
+  shape: Spline,
+  phrase: Ruler,
+  expression: Activity,
+  vibrato: AudioWaveform,
+  pedal: ArrowDownToLine,
+};

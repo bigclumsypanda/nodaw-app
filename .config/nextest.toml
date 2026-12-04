@@ -1,0 +1,27 @@
+[profile.default]
+slow-timeout = { period = "120s" }
+default-filter = "not (binary(content_tuning) | binary(content_preset_levels) | binary(instrument_chains) | test(fetched_packs_parse_when_present) | binary(preset_macros) | binary(preset_levels) | binary(reverb) | binary(export_loudness) | binary(mastering_chain) | binary(auto_mix) | binary(stems) | binary(layer_headroom) | test(/^commands::(game_export|dawproject|export|stems_export|reaper_export|collect_export)::/))"
+
+[profile.render]
+default-filter = "not (binary(content_tuning) | binary(content_preset_levels) | binary(instrument_chains) | test(fetched_packs_parse_when_present))"
+
+[profile.full]
+default-filter = "all()"
+
+# Render-speed measurements need the machine to themselves.
+[[profile.default.overrides]]
+filter = "test(renders_much_faster_than_realtime) | test(a_full_pool_renders_far_faster_than_realtime)"
+threads-required = "num-cpus"
+
+# These run their own worker pool; nextest parallelism on top would multiply peak memory.
+[[profile.default.overrides]]
+filter = "binary(content_tuning) | binary(instrument_chains) | test(gm_presets_are_calibrated_into_their_peak_windows)"
+threads-required = "num-cpus"
+
+[[profile.default.overrides]]
+filter = "binary(content_tuning) | binary(content_preset_levels) | binary(instrument_chains) | binary(preset_macros) | binary(preset_levels)"
+priority = 100
+
+[[profile.default.overrides]]
+filter = "binary(reverb) | binary(export_loudness) | binary(mastering_chain) | binary(auto_mix) | binary(stems) | binary(offline_render) | binary(layer_headroom) | binary(exact_parity) | test(/^commands::(game_export|dawproject|export|stems_export|reaper_export|collect_export)::/) | test(real_catalog_archives_unpack_to_their_plugin_files)"
+priority = 50

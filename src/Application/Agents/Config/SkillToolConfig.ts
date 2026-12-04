@@ -1,0 +1,3 @@
+export const MAX_SKILL_TOOL_NAME_LENGTH = 64;
+
+export const MAX_SKILL_RESOURCE_TOOL_PATH_LENGTH = 256;

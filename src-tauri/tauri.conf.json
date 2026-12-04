@@ -1,0 +1,131 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NoDAW",
+  "version": "0.2.0",
+  "identifier": "app.nodaw.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev:vite",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build:frontend",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "NoDAW",
+        "width": 1280,
+        "height": 800,
+        "visible": false,
+        "minWidth": 1024,
+        "minHeight": 640,
+        "maximizable": false,
+        "resizable": true,
+        "center": true,
+        "decorations": false,
+        "transparent": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": ["'self'"],
+        "script-src": ["'self'"],
+        "style-src": ["'self'"],
+        "img-src": ["'self'", "data:", "blob:"],
+        "font-src": ["'self'", "data:"],
+        "connect-src": ["'self'", "ipc:", "http://ipc.localhost"],
+        "object-src": ["'none'"],
+        "base-uri": ["'none'"],
+        "frame-src": ["'none'"],
+        "frame-ancestors": ["'none'"],
+        "form-action": ["'none'"]
+      },
+      "devCsp": {
+        "default-src": ["'self'"],
+        "script-src": ["'self'"],
+        "style-src": ["'self'", "'unsafe-inline'"],
+        "img-src": ["'self'", "data:", "blob:"],
+        "font-src": ["'self'", "data:"],
+        "connect-src": [
+          "'self'",
+          "ipc:",
+          "http://ipc.localhost",
+          "http://localhost:1420",
+          "ws://localhost:1420",
+          "ws://localhost:1421"
+        ],
+        "object-src": ["'none'"],
+        "base-uri": ["'none'"],
+        "frame-src": ["'none'"],
+        "frame-ancestors": ["'none'"],
+        "form-action": ["'none'"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "publisher": "Andrii Plaksin",
+    "copyright": "Copyright © 2026 Andrii Plaksin",
+    "homepage": "https://github.com/bigclumsypanda/nodaw-app",
+    "category": "Music",
+    "shortDescription": "AI-first music and sound-effects workstation",
+    "longDescription": "NoDAW is a desktop, AI-first workstation for instrumental music and sound effects by Andrii Plaksin: you work with sections, tracks, variants, macros and chat, and the agent composes through a compact score and precise tools.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["nodaw"],
+        "mimeType": "application/x-nodaw",
+        "name": "NoDAW project",
+        "role": "Editor",
+        "rank": "Owner",
+        "exportedType": {
+          "identifier": "app.nodaw.desktop.project",
+          "conformsTo": ["public.data"]
+        }
+      }
+    ],
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "https://timestamp.digicert.com",
+      "signCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/sign-windows.ps1 %1"
+    },
+    "macOS": {
+      "signingIdentity": "-"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libasound2 | libasound2t64", "libdbus-1-3", "libmp3lame0"],
+        "files": {
+          "/usr/share/metainfo/app.nodaw.desktop.metainfo.xml": "assets/linux/app.nodaw.desktop.metainfo.xml"
+        }
+      },
+      "rpm": {
+        "depends": ["alsa-lib", "dbus-libs", "lame-libs"],
+        "files": {
+          "/usr/share/metainfo/app.nodaw.desktop.metainfo.xml": "assets/linux/app.nodaw.desktop.metainfo.xml"
+        }
+      }
+    },
+    "resources": ["../LICENSE.txt", "../THIRD_PARTY_NOTICES.txt", "runtimes/**/*"]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhEMzA1Q0U3MTE5NEZFMTAKUldRUS9wUVI1MXd3alRtNmwvc0lQNXAra205OWh4a0lJdE5CVnpaUmFSNTVrMlIvRTFJLzhhWTIK",
+      "endpoints": [
+        "https://github.com/bigclumsypanda/nodaw-app/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

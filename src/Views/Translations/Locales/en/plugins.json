@@ -1,0 +1,362 @@
+{
+  "page": {
+    "title": "Plugins",
+    "description": "CLAP and VST3® plugins installed on this computer: where NoDAW looks for them, which ones it may use, and what they are doing."
+  },
+  "tabs": {
+    "installed": "Installed ({{count}})",
+    "get": "Get plugins",
+    "folders": "Folders"
+  },
+  "overview": {
+    "title": "Plugins on this computer",
+    "description": "What NoDAW found in the plugin folders and may use.",
+    "plugins": "Plugins",
+    "pluginsHint": "{{clap}} CLAP · {{vst3}} VST3",
+    "instruments": "Instruments",
+    "effects": "Effects",
+    "on": "{{count}} in use",
+    "issues": "Need attention",
+    "issuesHint": "Blocked or failed to load",
+    "noIssues": "Everything loads"
+  },
+  "notice": {
+    "title": "Plugins are third-party code",
+    "body": "A plugin is a program by its own author that runs on your computer with your permissions. NoDAW loads each one in a separate helper process, so a crash does not take the app down, but it does not check or vet what a plugin does. Use plugins you trust.",
+    "accept": "I understand",
+    "accepted": "Plugins run in a separate helper process; NoDAW does not vet them."
+  },
+  "locations": {
+    "title": "Locations",
+    "description": "The standard CLAP and VST3 folders of this system and folders you add. Only new or changed files are scanned again.",
+    "standard": "Standard",
+    "missing": "Not present",
+    "added": "Added",
+    "add": "Add folder…",
+    "remove": "Remove",
+    "rescan": "Scan again",
+    "scanning": "Scanning {{done}} of {{total}}…",
+    "scanningStart": "Scanning…",
+    "error": "The scan failed: {{error}}"
+  },
+  "list": {
+    "title": "Installed plugins",
+    "description": "Turn a plugin off to keep it out of the assistant's search and playback; songs that use it play their stand-in until it is on again.",
+    "empty": "No CLAP or VST3 plugins found. Install some (see the list below) or add the folder they live in.",
+    "loading": "Reading the plugin list…",
+    "filter": "Filter by name, vendor or file",
+    "shown": "{{shown}} of {{total}}",
+    "filters": {
+      "all": "All ({{count}})",
+      "instrument": "Instruments ({{count}})",
+      "effect": "Effects ({{count}})",
+      "issues": "Problems ({{count}})",
+      "off": "Off ({{count}})"
+    },
+    "filterLabel": "Show",
+    "noMatch": "No plugin matches.",
+    "use": "Use",
+    "presets_one": "{{count}} preset · {{measured}} measured",
+    "presets_other": "{{count}} presets · {{measured}} measured",
+    "measureFailed": "{{count}} could not be measured",
+    "measuringNow": "measuring…",
+    "measureAgain": "Measure again",
+    "measuredSilent": "{{count}} measured silent",
+    "measuredSilentHint": "These presets made no sound when measured, so the assistant offers them last. A preset can be silent on its own; measure again after a plugin or NoDAW update.",
+    "measureFailedHint": "These presets failed to render on this plugin version; the plugin crashed or stopped answering, so they are not offered to the assistant until the plugin is updated or you measure them again.",
+    "noPresets": "No presets",
+    "enabled": "Turn on {{name}}",
+    "retry": "Try again",
+    "measuring": "Measuring tool",
+    "measuringHint": "Analyzers, meters and A/B testers pass the sound through unchanged, so the assistant never picks them; listening already measures the song.",
+    "kind": {
+      "instrument": "Instrument",
+      "effect": "Effect",
+      "noteEffect": "Note effect",
+      "other": "Other"
+    },
+    "status": {
+      "ok": "Ready",
+      "disabled": "Off",
+      "blocked": "Blocked",
+      "failed": "Failed"
+    },
+    "blockedReason": "Crashed or hung while scanning: {{reason}}. It stays blocked until the file changes or you try again.",
+    "failedReason": "Could not load: {{reason}}",
+    "format": {
+      "clap": "CLAP",
+      "vst3": "VST3"
+    },
+    "bridged": "Windows via yabridge",
+    "bridgedHint": "A Windows plugin that yabridge runs in Wine. It loads more slowly than a native plugin; its editor runs in Wine too.",
+    "identity": {
+      "product": "Recognized as {{product}}",
+      "productKinds": "Recognized as {{product}}: {{kinds}}",
+      "name": "Looks like {{kinds}} by its name",
+      "sampler": "sounds like what it loads (a sampler or host)"
+    },
+    "rating": {
+      "label": "Your rating",
+      "aria": "Your rating for {{name}}",
+      "none": "Not rated",
+      "basic": "Basic",
+      "good": "Good",
+      "pro": "Professional"
+    },
+    "uses": {
+      "label": "Use for",
+      "aria": "What the assistant may use {{name}} for",
+      "allOn": "Turn all on",
+      "summaryAll": "Everything",
+      "summaryOff": "{{count}} turned off",
+      "kindOn": "{{kind}}: on. Click to keep the assistant from using it for this.",
+      "kindOff": "{{kind}}: off. Click to let the assistant use it for this again."
+    },
+    "wait": {
+      "label": "Wait for samples",
+      "aria": "How long NoDAW waits for {{name}} to load its samples",
+      "auto": "Auto",
+      "off": "Don't wait",
+      "seconds_one": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min"
+    }
+  },
+  "instrumentKind": {
+    "piano": "Piano",
+    "epiano": "Electric piano",
+    "organ": "Organ",
+    "synth-poly": "Poly synth",
+    "synth-bass": "Synth bass",
+    "synth-lead": "Synth lead",
+    "pad": "Pad",
+    "orchestral-strings": "Strings",
+    "brass": "Brass",
+    "woodwinds": "Woodwinds",
+    "mallets": "Mallets",
+    "guitar": "Guitar",
+    "bass-guitar": "Bass guitar",
+    "drums-acoustic": "Acoustic drums",
+    "drums-electronic": "Electronic drums",
+    "world": "World",
+    "fx": "Effects and textures"
+  },
+  "install": {
+    "title": "Free plugins",
+    "description": "NoDAW downloads these from their authors' own pages at the version shown, checks the download and installs it into its own plugin folder; nothing is bundled with NoDAW. Each plugin keeps its authors' license.",
+    "empty": "No plugins to install on this system.",
+    "kind": {
+      "instrument": "Instrument",
+      "effect": "Effects"
+    },
+    "installed": "Installed",
+    "installedVersion": "Installed {{version}}",
+    "licence": "License: {{license}}",
+    "size": "Download {{size}}",
+    "install": "Install",
+    "update": "Update",
+    "remove": "Remove {{name}}",
+    "cancel": "Cancel",
+    "starting": "Starting…",
+    "unpacking": "Installing…",
+    "incompatible": "This build needs a newer Linux system (C library) than this one.",
+    "addFile": "Add a downloaded file…",
+    "folder": "Installed into {{folder}}",
+    "termsTitle": "{{name}} license terms",
+    "readLicence": "Read the license",
+    "decline": "Cancel",
+    "accept": "Accept and install"
+  },
+  "recommended": {
+    "title": "Plugins worth trying",
+    "description": "Download pages of their authors. NoDAW does not bundle third-party plugins; check each license yourself. A plugin you downloaded installs with Add a downloaded file… under Free plugins.",
+    "open": "Download page",
+    "licence": "License: {{license}}",
+    "airwindows": "Hundreds of small, characterful effects in one plugin.",
+    "decentSampler": "Sampler for the free Decent Sampler libraries (Pianobook and many others); map a library's keyswitches to articulations in the Sound tab. Linux: a VST3 build; the download page asks for an email address. NoDAW can also read .dspreset libraries directly (Content → Your sample libraries).",
+    "sfizz": "SFZ sampler plugin. Linux: VST3 and LV2 from the sfizz packages (openSUSE Build Service). NoDAW reads SFZ libraries directly as well (Content → Your sample libraries).",
+    "pianoteq": "Modeled acoustic and electric pianos, harpsichords and more; the trial mutes a few notes. Linux: native VST3 and LV2.",
+    "tone3000": "Amp, pedal and cabinet captures (.nam) and impulse responses shared by players. NoDAW plays them itself: put them in your Amps folder (Amps and cabinets above).",
+    "nam": "The official Neural Amp Modeler plugin is for Windows and macOS. On Linux NoDAW's own engine plays .nam captures, so no plugin is needed."
+  },
+  "track": {
+    "badge": "Plugin sound",
+    "openEditor": "Open editor",
+    "closeEditor": "Close editor",
+    "editorFloating": "The plugin opened its own window.",
+    "editorEmbedded": "The plugin opened in a NoDAW helper window.",
+    "editorHint": "Changes in its window are saved to the project after a short pause (one Undo step).",
+    "cpu": "CPU {{cpu}}% · missed {{misses}}",
+    "crashed": "The plugin crashed or stopped responding. The track is silent until it is reloaded.",
+    "reload": "Reload plugin",
+    "effectTitle": "Plugin effect",
+    "parameters": "Parameters",
+    "parametersMain": "Main controls",
+    "parametersHint": "Every parameter of the plugin. A change is kept with this sound and can be undone.",
+    "controlsTitle": "{{name}} parameters",
+    "effectControlsTitle": "{{name}} effect parameters",
+    "parametersSearch": "Search parameters",
+    "parametersLoading": "Loading the plugin's parameters…",
+    "parametersNone": "No matching parameters.",
+    "parametersMore": "{{count}} more — narrow the search.",
+    "parametersError": "Could not read the parameters: {{error}}"
+  },
+  "picker": {
+    "hint": "Choosing a plugin preset keeps it in the project with the controls that change it (one Undo step); an effect preset goes onto the track as an effect.",
+    "presetsTitle": "Plugin presets",
+    "assigning": "Loading…",
+    "none": "No matching plugin presets."
+  },
+  "missing": {
+    "enable": "Turn on {{name}}",
+    "locate": "Find plugin…",
+    "replace": "Replace sound"
+  },
+  "naming": {
+    "trigger": "Name and describe…",
+    "edit": "Edit name and description…",
+    "name": "Sound name",
+    "nameHint": "Lowercase letters, digits and dashes. A new name saves a copy this track switches to.",
+    "description": "Description",
+    "descriptionPlaceholder": "warm felt piano, soft attack, intimate",
+    "descriptionHint": "The assistant finds the sound by these words and can reuse it on other tracks.",
+    "save": "Save"
+  },
+  "gear": {
+    "title": "Amp captures and cabinet IRs",
+    "description": "Neural Amp Modeler captures (.nam) and cabinet impulse responses (.wav) you bought or downloaded. Pick them for a track in the Sound tab; the file you use is copied into the project.",
+    "rescan": "Scan again",
+    "add": "Add folder…",
+    "default": "Default",
+    "added": "Added",
+    "remove": "Remove",
+    "scanning": "Scanning…",
+    "counts": "{{amps}} captures, {{cabs}} cabinet IRs",
+    "refused_one": "{{count}} file refused",
+    "refused_other": "{{count}} files refused",
+    "error": "Your amps and cabinets could not be scanned: {{error}}"
+  },
+  "windows": {
+    "title": "Windows plugins on Linux",
+    "body": "NoDAW can play Windows VST3 and CLAP plugins (Kontakt, most commercial instruments) through yabridge, which runs them in Wine. You install Wine and yabridge yourself; NoDAW ships neither.",
+    "steps": "Install the plugin into a Wine prefix, then run yabridgectl add with its plugin folder and yabridgectl sync. The bridged plugins appear in the list below, marked Windows via yabridge.",
+    "limits": "With yabridge 5.1.1 and Wine 9.22 or later, plugin windows open but ignore mouse clicks (sound, presets and saved states work): use Wine 9.21 or a newer yabridge build to edit in the plugin's window. Every plugin starts in its own Wine process, so it loads more slowly, and some copy-protected plugins cannot be activated in Wine.",
+    "found_one": "{{count}} Windows plugin found.",
+    "found_other": "{{count}} Windows plugins found.",
+    "open": "yabridge on GitHub",
+    "realtime": "yabridge asks for realtime privileges (a higher memory-locking limit) for steady playback; its readme explains how to set them up for your user. NoDAW keeps yabridge's desktop notifications quiet, because it loads plugins in many short-lived processes."
+  },
+  "loading": {
+    "one": "Loading samples in {{name}}…",
+    "many": "Loading samples in {{count}} plugins…",
+    "hint": "Large samplers load their samples in the background. Notes started meanwhile play once the samples are in; exports and measurements wait for them."
+  },
+  "articulations": {
+    "trigger": "Articulations…",
+    "triggerCount_one": "{{count}} articulation",
+    "triggerCount_other": "{{count}} articulations",
+    "dialogTitle": "Articulations of {{name}}",
+    "dialogHint": "Which plugin articulation plays each of NoDAW's: the keyswitch, controller, program change or channel that switches to it. The assistant writes these names on notes and tracks, and NoDAW sends the switch right before each note.",
+    "readPlugin": "Read from plugin",
+    "importBank": "Import Reaticulate bank…",
+    "bank": "Bank",
+    "bankPlaceholder_one": "{{count}} bank",
+    "bankPlaceholder_other": "Choose one of {{count}} banks",
+    "noBanks": "The file holds no Reaticulate bank.",
+    "add": "Add articulation",
+    "empty": "No articulations yet. Read them from the plugin, import a Reaticulate bank or add them by hand.",
+    "matchedAll_one": "{{count}} articulation found.",
+    "matchedAll_other": "{{count}} articulations found.",
+    "unmatched_one": "{{count}} articulation found. Not matched to a NoDAW name: {{names}}. Add them by hand if you need them.",
+    "unmatched_other": "{{count}} articulations found. Not matched to a NoDAW name: {{names}}. Add them by hand if you need them.",
+    "name": "NoDAW articulation",
+    "title": "The plugin's name for it",
+    "remove": "Remove {{name}}",
+    "type": "Event",
+    "kind": {
+      "note": "Keyswitch",
+      "cc": "Controller",
+      "program": "Program change",
+      "route": "Notes on channel"
+    },
+    "field": {
+      "key": "Key (C1 or 24)",
+      "velocity": "Velocity",
+      "controller": "Controller",
+      "value": "Value",
+      "program": "Program"
+    },
+    "keyHint": "Key as a number (0–127) or a note name with middle C as C4 (60). Kontakt and Cubase call middle C C3: add one octave to their note names, or type the number.",
+    "channel": "Channel",
+    "hold": "Hold through the note",
+    "removeEvent": "Remove this event",
+    "addEvent": "Add event",
+    "default": "Notes without an articulation play",
+    "asDefault": "Start every new {{plugin}} sound with this map",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "library": {
+    "trigger": "Save to my plugin sounds",
+    "hint": "Keeps this sound — the plugin's state, its articulations and the track's controls — in your plugin sounds. Every project can use it, and the assistant finds it.",
+    "name": "Sound name",
+    "nameHint": "Saving under a name you already use replaces that sound.",
+    "description": "What it sounds like",
+    "save": "Save",
+    "saved": "Saved as {{name}}",
+    "pickerTitle": "My plugin sounds"
+  },
+  "librarySection": {
+    "title": "My plugin sounds",
+    "description": "Sounds you saved from a track's plugin card (Save to my plugin sounds): every project can use them, and the assistant finds them. Projects that use one keep their own copy.",
+    "empty": "No sounds yet. Set up a sound in a plugin (a Kontakt library, a preset you tuned), then use Save to my plugin sounds on its track — or add SFZ instruments as sfizz sounds above.",
+    "articulations_one": "{{count}} articulation",
+    "articulations_other": "{{count}} articulations",
+    "remove": "Remove {{name}} from my plugin sounds",
+    "removeTitle": "Remove {{name}}?",
+    "removeBody": "It leaves your plugin sounds for good. Projects that already use it keep their copy.",
+    "cancel": "Cancel",
+    "confirm": "Remove",
+    "sfz": {
+      "folder": "Add SFZ instruments…",
+      "file": "One SFZ file…",
+      "hint": "Each instrument becomes a sfizz sound at a good level, its keyswitches mapped to articulations.",
+      "missing": "Install the sfizz plugin to add SFZ instruments as its sounds.",
+      "get": "Get sfizz",
+      "measuring": "Analyzing {{done}} of {{total}} instruments",
+      "measuringLabel": "SFZ instruments analyzed",
+      "added_one": "Added {{count}} sfizz sound to your plugin sounds.",
+      "added_other": "Added {{count}} sfizz sounds to your plugin sounds."
+    }
+  },
+  "capture": {
+    "start": "Capture sounds…",
+    "startHint": "Save one sound after another from the plugin's window into your plugin sounds",
+    "title": "Capturing into your plugin sounds",
+    "hint": "Load a sound in the plugin's window, name it here and press Enter; then load the next.",
+    "name": "Sound name",
+    "description": "What it sounds like",
+    "descriptionPlaceholder": "What it sounds like (optional)",
+    "save": "Save this sound",
+    "saved_one": "{{count}} saved:",
+    "saved_other": "{{count}} saved:",
+    "done": "Stop capturing"
+  },
+  "guide": {
+    "title": "How the assistant picks plugin sounds",
+    "description": "Your plugins come before NoDAW's recorded and built-in sounds when the assistant looks for an instrument. Three settings on each plugin steer it:",
+    "rating": {
+      "title": "Your rating",
+      "text": "Professional and Good plugins come first of all; Basic ones only after the built-in sounds. Without a rating the assistant judges the plugin by its name; it knows most plugins."
+    },
+    "uses": {
+      "title": "Use for",
+      "text": "Every kind of instrument is on, so the assistant may use the plugin for anything. Click a kind to turn it off; asking for the plugin by name still finds it, and songs that use it keep playing."
+    },
+    "wait": {
+      "title": "Wait for samples",
+      "text": "Before an export or a listen, NoDAW waits until a sampler has loaded its samples. Auto waits while it is busy, at most a minute; give very large libraries longer."
+    }
+  }
+}

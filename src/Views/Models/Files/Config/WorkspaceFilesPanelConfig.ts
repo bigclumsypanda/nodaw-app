@@ -1,0 +1,1 @@
+export const WORKSPACE_FILE_DELETED_NOTICE_MS = 8_000;

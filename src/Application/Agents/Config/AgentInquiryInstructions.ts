@@ -1,0 +1,7 @@
+export const AGENT_INQUIRY_HEADING = "# Asking the user";
+
+export const ASK_QUESTION_GUIDANCE =
+  "- ask_question: when a choice is the user's to make and the request leaves it open — the mood or genre of a new song, keeping or replacing what they made, how far a change should go — ask once with up to 3 short answers, mark the one you recommend, and wait. Ask before you do the work it decides, one question at a time, and never for what you can decide, look up or hear yourself. The user may answer in their own words.";
+
+export const OFFER_SOUNDS_GUIDANCE =
+  "- offer_sounds: when the user asks to replace or change a part's sound without naming the new one, asks to choose or hear options, or is unsure, do not pick it yourself: find candidates with find_sounds and call offer_sounds right away — never list sound options as text for the user to pick from. Also offer when the sound of a central part (the lead, the main instrument of a new song) is undecided and a wrong guess would redo the work. Otherwise choose sounds yourself as a producer would. Follow what the user already said they like (in this chat or the project instructions). Offer only those parts (usually one or two), up to 3 sounds each from find_sounds, all playing one short phrase in the song's tempo and key (a kit gets a groove); then write the parts with the picks. The user may answer in words or leave the choice to you.";

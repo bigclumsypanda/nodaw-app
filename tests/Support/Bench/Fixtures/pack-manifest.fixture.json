@@ -1,0 +1,42 @@
+{
+  "format": { "id": "nodaw/pack", "version": 1 },
+  "id": "hash-fixture",
+  "name": "Hash Fixture",
+  "version": "1.2.0",
+  "license": {
+    "id": "CC0-1.0",
+    "author": "NoDAW tests",
+    "source": "https://example.com/hash-fixture"
+  },
+  "files": [
+    {
+      "path": "lead.sfz",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "bytes": 120
+    },
+    {
+      "path": "pad.sfz",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "bytes": 64
+    }
+  ],
+  "instruments": [
+    {
+      "id": "hash-fixture/lead",
+      "name": "Lead",
+      "path": "lead.sfz",
+      "roles": ["lead"],
+      "tags": ["test", "ünïcode"],
+      "description": "Non-integral gain: serde widens the f32.",
+      "gainDb": 1.3
+    },
+    {
+      "id": "hash-fixture/pad",
+      "name": "Pad",
+      "path": "pad.sfz",
+      "roles": ["pad"],
+      "tags": [],
+      "description": "Omitted gain defaults to 0.0."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Quality check: name|seconds|prompt|recipe equivalent (built-in sfx/<id>) or -
+ui-click|1|short soft user interface button click|click
+ui-confirm|1.5|bright two-note confirmation chime for a game menu|-
+ui-error|1|low buzzy error sound for a game menu|-
+coin|1|coin pickup sparkle in a video game|coin
+punch|1.5|hard punch hitting a body|-
+sword-clash|2|metal swords clashing with a ringing tail|-
+explosion|4|large explosion with falling debris|explosion
+door-slam|2|heavy wooden door slams shut in a stone hall|-
+glass|2|glass bottle shattering on concrete|-
+footsteps|4|footsteps walking on gravel|footstep
+cloth|2|cloth rustling as someone moves|-
+paper|2|paper page turning|-
+keys|2|jingling a bunch of keys|-
+zipper|1.5|zipper opening quickly|-
+dog|3|dog barking twice|-
+crow|3|crow cawing in the distance|-
+monster|3|deep monster growl|-
+dragon|4|dragon roar with fire breath|-
+rain|6|steady rain on a tin roof|-
+thunder|6|close thunder clap rolling away|-
+wind|6|howling wind through trees|-
+sea-storm|6|stormy sea waves crashing on rocks|-
+car-engine|5|old car engine starting and idling|-
+robot-servo|2|small robot servo motor whirring|-
+steam-train|6|steam train passing by with its whistle|-
+power-drill|3|electric power drill drilling into wood|-
+forest|8|forest ambience with birds in the morning|-
+city|8|busy city street ambience with traffic|-
+tavern|8|medieval tavern crowd chatter|-
+spaceship|8|spaceship engine room hum|-

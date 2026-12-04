@@ -1,0 +1,15 @@
+export type SoundQualityTier =
+  | "prepared"
+  | "pro-plugin"
+  | "good-plugin"
+  | "plugin"
+  | "recording"
+  | "user"
+  | "modelled"
+  | "other-plugin"
+  | "gm"
+  | "synth"
+  | "basic-plugin"
+  | "gm-synth"
+  | "unfinished"
+  | "effect";

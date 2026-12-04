@@ -1,0 +1,33 @@
+# Orchestral cue: string bed swelling up into B (tremolo violins and pizzicato violas there), spiccato cello ostinato, horn theme in arches then rising, flute counterline, timpani and cymbal swells, a modelled drone under A and a granular cloud on the string bed. Sampled (VSCO 2 CE) plus one modelled voice.
+song tempo=90 key=D:minor meter=4/4 seed=99 gen=1 feel=straight feel.amount=0.6
+form A:8 B:8
+chords A: i | bVI | bIII | bVII
+chords B: iv | bVI | V | i
+track strings sound=sfz/vsco-strings/violins role=pad
+track violas sound=sfz/vsco-strings/violas role=pad
+track cellos sound=sfz/vsco-strings/cellos role=bass articulation=spiccato
+track horns sound=sfz/vsco-brass/french-horn role=lead
+track flute sound=sfz/vsco-woodwinds/flute role=lead articulation=vibrato
+track timpani sound=sfz/vsco-percussion/timpani role=drums
+track cymbals sound=sfz/vsco-percussion/gm-percussion role=drums
+track drone sound=synth/tension-drone role=pad
+strings A chord voicing=spread oct=1 vel=62 dyn=p shape=rise humanize=0.15 "1 - - - - - - -"
+strings B chord voicing=spread oct=1 vel=66 dyn=f humanize=0.15 articulation=tremolo "1 - - - - - - -"
+violas A chord voicing=close vel=56 humanize=0.15 "1 - - - - - - -"
+violas B chord voicing=close vel=64 humanize=0.15 articulation=pizzicato "1 . 1 . 1 . 1 ."
+cellos A,B line oct=-1 vel=78 humanize=0.2 "c1 c1 c1 c1 c3 c3 c2 c2"
+horns A melody vel=80 dyn=mf shape=arch phrase=2 humanize=0.2 "1 - - 3 | 5 - 4 3 | 2 - - 1 | 7, - - -"
+horns B melody vel=92 dyn=f shape=rise humanize=0.2 "4 - 5 6 | 6 - 5 4 | 5 - #7 - | 1' - - -"
+flute B melody oct=1 vel=70 humanize=0.25 ". . 1 2 | 3 - - - | . . #7, 1 | 2 - - -"
+drone A line oct=-1 vel=60 "c1 - - - - - - -"
+timpani A,B notes "D3:1/4:v96 D3:1/8:v70 D3:1/8:v74 A2:1/2:v90 | Bb2:1/2:v88 Bb2:1/2:v80 | F2:1/2:v86 F2:1/2:v78 | C3:1/2:v90 C3:1/4:v80 C3:1/4:v84 | D3:1/2:v92 G2:1/2:v84 | Bb2:1/2:v88 Bb2:1/2:v80 | A2:1/2:v96 A2:1/2:v100 | D3:1/1:v104"
+cymbals A,B "c . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . c ." humanize=0.1
+macro strings.level = sound.level range=-24..6 default=-2
+macro strings.room = send.space range=0..1 default=0.5
+macro cellos.level = sound.level range=-24..6 default=0
+macro horns.level = sound.level range=-24..6 default=0
+macro flute.level = sound.level range=-24..6 default=-3
+macro timpani.level = sound.level range=-24..6 default=0
+macro drone.level = sound.level range=-24..0 default=-6
+mix strings space=0.5 texture=0.35 ; violas space=0.5 ; horns space=0.45 ; flute space=0.45 ; cellos space=0.3 ; drone space=0.4
+master target=streaming reverb=hall profile=orchestral

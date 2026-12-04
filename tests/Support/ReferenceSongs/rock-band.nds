@@ -1,0 +1,28 @@
+# Rock band: full acoustic kit with crash and ride, picked bass through an amp (root eighths, octaves in the chorus), strummed crunch guitar (palm-muted downstrokes in the verse) and a lead guitar. Sampled (Naked Drums + Karoryfer Black And Blue, Black And Green).
+song tempo=120 key=E:minor meter=4/4 seed=111 gen=1 feel=rock feel.amount=0.8
+form intro:4 A:8 B:8 A:4
+chords intro: i | bVI
+chords A: i | bVI | bIII | bVII
+chords B: iv | bVI | bVII | V
+track drums sound=sfz/naked-drums/kit role=drums
+track bass sound=sfz/blue-bass/picked role=bass
+track guitar sound=sfz/green-guitar/crunch role=keys
+track lead sound=sfz/green-guitar/lead role=lead
+drums intro "k . . . s . . . | k . k . s . s s" hats="c x x x x x x x | x*8" humanize=0.2
+drums A "k . . . s . . . k . k . s . . ." hats="x*8" ghost=0.25 humanize=0.2 fill=every:4
+drums B "k . . . s . . . k . k . s . . ." hats="r*8" ghost=0.25 humanize=0.2 fill=every:4
+bass intro,A line style=root8 approach=0.5 vel=92 humanize=0.15
+bass B line style=octave approach=0.5 vel=92 humanize=0.15
+guitar intro,B chord style=strum vel=86 humanize=0.15 "d . d u . u d u"
+guitar A chord style=strum vel=86 humanize=0.15 articulation=palm-mute "d d d d d d d d"
+lead B melody vel=96 humanize=0.2 "5 - 7 - 1' - 7 5 | 4 - - - 3 - 2 - | 5 - 6 7 1' - 2' - | #7 - - - - - . ."
+macro drums.energy = gen.density range=0.4..1 default=0.8
+macro drums.level = sound.level range=-24..6 default=0
+macro bass.level = sound.level range=-24..6 default=0
+macro guitar.drive = sound.drive range=0..1 default=0.42
+macro guitar.tone = sound.tone range=0..1 default=0.5
+macro guitar.level = sound.level range=-24..6 default=0
+macro lead.drive = sound.drive range=0..1 default=0.5
+macro lead.tone = sound.tone range=0..1 default=0.5
+mix guitar pan=-0.3 ; lead pan=0.3 space=0.25
+master target=streaming profile=rock

@@ -1,0 +1,42 @@
+[package]
+name = "nodaw-plugin-host"
+version = "0.2.0"
+edition = "2021"
+publish = false
+description = "NoDAW plugin host helper: scans and runs one CLAP or VST3 plugin per process"
+license = "MIT"
+
+[[bin]]
+name = "nodaw-plugin-host"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.23"
+clack-host = "0.2.0"
+clack-extensions = { version = "0.2.0", features = ["clack-host", "audio-ports", "note-ports", "params", "state", "latency", "tail", "log", "thread-check", "timer", "render", "preset-discovery", "gui", "posix-fd", "remote-controls"] }
+nodaw-plugin-ipc = { path = "../plugin-ipc" }
+libloading = "0.8"
+rtrb = "0.3"
+serde = "1"
+serde_json = "1"
+vst3 = "0.3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSEvent", "NSGraphics", "NSResponder", "NSRunningApplication", "NSView", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSDate", "NSGeometry", "NSObjCRuntime", "NSRunLoop", "NSString"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process", "event", "stdio", "thread", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = "0.13"
+
+[dev-dependencies]
+hound = "3.5.1"
+nodaw-clap-fixtures = { path = "fixtures" }
+nodaw-vst3-fixtures = { path = "fixtures-vst3" }

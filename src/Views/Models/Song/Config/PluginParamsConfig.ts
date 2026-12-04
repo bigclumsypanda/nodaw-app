@@ -1,0 +1,7 @@
+export const PLUGIN_PARAM_MAX_STEPS = 1_000;
+
+export const PLUGIN_PARAM_CONTINUOUS_STEPS = 200;
+
+export const PLUGIN_PARAMS_SHOWN = 160;
+
+export const MACRO_SLIDER_POSITIONS = 100;

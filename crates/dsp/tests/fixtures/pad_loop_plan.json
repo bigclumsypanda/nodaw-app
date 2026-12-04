@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "engine": "0.0.1",
+  "gen": 1,
+  "sampleRate": 48000,
+  "durationFrames": 460800,
+  "tempoMap": { "bpm": 100, "changes": [{ "frame": 0, "bpm": 100 }] },
+  "tracks": [
+    {
+      "id": "pad",
+      "instrument": {
+        "kind": "synth",
+        "gainDb": 7,
+        "params": {
+          "osc1": {
+            "waveform": "saw",
+            "level": 0.5,
+            "octave": 0,
+            "semitone": 0,
+            "fineCents": 0,
+            "pulseWidth": 0.5
+          },
+          "osc2": {
+            "waveform": "saw",
+            "level": 0.4,
+            "octave": 0,
+            "semitone": 0,
+            "fineCents": 9,
+            "pulseWidth": 0.5
+          },
+          "subLevel": 0.15,
+          "noiseLevel": 0,
+          "unison": 3,
+          "detuneCents": 14,
+          "spread": 0.8,
+          "filter": {
+            "cutoffHz": 1100,
+            "resonance": 1,
+            "envAmount": 0.35,
+            "envOctaves": 2,
+            "keyTrack": 0.4
+          },
+          "filterEnv": { "attackS": 0.6, "decayS": 0.8, "sustain": 0.6, "releaseS": 0.9 },
+          "ampEnv": { "attackS": 0.5, "decayS": 0.6, "sustain": 0.85, "releaseS": 1.1 },
+          "lfo": { "shape": "sine", "rateHz": 0.45, "pitchSemitones": 0, "filterAmount": 0.25 },
+          "glideS": 0,
+          "mono": false,
+          "legato": false,
+          "velocityAmp": 0.6,
+          "velocityFilter": 0.3
+        }
+      },
+      "gainDb": -12,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "bus": "music",
+      "sends": [{ "bus": "fx", "gainDb": -12 }],
+      "inserts": []
+    }
+  ],
+  "buses": [
+    { "id": "music", "gainDb": 0, "pan": 0, "mute": false, "output": "master", "inserts": [] },
+    { "id": "drums", "gainDb": 0, "pan": 0, "mute": false, "output": "master", "inserts": [] },
+    { "id": "fx", "gainDb": -6, "pan": 0, "mute": false, "output": "master", "inserts": [] }
+  ],
+  "master": { "gainDb": -1, "inserts": [] },
+  "events": [
+    {
+      "frame": 0,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2199571824,
+        "pitch": 57,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 0,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2216349443,
+        "pitch": 60,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 0,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2233127062,
+        "pitch": 64,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    { "frame": 0, "kind": { "kind": "control", "track": "pad", "controller": 64, "value": 127 } },
+    {
+      "frame": 115200,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2199571824, "pitch": 57 }
+    },
+    {
+      "frame": 115200,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2216349443, "pitch": 60 }
+    },
+    {
+      "frame": 115200,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2233127062, "pitch": 64 }
+    },
+    {
+      "frame": 115200,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2249904681,
+        "pitch": 58,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 115200,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2266682300,
+        "pitch": 61,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 115200,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2283459919,
+        "pitch": 66,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 230400,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2249904681, "pitch": 58 }
+    },
+    {
+      "frame": 230400,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2266682300, "pitch": 61 }
+    },
+    {
+      "frame": 230400,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2283459919, "pitch": 66 }
+    },
+    {
+      "frame": 230400,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2300237538,
+        "pitch": 56,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 230400,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2317015157,
+        "pitch": 61,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 230400,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2333792776,
+        "pitch": 65,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 345600,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2300237538, "pitch": 56 }
+    },
+    {
+      "frame": 345600,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2317015157, "pitch": 61 }
+    },
+    {
+      "frame": 345600,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2333792776, "pitch": 65 }
+    },
+    {
+      "frame": 345600,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 2350570395,
+        "pitch": 56,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 345600,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 691285321,
+        "pitch": 60,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 345600,
+      "kind": {
+        "kind": "noteOn",
+        "track": "pad",
+        "id": 674507702,
+        "pitch": 63,
+        "velocity": 80,
+        "articulation": null,
+        "glide": false
+      }
+    },
+    {
+      "frame": 460800,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 2350570395, "pitch": 56 }
+    },
+    {
+      "frame": 460800,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 691285321, "pitch": 60 }
+    },
+    {
+      "frame": 460800,
+      "kind": { "kind": "noteOff", "track": "pad", "id": 674507702, "pitch": 63 }
+    },
+    { "frame": 460800, "kind": { "kind": "control", "track": "pad", "controller": 64, "value": 1 } }
+  ],
+  "automation": [],
+  "dependencies": [],
+  "hash": "57a14c125f100c92"
+}

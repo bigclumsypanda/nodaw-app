@@ -1,0 +1,39 @@
+[package]
+name = "nodaw-dsp"
+version = "0.2.0"
+edition = "2021"
+publish = false
+description = "NoDAW audio engine core: RenderPlan in, audio out; native and wasm32"
+license = "MIT"
+
+[features]
+default = ["sfizz", "plaits", "native-fx"]
+sfizz = ["dep:sfizz-sys"]
+native-fx = ["dep:fx-sys"]
+plaits = []
+
+[dependencies]
+dunce = "1"
+assert_no_alloc = "1.1.2"
+# Deterministic math on every target: no std float intrinsic differences.
+libm = "0.2.16"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sfizz-sys = { path = "../sfizz-sys", optional = true }
+fx-sys = { path = "../fx-sys", optional = true }
+ts-rs = { version = "12.0.1", features = ["serde-compat", "no-serde-warnings"] }
+hound = "3.5.1"
+rubato = "5.0.1"
+rustysynth = { path = "../../vendor/rustysynth" }
+rustfft = "6"
+mi-plaits-dsp = { path = "../../vendor/mi-plaits-dsp" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = "1.12.0"
+
+[dev-dependencies]
+claxon = "0.4"
+lewton = "0.10"
+nanomp3 = "0.2"
+fx-sys = { path = "../fx-sys", features = ["alloc-guard"] }
+tempfile = "3"

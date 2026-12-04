@@ -1,0 +1,17 @@
+[package]
+name = "nodaw-clap-fixtures"
+version = "0.2.0"
+edition = "2021"
+publish = false
+description = "Test CLAP plugins for the NoDAW plugin host: a tone instrument, gain and delay effects, a crasher and a hanger"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+clack-plugin = "0.2.0"
+clack-extensions = { version = "0.2.0", features = ["clack-plugin", "audio-ports", "log", "note-ports", "params", "state", "latency", "tail", "preset-discovery", "gui", "render", "remote-controls"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"

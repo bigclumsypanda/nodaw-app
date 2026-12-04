@@ -1,0 +1,23 @@
+# Jazz quartet: swung ride on a jazz kit, a walking double bass with chromatic approaches, rolled right-hand piano comping, an archtop guitar answer and a slurred tenor sax head. Sampled (Virtuosity Drums, Meatbass, Salamander, Shinyguitar, MTG tenor sax).
+song tempo=132 key=F:major meter=4/4 seed=122 gen=1 feel=swing8 feel.amount=0.9
+form A:8 B:8
+chords A: Imaj7 | vi7 | ii7 | V7 | iii7 | vi7 | ii7 | V7
+chords B: IV7 | IV7 | Imaj7 | vi7 | ii7 | V7 | Imaj7 | V7sus4
+track drums sound=sfz/virtuosity-drums/kit role=drums
+track bass sound=sfz/meat-bass/upright role=bass articulation=pizzicato
+track comp sound=sfz/salamander/grand role=keys
+track solo sound=sfz/shiny-guitar/archtop role=lead
+track sax sound=sfz/mtg-sax/tenor role=lead
+drums A,B ". . s . . . s . | . . s . . . [s s] ." hats="r . r r r . r r" vel=52 humanize=0.3
+bass A,B line style=walking ghost=0.05 vel=84 humanize=0.25
+comp A,B chord style=piano lh=none roll=0.25 voicing=drop2 vel=60 humanize=0.3 ". . 1 . . 1 . . | 1 . . . . . 1 ."
+sax A melody oct=-1 vel=82 humanize=0.25 "3~ 4 5 . 1'~ 7 6 . | 5 - - - . . 4 3 | 2~ 3 4 . 6~ 5 4 . | 3 - - - - - . ."
+solo B melody vel=78 humanize=0.3 "5 6 1' 3' 2' 1' 6 5 | 4 - 6 1' 3' - 2' 1' | 7 5 3 5 7 2' 1' 7 | 6 - 5 - 3 - . ."
+macro drums.energy = gen.density range=0.3..1 default=0.6
+macro drums.level = sound.level range=-24..6 default=0
+macro bass.level = sound.level range=-24..6 default=0
+macro comp.feel = gen.humanize range=0..0.6 default=0.3
+macro solo.level = sound.level range=-24..6 default=0
+macro sax.level = sound.level range=-24..6 default=0
+mix comp space=0.25 ; solo space=0.25 ; sax space=0.3
+master target=streaming reverb=room-small profile=jazz

@@ -1,0 +1,45 @@
+CloudSeed reverb core for NoDAW
+
+Source:    https://github.com/GhostNoteAudio/CloudSeedCore
+Commit:    deb21ded9eb7dad9b3ff94ce1ba96a963716594e
+Archive:   https://codeload.github.com/GhostNoteAudio/CloudSeedCore/tar.gz/deb21ded9eb7dad9b3ff94ce1ba96a963716594e
+           sha256 0a28bb87d20c85be706e408bd192cf2c7c6449ab922348a6a20c83ac7fe908c2
+License:   MIT, Copyright (c) 2024 Ghost Note Engineering Ltd (LICENSE).
+Name:      Readme.md allows the name "Cloud Seed" if it does not confuse
+           customers; NoDAW calls it "the CloudSeed reverb core by Ghost
+           Note Audio" in notices and never presents it as a Ghost Note
+           product.
+
+Vendored files: LICENSE, Readme.md, Parameters.h, DSP/*.h, DSP/Biquad.cpp,
+DSP/RandomBuffer.cpp. Not vendored: the demo program, Programs.h (the one
+"Dark Plate" program is the base in crates/dsp/src/fx/reverb_spaces.rs),
+Parameters.cpp and the Visual Studio project.
+
+Local changes:
+1. DSP/ModulatedDelay.h, DSP/ModulatedAllpass.h: the modulation phases are
+   seeded with nodaw_fx_rand() (crates/fx-sys/native/nodaw_fx_common.cpp,
+   reseeded before each construction) instead of the global std::rand(),
+   so two instances start identically. A forced rand() macro, as used for
+   Airwindows, is not possible here: MultitapDelay has a local lambda
+   called `rand`.
+2. DSP/ModulatedDelay.h, DSP/MultitapDelay.h: DelayBufferSize 384000
+   (2 s at 192 kHz) -> 49152; DSP/ModulatedAllpass.h: 19200 (100 ms at
+   192 kHz) -> 5120. The engine runs at a fixed 48 kHz (the Rust engine
+   refuses any other rate), where the longest late line (1 s, 48000
+   samples) plus modulation, the longest tap spread (1 s) and the longest
+   diffusion delay (100 ms, 4800 samples) plus modulation fit. The reverb
+   state drops from about 60 MB to about 12 MB per instance, and reset (a
+   byte-image copy) gets cheaper accordingly.
+3. DSP/ModulatedDelay.h, DSP/ModulatedAllpass.h, DSP/MultitapDelay.h:
+   std::sinf/std::sqrtf/std::expf -> sinf/sqrtf/expf (global, from <cmath>). GCC's
+   libstdc++ before 14 (Ubuntu 22.04, where Linux releases are built) does
+   not declare the float overloads in std; the global C functions are the
+   same libm calls, so the output is unchanged.
+
+Note: TapPredelay 0 makes CloudSeed's pre-delay line output nothing, so the
+spaces use a minimal 0.002 (~0.26 ms) and NoDAW's own pre-delay stage.
+
+Build: crates/fx-sys/build.rs compiles DSP/Biquad.cpp and
+DSP/RandomBuffer.cpp and the header-only rest inside
+native/nodaw_cs_shim.cpp, with BUFFER_SIZE=1024 and MAX_STR_SIZE=32, without
+the Airwindows rand() prelude.

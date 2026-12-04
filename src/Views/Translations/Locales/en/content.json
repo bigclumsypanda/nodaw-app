@@ -1,0 +1,221 @@
+{
+  "page": {
+    "title": "Content",
+    "description": "The instruments NoDAW plays itself, shared by every project: packs from NoDAW's catalog and the sample libraries you own. Nothing downloads without your click.",
+    "installedTitle": "Installed packs",
+    "installedDescription": "Instruments, cabinets and AI models from NoDAW's catalog. Turn off what the assistant should not suggest.",
+    "availableTitle": "Available packs",
+    "availableDescription": "Packs from NoDAW's catalog you can install. Nothing downloads without your click.",
+    "filter": "Filter packs",
+    "noMatch": "No pack matches the filter."
+  },
+  "overview": {
+    "title": "Installed sound packs",
+    "description": "Installed once, shared by every project; a project only records the packs it uses.",
+    "root": "Content folder",
+    "packs": "Packs",
+    "packsHint_one": "{{count}} from your sample libraries",
+    "packsHint_other": "{{count}} from your sample libraries",
+    "instruments": "Instruments",
+    "instrumentsHint_one": "{{count}} hidden from suggestions",
+    "instrumentsHint_other": "{{count}} hidden from suggestions",
+    "allOffered": "None hidden from suggestions",
+    "disk": "On disk",
+    "diskHint": "In the content folder",
+    "updates": "Updates",
+    "updatesHint": "Newer versions in the catalog",
+    "upToDate": "Everything is up to date",
+    "installFolder": "Install from folder…",
+    "reloadIndex": "Refresh catalog",
+    "indexError": "The pack catalog could not be loaded: {{error}}",
+    "indexLoading": "Loading the pack catalog…"
+  },
+  "core": {
+    "title": "Start with the core packs",
+    "description": "A General MIDI safety net, a grand piano, a drum kit, a bass and a guitar: enough for most songs. {{count}} packs, {{download}} to download, {{size}} on disk.",
+    "install": "Install core packs",
+    "skip": "Not now"
+  },
+  "tabs": {
+    "installed": "Installed ({{count}})",
+    "available": "Available ({{count}})"
+  },
+  "pack": {
+    "version": "v{{version}}",
+    "license": "{{id}} · {{author}}",
+    "shareAlike": "Share-alike",
+    "shareAlikeHint": "Licensed CC-BY-SA: music you make with it is fine, but changed versions of the samples must keep the same license.",
+    "files": "{{count}} files · {{size}}",
+    "sizes": "{{download}} download · {{size}} on disk",
+    "instruments": "Instruments: {{names}}",
+    "instrumentCount_one": "{{count}} instrument",
+    "instrumentCount_other": "{{count}} instruments",
+    "user": "Your sample library",
+    "off": "Off",
+    "instrumentsToggle": "Instruments ({{count}})",
+    "hiddenCount_one": "{{count}} hidden",
+    "hiddenCount_other": "{{count}} hidden",
+    "instrumentsHint": "Turn an instrument off to keep it out of the assistant's suggestions and the Sound picker. Songs that already use it keep playing.",
+    "instrumentsInactive": "The whole pack is off or not suggested, so these switches have no effect until it is back on.",
+    "instrumentFilter": "Filter instruments",
+    "instrumentOffered": "Suggest {{name}}",
+    "familyFilter": "Categories",
+    "instrumentListen": "Listen to {{name}}",
+    "instrumentStop": "Stop {{name}}",
+    "offerAll": "Suggest all",
+    "hideAll": "Hide all",
+    "offerShown": "Suggest these",
+    "hideShown": "Hide these",
+    "noInstrument": "No instrument matches.",
+    "notesToggle": "Sampler notes ({{count}})",
+    "notesHint": "Parts of these SFZ files the sampler does not play, such as vendor-specific opcodes. The instruments still play; this only tells you what is left out.",
+    "gear": "Amps and cabinets: {{names}}",
+    "verify": "Verify",
+    "remove": "Remove",
+    "update": "Update",
+    "install": "Install",
+    "cancel": "Cancel",
+    "waiting": "Waiting…",
+    "extracting": "Unpacking…",
+    "playDemo": "Play demo",
+    "stopDemo": "Stop demo",
+    "demoFailed": "The demo could not be played.",
+    "offered": "Suggest this pack",
+    "offeredHint": "Off: the assistant and recommendations stop suggesting this pack; songs that use it keep playing.",
+    "enabled": "Use in projects",
+    "enabledHint": "Off: the pack is treated as missing everywhere and songs that use it play a substitute until you turn it back on.",
+    "verifyOk": "All {{count}} files are intact.",
+    "verifyFailed": "{{count}} file problems found; reinstall the pack.",
+    "removeTitle": "Remove this sound pack?",
+    "removeDescription": "{{name}} ({{size}}) will be deleted from the content folder. A project that uses it lists the pack as missing until it is reinstalled.",
+    "error": "This pack is broken: {{error}}",
+    "models": "Models: {{names}}",
+    "reviewTerms": "Review license"
+  },
+  "tiers": {
+    "core": "Core",
+    "recommended": "Recommended",
+    "optional": "Optional",
+    "share-alike": "Share-alike"
+  },
+  "installed": {
+    "loading": "Reading the content folder…",
+    "empty": "No sound packs installed."
+  },
+  "available": {
+    "empty": "Every pack in the catalog is installed.",
+    "noIndex": "The pack catalog is not available; packs can still be installed from a folder."
+  },
+  "recommended": {
+    "styleTitle": "Packs for {{name}}",
+    "projectTitle": "Packs for your new song",
+    "description": "These recordings make this music sound its best. Installing is optional; without them the song uses what is installed.",
+    "installAll": "Install {{count}} packs ({{download}})",
+    "skip": "Skip"
+  },
+  "missing": {
+    "install": "Install {{name}}",
+    "installing": "Installing {{name}}…",
+    "enable": "Turn on {{name}}"
+  },
+  "terms": {
+    "title": "License of {{name}}",
+    "accept": "Accept and download",
+    "responsibility": "You are responsible for the sounds you generate and how you use them. You can turn off AI sound generation in Settings at any time."
+  },
+  "libraries": {
+    "title": "Your sample libraries",
+    "description": "Use instruments you already own. They play from where they are — NoDAW reads them and never moves or copies them — and join the Sound picker and the assistant's search.",
+    "drop": "Drop a library folder or file here",
+    "formats": "SFZ folders · SoundFont (.sf2) · Decent Sampler (.dspreset, .dslibrary) · Bitwig multisample · DrumGizmo kit",
+    "empty": "No sample libraries added yet.",
+    "addFolder": "Add folder…",
+    "addFile": "Add file…",
+    "reading": "Reading {{source}}…",
+    "measuring": "Analyzing instrument {{done}} of {{total}}…",
+    "added_one": "{{name}}: {{count}} instrument added.",
+    "added_other": "{{name}}: {{count}} instruments added.",
+    "notes_one": "{{count}} note on what was left out",
+    "notes_other": "{{count}} notes on what was left out",
+    "plays": "Plays from {{path}}",
+    "missing": "Library not found at {{path}}",
+    "locate": "Locate…",
+    "cancel": "Cancel"
+  },
+  "studioSetup": {
+    "title": "Studio setup",
+    "description": "Install a complete studio in one step: instruments, free plugins, cabinets and AI models. Everything downloads from its own source in the background; you can keep working.",
+    "open": "Studio setup",
+    "nothing": "Everything offered is already installed. Packs and plugins that become available later show up here.",
+    "presetLabel": "What to install",
+    "preset": {
+      "recommended": {
+        "title": "Recommended",
+        "hint": "A complete studio for most music: the core and recommended instruments, cabinets and free plugins without extra terms."
+      },
+      "everything": {
+        "title": "Everything free",
+        "hint": "Recommended plus every optional pack, plugin and AI model offered here."
+      },
+      "minimal": {
+        "title": "Minimal",
+        "hint": "Only the core instruments; add the rest any time later."
+      }
+    },
+    "presetTotals_one": "{{count}} item · {{size}}",
+    "presetTotals_other": "{{count}} items · {{size}}",
+    "group": {
+      "instruments": "Instruments",
+      "plugins": "Free plugins",
+      "gear": "Cabinets",
+      "models": "AI models"
+    },
+    "groupHint": {
+      "instruments": "Recorded instruments NoDAW plays itself: pianos, drums, guitars, basses, winds and orchestra.",
+      "plugins": "Synths and effects from other developers, installed into NoDAW's own plugin folder.",
+      "gear": "Speaker cabinet recordings for guitar and bass tones.",
+      "models": "Models by other authors that NoDAW runs on this computer, not in the cloud. They are not part of NoDAW: each downloads only when you choose it, under its authors' license, which you accept before it installs."
+    },
+    "groupCount": "{{selected}} of {{count}} selected",
+    "selectAll": "Select all",
+    "selectNone": "Clear",
+    "complete": "Your studio is complete",
+    "installed_one": "{{count}} item installed. It is ready to play in every project.",
+    "installed_other": "{{count}} items installed. They are ready to play in every project.",
+    "toSongs": "Go to songs",
+    "toProjects": "Go to Home",
+    "running": "Installing your studio",
+    "runTitle": "Studio setup",
+    "runHint": "You can leave this page: installing continues in the background.",
+    "runEnded": "The last run has ended. Failed items can be tried again.",
+    "runProgress": "{{done}} of {{total}}",
+    "thirdParty": "Third-party",
+    "thirdPartyPlugin": "A plugin by another developer, under its own license.",
+    "thirdPartyModel": "An AI model by other authors, under their license; not part of NoDAW.",
+    "hasTerms": "Terms",
+    "by": "By {{author}}",
+    "licence": "License: {{license}}",
+    "size": "Download {{size}}",
+    "acceptTerms": "I accept the license terms of {{names}}.",
+    "totals_one": "{{count}} item: download {{download}}, about {{installed}} installed",
+    "totals_other": "{{count}} items: download {{download}}, about {{installed}} installed",
+    "free": "{{size}} free on disk",
+    "tooBig": "Not enough free disk space for this selection.",
+    "skip": "Not now",
+    "install": "Install",
+    "cancel": "Stop",
+    "retry": "Try again",
+    "state": {
+      "queued": "Waiting",
+      "running": "Installing…",
+      "done": "Installed",
+      "failed": "Failed",
+      "stopped": "Stopped"
+    },
+    "ready_one": "Studio ready: {{count}} item installed.",
+    "ready_other": "Studio ready: {{count}} items installed.",
+    "busy": "This plugin is already being installed.",
+    "resume": "Resume",
+    "startOver": "Start over"
+  }
+}

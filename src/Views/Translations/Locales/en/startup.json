@@ -1,0 +1,14 @@
+{
+  "loading": "Starting NoDAW",
+  "loadingDetail": "Getting NoDAW ready…",
+  "failed": "Startup failed",
+  "retry": "Try again",
+  "details": "Details",
+  "errors": {
+    "unknown": "NoDAW could not start.",
+    "native": {
+      "unavailable": "NoDAW could not start its background services.",
+      "health_failed": "Some startup checks failed."
+    }
+  }
+}

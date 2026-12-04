@@ -1,0 +1,17 @@
+# SFX set: one built-in or patch one-shot per section, each in its own bar.
+song tempo=120 key=C:major meter=4/4 seed=77 gen=1 feel=off
+form coin:1 laser:1 zap:1 boom:2
+track coin sound=sfx/coin role=fx
+track laser sound=sfx/laser role=fx
+track zap sound=patch/zap role=fx
+track boom sound=patch/boom role=fx
+patch zap = zzfx z v=4 freq=1400 shape=2 a=0.001 decay=0.6 svolume=0.5 rel=0.15 slide=-8 dslide=-20 | filter f1 lp cutoff=5000 res=1 | gain g1 level=1.6 | env amp a=0.001 d=0.5 s=0 r=0.15 -> amp | param pitch = z.frequency range=800..2400 curve=exp default=1400 | vary z.slide range=-10..-6
+patch boom = noise n1 level=0.95 | filter f1 lp cutoff=1200 res=1.2 | env fenv a=0.001 d=0.4 s=0 r=0.3 -> filter.cutoff amount=-3 | distortion dist1 drive=0.5 tone=0.3 mix=0.7 | reverb room1 room=0.7 damp=0.5 mix=0.3 | env amp a=0.001 d=0.8 s=0 r=0.5 -> amp | param weight = f1.cutoffHz range=300..3000 curve=exp default=1200
+coin coin melody "C4"
+laser laser melody "C4"
+zap zap melody "C4"
+boom boom melody "C2"
+macro coin.level = sound.level range=-12..6 default=0
+macro zap.pitch = sound.cutoff range=0..1 default=0.5
+macro boom.weight = sound.cutoff range=0..1 default=0.5
+master target=game

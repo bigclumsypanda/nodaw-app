@@ -1,0 +1,74 @@
+name: Bug report
+description: Something does not work or sound as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened (or what you heard) instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a project…
+        2. Ask the assistant to…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: NoDAW version
+      description: Shown in About.
+      placeholder: 0.2.0 Beta
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sound and playback
+        - Songs, tracks and clips
+        - Mixing and effects
+        - The assistant and its tools
+        - MCP server
+        - Plugins (CLAP or VST3)
+        - Sound packs, sample libraries and AI models
+        - Projects, files and saving
+        - Export
+        - Settings and providers
+        - Installer or updates
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: AI provider and model
+      description: Without any keys.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin, sound pack or sample library involved
+      description: Name and version, if any.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots or a short recording
+      description: About → Error log helps. Remove anything private first.

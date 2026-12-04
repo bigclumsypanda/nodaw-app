@@ -1,0 +1,1 @@
+export const SHARE_ALIKE_LICENSE_PREFIX = "CC-BY-SA";

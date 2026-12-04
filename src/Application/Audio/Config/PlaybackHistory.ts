@@ -1,0 +1,1 @@
+export const PLAYBACK_HISTORY_LIMIT = 8;

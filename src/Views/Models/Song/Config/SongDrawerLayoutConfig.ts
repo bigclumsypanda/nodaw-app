@@ -1,0 +1,14 @@
+export const SONG_DRAWER_HEIGHT_SHARE = 0.38;
+
+export const SONG_DRAWER_MIN_HEIGHT = 200;
+export const SONG_DRAWER_MAX_HEIGHT = 760;
+
+export const SONG_DRAWER_COLLAPSED_HEIGHT = 41;
+
+export const SONG_DRAWER_RESIZE_STEP = 24;
+
+export const SONG_DRAWER_AUTO_COLLAPSE_MAX_WINDOW_HEIGHT = 640;
+
+export const SONG_BOARD_MIN_HEIGHT = 260;
+
+export const SONG_DRAWER_BOARD_GAP = 12;
