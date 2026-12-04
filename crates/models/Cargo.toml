@@ -1,6 +1,6 @@
 [package]
 name = "nodaw-models"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 description = "NoDAW model-pack runtimes: perceptual scores and music analysis (ONNX Runtime), lyrics (whisper.cpp) and text-to-SFX (libsa3)"

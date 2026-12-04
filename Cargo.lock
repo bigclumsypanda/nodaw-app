@@ -2365,7 +2365,7 @@ dependencies = [
 
 [[package]]
 name = "fx-sys"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cc",
 ]
@@ -4200,7 +4200,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "ar",
  "assert_no_alloc",
@@ -4278,7 +4278,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw-clap-fixtures"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "clack-extensions",
  "clack-plugin",
@@ -4287,7 +4287,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw-dsp"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "assert_no_alloc",
  "claxon",
@@ -4311,7 +4311,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw-dsp-wasm"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "nodaw-dsp",
  "serde_json",
@@ -4319,7 +4319,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw-models"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "claxon",
  "hound",
@@ -4340,7 +4340,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw-plugin-host"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "base64 0.23.1",
  "clack-extensions",
@@ -4365,7 +4365,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw-plugin-ipc"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "libc",
  "memmap2",
@@ -4377,7 +4377,7 @@ dependencies = [
 
 [[package]]
 name = "nodaw-vst3-fixtures"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "vst3",
 ]

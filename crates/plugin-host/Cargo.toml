@@ -1,6 +1,6 @@
 [package]
 name = "nodaw-plugin-host"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 description = "NoDAW plugin host helper: scans and runs one CLAP or VST3 plugin per process"

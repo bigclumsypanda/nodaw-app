@@ -1,6 +1,6 @@
 [package]
 name = "fx-sys"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 description = "Builds the curated native DSP libraries (Airwindows, CloudSeed, the Rings resonator; MIT) and their C shims"

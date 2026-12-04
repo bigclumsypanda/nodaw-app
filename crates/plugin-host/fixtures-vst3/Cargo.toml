@@ -1,6 +1,6 @@
 [package]
 name = "nodaw-vst3-fixtures"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 description = "Test VST3 plugins for the NoDAW plugin host: a tone instrument with its own controller and a gain effect"

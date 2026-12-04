@@ -1,6 +1,6 @@
 [package]
 name = "nodaw-plugin-ipc"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 description = "NoDAW plugin host protocol: control messages, the shared-memory block ring and the parent-side helper client (no plugin code)"

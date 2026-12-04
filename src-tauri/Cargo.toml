@@ -1,7 +1,7 @@
 [package]
 name = "nodaw"
 # Plain numeric version (Windows MSI rejects pre-release identifiers); keep in sync with package.json and tauri.conf.json.
-version = "0.2.0"
+version = "0.3.0"
 description = "NoDAW — local-first, AI-first music and sound-effects workstation"
 authors = ["Andrii Plaksin"]
 edition = "2021"

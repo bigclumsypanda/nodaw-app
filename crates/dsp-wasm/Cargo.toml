@@ -1,6 +1,6 @@
 [package]
 name = "nodaw-dsp-wasm"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 description = "wasm32 wrapper around the NoDAW engine core for the AudioWorklet and parity tests"

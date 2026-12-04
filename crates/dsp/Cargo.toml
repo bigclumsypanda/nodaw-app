@@ -1,6 +1,6 @@
 [package]
 name = "nodaw-dsp"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 publish = false
 description = "NoDAW audio engine core: RenderPlan in, audio out; native and wasm32"
