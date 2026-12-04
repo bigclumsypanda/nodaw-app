@@ -33,6 +33,7 @@ One tool set serves the in-app assistant (chat) and external clients through the
 - Agent batches keep what is valid: `write_tracks`, `edit_track`, `set_mix`, `add_controls` and library `set_sound` commit the items that apply as one Undo step and return the rest under `notApplied` with reasons (`KeepValidScoreBatch`, `NotAppliedReport`; clips the parser refuses or that could not play are left out by their line), macro synonyms such as `mix.space` resolve to known targets (`MacroTargetAliases.ts`), and parallel calls of one turn build on the agent's own revisions (`AgentRevisionChain`):
   - A user edit still makes a read stale, except the user's volume moves (`ScoreVolumeCommands`: faders stay live while the agent works, `ProjectScoreDocument.matches`/`settledRevision`).
 - `listen` reports the streaming loudness target as a contract only for a render that covers the song.
+- `listen {tracks}` renders those tracks and their layers alone (`ListenSolo` sets `solo` on a copy of the mixed plan, rehashed): the strip, metrics and findings describe the solo, a silent one says so by name, and mix findings (loudness target, tonal target, masking, vocal following) are left out.
 
 ## Revisions
 

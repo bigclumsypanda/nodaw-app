@@ -74,14 +74,22 @@ export class ListenFindings
       && (ListenFindings.number(loudness["samplePeak"]) ?? 0) <= 0
       && integrated === null;
 
+    const solo = input.solo ?? null;
+
     if (silent) {
       findings.push({
         id: "silent",
         class: "observation",
         location: range,
-        evidence: "range is silent — nothing to analyze",
+        evidence: solo === null ? "range is silent — nothing to analyze" : `${solo.join(", ")} ${solo.length === 1 ? "is" : "are"} silent in this range (solo render)`,
         confidence: 1,
       });
+    }
+
+    if (solo !== null) {
+      findings.push(...ListenObservations.build(input), ...ListenFindings.signal(input, range, silent));
+
+      return { findings, summary: ListenFindings.summarize(findings) };
     }
 
     if (target === "streaming" && integrated !== null && Math.abs(integrated - STREAMING_TARGET_LUFS) > LOUDNESS_TOLERANCE) {
@@ -131,13 +139,21 @@ export class ListenFindings
       backing: input.backing ?? null,
     }));
 
+    findings.push(...ListenFindings.signal(input, range, silent));
+
+    return { findings, summary: ListenFindings.summarize(findings) };
+  }
+
+  private static signal(input: ListenFindingsInput, range: ListenFinding["location"], silent: boolean): ListenFinding[]
+  {
+    const found: ListenFinding[] = [];
     const transients = input.metrics?.["transients"];
 
     if (Array.isArray(transients)) {
       const sharp = transients.filter((entry) => (ListenFindings.number(ListenFindings.record(entry)?.["strength"]) ?? 0) > 8);
 
       if (sharp.length > 0) {
-        findings.push({
+        found.push({
           id: "transients",
           class: "observation",
           location: range,
@@ -157,7 +173,7 @@ export class ListenFindings
       const low = ListenFindings.number(bands["lowDb"]);
 
       if (high !== null && mid !== null && low !== null) {
-        findings.push({
+        found.push({
           id: "bands",
           class: "observation",
           location: range,
@@ -167,7 +183,7 @@ export class ListenFindings
       }
     }
 
-    return { findings, summary: ListenFindings.summarize(findings) };
+    return found;
   }
 
   private static summarize(findings: readonly ListenFinding[]): string

@@ -43,7 +43,7 @@ function harmonyTracksOf(score: ReturnType<typeof compile>["score"]): ReadonlySe
 function build(
   text: string,
   metrics: Record<string, unknown> | null,
-  options: { dependencyIds?: readonly string[]; loopRequested?: boolean; residualMasking?: readonly AutoMixMasking[]; master?: AutoMasterReport; toFrame?: number } = {},
+  options: { dependencyIds?: readonly string[]; loopRequested?: boolean; residualMasking?: readonly AutoMixMasking[]; master?: AutoMasterReport; toFrame?: number; solo?: readonly string[] } = {},
 )
 {
   const compiled = compile(text);
@@ -58,6 +58,7 @@ function build(
     harmonyTracks: harmonyTracksOf(compiled.score),
     residualMasking: options.residualMasking ?? [],
     master: options.master ?? null,
+    solo: options.solo ?? null,
   });
 }
 
@@ -100,6 +101,14 @@ describe("ListenFindings", () => {
     const silent = build(playing(["lead"], ["pad"]), null, { residualMasking: [{ track: "lead", by: "pad", hz: 1_600, excessDb: 4.5 }] });
 
     expect(silent.findings.some((finding) => finding.id.startsWith("masking:"))).toBe(false);
+  });
+
+  it("leaves mix findings out of a solo and names the silent track", () => {
+    const masking = [{ track: "lead", by: "pad", hz: 1_600, excessDb: 4.5 }];
+    const solo = build(playing(["lead", "pad"]), { loudness: { nonFinite: 0, truePeakDb: -40, samplePeak: 0, integratedLufs: null } }, { residualMasking: masking, solo: ["lead"] });
+
+    expect(solo.findings.some((finding) => finding.id.startsWith("masking:"))).toBe(false);
+    expect(solo.findings.find((finding) => finding.id === "silent")?.evidence).toBe("lead is silent in this range (solo render)");
   });
 
   it("names the bands farthest from the tonal target and the automatic EQ", () => {

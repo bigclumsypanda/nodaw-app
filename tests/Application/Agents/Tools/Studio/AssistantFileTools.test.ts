@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { MusicToolSetDependencies } from "@/Application/Agents/Interfaces/MusicToolSetDependencies";
 import { AgentToolSetFactory } from "@/Application/Agents/Tools/AgentToolSetFactory";
@@ -150,6 +150,39 @@ describe("assistant file tools", () => {
     expect(errorOf(await call(dependencies, "export_songs", { folder: EXPORTS, songs: ["Missing"] }))).toContain("no song `Missing`");
     expect((await call(dependencies, "export_songs", {})).ok).toBe(true);
     expect(services.exports.at(-1)?.folder).toBe(EXPORTS);
+  });
+
+  it("hands a long export over as a job that a later call waits for", async () => {
+    vi.useFakeTimers();
+
+    try {
+      const files = project();
+      const services = new FakeAssistantFileServices();
+      const dependencies = { projectFiles: files, assistantFiles: services };
+      let release = (): void => undefined;
+
+      services.exportGate = new Promise((resolve) => {
+        release = resolve;
+      });
+
+      const pending = call(dependencies, "export_songs", { folder: EXPORTS, format: "wav" }, true);
+
+      await vi.advanceTimersByTimeAsync(40_000);
+
+      const started = await pending;
+      const job = started.ok ? (started.data as { readonly job: string }).job : "";
+
+      expect(started.ok && started.data).toMatchObject({ running: true, step: { phase: "mix", song: "First" } });
+
+      release();
+
+      const finished = await call(dependencies, "export_songs", { job }, true);
+
+      expect(finished.ok && finished.data).toMatchObject({ folder: EXPORTS, referenceLufs: -9 });
+      expect(errorOf(await call(dependencies, "export_songs", { job }, true))).toContain("no export job");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("adds a folder to the amp and cabinet library and scans it", async () => {

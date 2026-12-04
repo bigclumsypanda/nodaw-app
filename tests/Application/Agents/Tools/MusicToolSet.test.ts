@@ -755,11 +755,11 @@ describe("v1 music toolset", () => {
 
   it("clamps a long range and renders two periods for the seam metric", async () => {
     const service = seededService();
-    const requests: Array<{ fromFrame: number; toFrame: number; periodFrames?: number }> = [];
+    const requests: Array<{ fromFrame: number; toFrame: number; periodFrames?: number; plan: { hash: string; tracks: { id: string; solo: boolean }[] } }> = [];
     const png = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP4z8AARAwQCgAf7gP9i18U1AAAAABJRU5ErkJggg==";
 
     const port = {
-      listenAnalysis: (request: { fromFrame: number; toFrame: number; periodFrames?: number }) => {
+      listenAnalysis: (request: { fromFrame: number; toFrame: number; periodFrames?: number; plan: { hash: string; tracks: { id: string; solo: boolean }[] } }) => {
         requests.push(request);
 
         return Promise.resolve({
@@ -819,6 +819,16 @@ describe("v1 music toolset", () => {
 
     expect(last.periodFrames).toBeGreaterThan(0);
     expect(last.toFrame - last.fromFrame).toBe((last.periodFrames ?? 0) * 2);
+
+    const first = requests[0]!.plan.tracks[0]!.id;
+    const solo = await listen.handle({ section: "intro", tracks: [first] }, { contextKey: "test", isCurrent: () => true });
+    const soloed = requests[requests.length - 1]!;
+
+    expect(requests[0]!.plan.tracks.some((track) => track.solo)).toBe(false);
+    expect(soloed.plan.tracks.find((track) => track.id === first)?.solo).toBe(true);
+    expect(soloed.plan.hash).not.toBe(requests[0]!.plan.hash);
+    expect(solo.ok && solo.summary).toContain(`Solo of ${first}:`);
+    expect(solo.ok && solo.data).toMatchObject({ solo: [first] });
   });
 
   it("listens text-only when no analysis port is available", async () => {

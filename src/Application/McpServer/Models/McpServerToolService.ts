@@ -36,6 +36,11 @@ export class McpServerToolService
     }
 
     const controller = new AbortController();
+
+    if (request.kind === "listTools") {
+      return this.dispatch(request, null, controller.signal);
+    }
+
     // A call belongs to the project open when it arrived: waiting in the queue does not move it to another.
     const accepted = request.kind === "callTool" ? this.enabledTools() : null;
 

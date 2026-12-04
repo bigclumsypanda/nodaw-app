@@ -44,6 +44,7 @@ describe("McpServerToolService", () => {
     const waiting = service.handle({ kind: "callTool", requestId: "mcp-2", name: "listen", arguments: {} });
 
     await expect.poll(() => seen.started).toBe(true);
+    expect(await service.handle({ kind: "listTools", requestId: "mcp-list" })).toMatchObject({ status: "ok", value: [{ name: "listen" }] });
     service.cancelAllCalls();
 
     expect(await waiting).toMatchObject({ status: "ok", value: { isError: true } });

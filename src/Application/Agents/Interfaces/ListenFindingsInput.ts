@@ -25,4 +25,5 @@ export interface ListenFindingsInput
   readonly takes?: TakeClipSources | null;
   readonly mixTracks?: readonly AutoMixDecision[];
   readonly backing?: ReadonlyMap<string, BackingSection> | null;
+  readonly solo?: readonly string[] | null;
 }

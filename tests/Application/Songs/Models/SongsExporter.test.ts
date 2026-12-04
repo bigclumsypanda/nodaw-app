@@ -171,6 +171,12 @@ describe("SongsExporter", () => {
     await expect(running).rejects.toThrow("canceled");
     expect(analysis.requests).toEqual([]);
     expect(analysis.cancelledRuns).toHaveLength(1);
+
+    const caller = new AbortController();
+    const second = exporter.export({ songIds: [only], format: "wav", loudness: "match" }, (step) => step.phase === "mix" && caller.abort(), caller.signal);
+
+    await expect(second).rejects.toThrow("canceled");
+    expect(analysis.cancelledRuns).toHaveLength(2);
   });
 
   it("exports into the assistant's folder without a dialog, named by its pattern and never replacing unless told", async () => {

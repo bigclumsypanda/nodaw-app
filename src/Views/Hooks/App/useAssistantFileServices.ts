@@ -36,7 +36,7 @@ export function useAssistantFileServices(input: {
     enabled: async () => (await preferences.getAssistantFiles()).enabled,
     activity,
     content: new AssistantContentServices({ port: bridge, importer, installed: () => contentRef.current.packs, refresh: () => contentRef.current.refresh() }),
-    exportSongs: (options) => songsExporter.export(options, () => undefined),
+    exportSongs: (options, run) => songsExporter.export(options, run?.onStep ?? (() => undefined), run?.signal),
   }), [activity, bridge, importer, preferences, songsExporter]);
 
   useEffect(() =>

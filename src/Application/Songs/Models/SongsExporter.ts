@@ -38,8 +38,10 @@ export class SongsExporter
     this.tags = dependencies.tags;
   }
 
-  async export(options: SongsExportOptions, onStep: (step: SongsExportStep) => void): Promise<ExportSongsResult | null>
+  async export(options: SongsExportOptions, onStep: (step: SongsExportStep) => void, signal?: AbortSignal): Promise<ExportSongsResult | null>
   {
+    signal?.throwIfAborted();
+
     if (this.running !== null) {
       throw new Error("another songs export is running");
     }
@@ -55,11 +57,16 @@ export class SongsExporter
 
     this.running = running;
 
+    const cancel = (): void => void this.cancel();
+
+    signal?.addEventListener("abort", cancel, { once: true });
+
     try {
       const folder = options.folder ?? await this.analysis.pickExportFolder();
 
       return folder === null ? null : await this.run(songs, folder, running, options, onStep);
     } finally {
+      signal?.removeEventListener("abort", cancel);
       this.running = null;
     }
   }

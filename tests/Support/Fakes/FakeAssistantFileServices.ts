@@ -6,6 +6,7 @@ import type { ContentIndex } from "@/Application/Ports/Interfaces/ContentIndex";
 import type { ContentPackSummary, ContentVerifyResult, UserLibraryImport } from "@/Application/Ports/Interfaces/ContentPort";
 import type { ExportSongsResult } from "@/Application/Ports/Interfaces/ExportSongsResult";
 import type { SongsExportOptions } from "@/Application/Songs/Interfaces/SongsExportOptions";
+import type { SongsExportStep } from "@/Application/Songs/Types/SongsExportStep";
 
 import { contentPackFixture } from "./ContentPackFixture";
 
@@ -30,6 +31,7 @@ export class FakeAssistantFileServices implements AssistantFileServices
   readonly exports: Array<SongsExportOptions & { readonly folder: string }> = [];
   readonly activity = new AssistantActivityLog(null, () => "2026-10-15T00:00:00.000Z");
   readonly recorded: string[] = [];
+  exportGate: Promise<void> | null = null;
 
   readonly studio = {
     assistantLocations: (): Promise<AssistantLocations> => Promise.resolve(this.locations),
@@ -66,8 +68,14 @@ export class FakeAssistantFileServices implements AssistantFileServices
 
   enabled = (): Promise<boolean> => Promise.resolve(this.on);
 
-  exportSongs = (options: SongsExportOptions & { readonly folder: string }): Promise<ExportSongsResult | null> => {
+  exportSongs = async (
+    options: SongsExportOptions & { readonly folder: string },
+    run?: { readonly signal?: AbortSignal; readonly onStep?: (step: SongsExportStep) => void },
+  ): Promise<ExportSongsResult | null> => {
     this.exports.push(options);
+    run?.onStep?.({ phase: "mix", index: 0, total: options.songIds.length, song: "First" });
+    await this.exportGate;
+    run?.signal?.throwIfAborted();
 
     const files = options.songIds.map((_id, index) => ({
       number: index + 1,
@@ -78,7 +86,7 @@ export class FakeAssistantFileServices implements AssistantFileServices
       matchDb: 0,
     }));
 
-    return Promise.resolve({ folder: options.folder, files, referenceLufs: -9, warnings: [] });
+    return { folder: options.folder, files, referenceLufs: -9, warnings: [] };
   };
 
   private importLibrary(source: string): Promise<UserLibraryImport>

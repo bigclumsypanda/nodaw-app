@@ -10,6 +10,7 @@ import { ListenFindings } from "../../Models/ListenFindings";
 import { ListenHarmonyTracks } from "../../Models/ListenHarmonyTracks";
 import { ListenPerceptionStep } from "../../Models/ListenPerceptionStep";
 import { ListenRange } from "../../Models/ListenRange";
+import { ListenSolo } from "../../Models/ListenSolo";
 import { ListenStripBuilder } from "../../Models/ListenStripBuilder";
 import { ListenStripImage } from "../../Models/ListenStripImage";
 import { ListenWindow } from "../../Models/ListenWindow";
@@ -32,7 +33,7 @@ export class ListenTool
       fromMs: { type: "number", minimum: 0, description: "Start of a millisecond window (event windows for SFX), e.g. 0." },
       toMs: { type: "number", minimum: 0, description: "End of the millisecond window; defaults to fromMs + 1000." },
       sound: { type: "string", description: "Measure the first event window of a placed `sfx/<name>` sound instead of a musical range." },
-      tracks: { type: "array", items: { type: "string" }, description: "Solo these tracks in the strip (analysis still uses the full mix)." },
+      tracks: { type: "array", items: { type: "string" }, description: "Render these tracks alone (with their layers): strip, metrics and findings describe them; mix findings are left out." },
       loop: { type: "boolean", description: "With section: the section must loop (game music); it is rendered twice and the seam is checked." },
       view: { type: "string", enum: ["strip", "pianoroll", "spectrogram", "waveform"], description: "Panel layout; `strip` is the default combined view." },
       describe: {
@@ -150,6 +151,8 @@ export class ListenTool
           }
         }
 
+        const soloed = tracks === null ? null : ListenSolo.tracks(score, tracks);
+        const heard = soloed === null ? plan : ListenSolo.plan(plan, soloed);
         const view = (typeof input["view"] === "string" ? input["view"] : "strip") as ListenView;
         const describe = Array.isArray(input["describe"]) ? input["describe"].map(String) : null;
         const perceptionTexts = ListenPerceptionStep.texts(context, describe);
@@ -157,9 +160,9 @@ export class ListenTool
         const { toFrame, clamped, seamPeriod, analysisToFrame, note } = ListenWindow.of(range, section !== null && input["loop"] === true);
         let analysisNote = note;
 
-        const heard = await ListenAnalysisRunner.listen(context, analysisPort, {
+        const listened = await ListenAnalysisRunner.listen(context, analysisPort, {
           request: {
-            plan,
+            plan: heard,
             fromFrame: range.fromFrame,
             toFrame: analysisToFrame,
             preRollFrames: PRE_ROLL_FRAMES,
@@ -168,14 +171,14 @@ export class ListenTool
             spectrogramHeight: SPECTROGRAM_HEIGHT,
             ...(perceptionTexts === null ? {} : { describe: perceptionTexts }),
           },
-          planHash: plan.hash,
-          recompile: () => context.compiler.mixed(snapshot.score, handler.signal, stamp),
+          planHash: heard.hash,
+          recompile: () => ListenSolo.recompiled(() => context.compiler.mixed(snapshot.score, handler.signal, stamp), soloed),
           ...(handler.signal === undefined ? {} : { signal: handler.signal }),
         });
 
-        const analysis = heard.analysis;
+        const analysis = listened.analysis;
 
-        analysisNote = heard.note ?? analysisNote;
+        analysisNote = listened.note ?? analysisNote;
 
         const backing = await ListenBackingMeasure.measure({ score, performed, plan, framesAt, takes: context.compiler.takes, stems: context.compiler.stems, signal: handler.signal });
         const stop = stopped();
@@ -200,6 +203,7 @@ export class ListenTool
           takes: context.compiler.takes,
           mixTracks: compilation.automix.tracks,
           backing,
+          solo: tracks,
         });
 
         if (seamPeriod !== null) {
@@ -236,9 +240,9 @@ export class ListenTool
 
         const perception = ListenPerceptionStep.outcome(context, { describe, value: analysis?.perception, planHash: plan.hash, range: `${range.label}@${range.fromFrame}-${analysisToFrame}` });
 
-        const summary = `${findings.summary}${ListenEventWindowReport.summary(ListenEventWindowReport.read(analysis?.metrics ?? null))}${analysisNote === null ? "" : ` (${analysisNote})`}${
-          perception?.summary ?? ""
-        }`;
+        const summary = `${tracks === null ? "" : `Solo of ${tracks.join(", ")}: `}${findings.summary}${ListenEventWindowReport.summary(ListenEventWindowReport.read(analysis?.metrics ?? null))}${
+          analysisNote === null ? "" : ` (${analysisNote})`
+        }${perception?.summary ?? ""}`;
 
         return {
           ok: true,
@@ -246,6 +250,7 @@ export class ListenTool
           data: {
             revision: snapshot.revision,
             planHash: plan.hash,
+            ...(tracks === null ? {} : { solo: tracks }),
             method: analysis?.method ?? "analysis-v1",
             range: { fromFrame: range.fromFrame, toFrame: analysisToFrame, label: range.label, clamped, seamPeriodFrames: seamPeriod },
             eventWindow: ListenEventWindowReport.read(analysis?.metrics ?? null),

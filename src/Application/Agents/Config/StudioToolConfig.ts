@@ -10,6 +10,7 @@ export const CONTENT_TOOL_ACTIONS = ["list", "install", "update"] as const;
 
 export const EXPORT_SONG_FORMATS = ["mp3", "wav", "flac"] as const;
 export const EXPORT_SONG_LOUDNESS = ["match", "own"] as const;
+export const EXPORT_SONGS_WAIT_MS = 40_000;
 
 export const CONTENT_LIST_LIMIT = 60;
 
