@@ -139,6 +139,52 @@ pub fn open(controller: &ComPtr<IEditController>, title: &str) -> Result<Editor,
     }
 }
 
+#[cfg(windows)]
+pub fn warm_up(controller: &ComPtr<IEditController>, settle: std::time::Duration) {
+    unsafe {
+        let Some(view) = ComPtr::from_raw(controller.createView(c"editor".as_ptr())) else {
+            return;
+        };
+
+        if view.isPlatformTypeSupported(PLATFORM) != kResultTrue {
+            return;
+        }
+
+        let mut rect: ViewRect = std::mem::zeroed();
+        let size = if view.getSize(&mut rect) == kResultOk {
+            size_of(&rect)
+        } else {
+            DEFAULT_SIZE
+        };
+        let Ok(window) = HostWindow::create_hidden(size) else {
+            return;
+        };
+        let window = Rc::new(window);
+        let frame = ComWrapper::new(Frame {
+            window: window.clone(),
+            resizing: Cell::new(false),
+        });
+        let Some(frame_pointer) = frame.to_com_ptr::<IPlugFrame>() else {
+            return;
+        };
+
+        view.setFrame(frame_pointer.as_ptr());
+
+        if view.attached(window.hwnd(), PLATFORM) == kResultOk {
+            let until = std::time::Instant::now() + settle;
+
+            while std::time::Instant::now() < until {
+                crate::window::pump();
+                std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+
+            view.removed();
+        }
+
+        view.setFrame(std::ptr::null_mut());
+    }
+}
+
 pub fn close(editor: Editor) {
     // SAFETY: detach before the window and the frame go.
     unsafe {

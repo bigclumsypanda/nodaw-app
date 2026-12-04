@@ -102,12 +102,12 @@ pub fn close_editor(hub: &PluginHub, node: &str) -> Result<(), String> {
     request(&instance, Command::CloseGui).map(|_| ())
 }
 
-pub fn capture_live(hub: &PluginHub, node: &str) -> Result<LiveCapture, String> {
+pub fn capture_live(hub: &PluginHub, node: &str, closing: bool) -> Result<LiveCapture, String> {
     let instance = playing(hub, node)?;
     let edits = std::mem::take(&mut *instance.edits.lock().expect("edits"));
     let mut state = None;
 
-    if edits.state {
+    if edits.state || closing {
         if let Reply::State {
             state: Some(encoded),
         } = request(&instance, Command::GetState)?
@@ -117,9 +117,11 @@ pub fn capture_live(hub: &PluginHub, node: &str) -> Result<LiveCapture, String> 
                 .map_err(|error| error.to_string())?;
             let sha256 = states::hash(&bytes);
 
-            hub.states().register(&sha256, bytes)?;
-            adopt(&instance, &sha256);
-            state = Some((sha256, encoded));
+            if edits.state || adopted(&instance).as_deref() != Some(sha256.as_str()) {
+                hub.states().register(&sha256, bytes)?;
+                adopt(&instance, &sha256);
+                state = Some((sha256, encoded));
+            }
         }
     }
 
@@ -177,6 +179,16 @@ pub fn snapshot_live(hub: &PluginHub, node: &str) -> Result<LiveSnapshot, String
         state_sha256: state,
         params,
     })
+}
+
+fn adopted(instance: &Instance) -> Option<String> {
+    let identity = instance.identity.lock().expect("identity");
+
+    serde_json::from_str::<serde_json::Value>(&identity)
+        .ok()?
+        .get("state")?
+        .as_str()
+        .map(str::to_owned)
 }
 
 fn adopt(instance: &Instance, sha256: &str) {

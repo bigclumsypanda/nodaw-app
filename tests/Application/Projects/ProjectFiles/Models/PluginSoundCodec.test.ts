@@ -48,6 +48,14 @@ describe("plugin sounds in the project file", () => {
     expect(() => PluginSoundCodec.decode({ ...encoded, text: encoded.text.replace("[55,96]", "[96,55]") })).toThrow("invalid playable range");
   });
 
+  it("keeps a plugin sound's expression controller and refuses a 14-bit one above CC31", () => {
+    const encoded = PluginSoundCodec.encode({ ...WARM_TONE, expression: { cc: 2, fine: true } });
+
+    expect(PluginSoundCodec.decode(encoded)).toEqual({ ...WARM_TONE, expression: { cc: 2, fine: true } });
+    expect(PluginSoundCodec.encode(WARM_TONE).text).not.toContain("expression");
+    expect(() => PluginSoundCodec.decode({ ...encoded, text: encoded.text.replace('"cc":2', '"cc":40') })).toThrow("invalid expression controller");
+  });
+
   it("refuses malformed plugin sound files", () => {
     const valid = PluginSoundCodec.encode(WARM_TONE);
 

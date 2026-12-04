@@ -49,6 +49,13 @@ pub struct Vst3Plugin {
     name: String,
     vendor: String,
     reported_loading: bool,
+    warmed: bool,
+}
+
+const EDITOR_WARM_UP: std::time::Duration = std::time::Duration::from_millis(500);
+
+fn needs_editor_warm_up(name: &str, vendor: &str) -> bool {
+    vendor.to_lowercase().contains("audio modeling") || name.starts_with("SWAM ")
 }
 
 impl Vst3Plugin {
@@ -92,7 +99,20 @@ impl Vst3Plugin {
             name,
             vendor,
             reported_loading: false,
+            warmed: false,
         })
+    }
+
+    fn warm_up_editor(&mut self) {
+        if self.warmed || self.editor.is_some() || !needs_editor_warm_up(&self.name, &self.vendor) {
+            return;
+        }
+
+        self.warmed = true;
+
+        if let Some(controller) = self.instance.controller.as_ref() {
+            editor::warm_up(controller, EDITOR_WARM_UP);
+        }
     }
 
     fn notify(&self, notice: Notice) -> bool {
@@ -445,6 +465,7 @@ impl Hosted for Vst3Plugin {
 
         self.setup_processing()?;
         self.steps = self.instance.steps();
+        self.warm_up_editor();
 
         // SAFETY: a main-thread call after setup.
         if unsafe { self.instance.component.setActive(1) } != kResultOk {

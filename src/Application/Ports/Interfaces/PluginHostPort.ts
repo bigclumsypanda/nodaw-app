@@ -41,7 +41,7 @@ export interface PluginHostPort
   retryBlockedPlugin(path: string): Promise<void>;
   openPluginEditor(node: string, title: string): Promise<boolean>;
   closePluginEditor(node: string): Promise<void>;
-  capturePluginLive(node: string): Promise<LivePluginCapture>;
+  capturePluginLive(node: string, closing?: boolean): Promise<LivePluginCapture>;
   snapshotPluginLive(node: string): Promise<LivePluginSnapshot>;
   reloadPlugin(pluginId: string): Promise<void>;
   setPluginSettle(settings: Readonly<Record<string, PluginSettleSetting>>): Promise<void>;

@@ -1,4 +1,5 @@
 import { PluginParamTuning } from "@/Application/Plugins/Models/PluginParamTuning";
+import { PluginExpressionControlRules } from "@/Domain/Project/Models/PluginExpressionControlRules";
 
 import { MusicToolInput } from "./MusicToolInput";
 
@@ -24,11 +25,14 @@ export class SetSoundInput
       return problem;
     }
 
-    if (sound["preset"] === undefined && sound["patch"] === undefined && sound["amp"] === undefined && sound["cab"] === undefined && sound["params"] === undefined) {
-      return `${item} needs a preset, a patch, an amp, a cab or params`;
+    if (
+      sound["preset"] === undefined && sound["patch"] === undefined && sound["amp"] === undefined && sound["cab"] === undefined && sound["params"] === undefined && sound["expression"] === undefined
+    ) {
+      return `${item} needs a preset, a patch, an amp, a cab, params or expression`;
     }
 
     return SetSoundInput.params(sound["params"], `${item}.params`)
+      ?? SetSoundInput.expression(sound["expression"], `${item}.expression`)
       ?? SetSoundInput.patch(sound["patch"], `${item}.patch`)
       ?? MusicToolInput.macros(sound, `${item}.macros`);
   }
@@ -50,6 +54,24 @@ export class SetSoundInput
     return MusicToolInput.string(patch, "name", `${label}.name`, { required: true, max: 64 })
       ?? MusicToolInput.string(patch, "recipe", `${label}.recipe`, { required: true, max: 2_048 })
       ?? MusicToolInput.boolean(patch, "replace", `${label}.replace`);
+  }
+
+  private static expression(value: unknown, label: string): string | null
+  {
+    if (value === undefined) {
+      return null;
+    }
+
+    const record = MusicToolInput.record(value, label);
+
+    if (record !== null) {
+      return record;
+    }
+
+    const control = value as Record<string, unknown>;
+    const problem = PluginExpressionControlRules.problem({ cc: control["cc"], fine: control["fine"] ?? false });
+
+    return problem === null ? null : `${label}: ${problem}`;
   }
 
   private static params(value: unknown, label: string): string | null

@@ -68,4 +68,23 @@ describe("PluginEditorSessions", () => {
     expect(sessions.isOpen(target)).toBe(false);
     expect(files.get().pluginSounds[0]).toEqual({ ...WARM_TONE, params: { ...WARM_TONE.params, "1": 0.4 } });
   });
+
+  it("reads the state when an editor closes, keeping a change the plugin never reported", async () => {
+    const { files, host, sessions } = fixture();
+    const target = { track: "lead", target: "sound" as const };
+
+    await sessions.openEditor(target, "lead");
+    host.live = { stateSha256: null, stateBase64: null, params: [], infos: [], changed: [], stateChanged: false };
+    await sessions.closeEditor(target);
+
+    expect(host.calls).toContain("capture:track:lead:closing");
+    expect(files.get().pluginSounds[0]).toEqual(WARM_TONE);
+
+    await sessions.openEditor(target, "lead");
+    host.live = { stateSha256: NEW_STATE, stateBase64: btoa("remapped"), params: [], infos: [], changed: [], stateChanged: true };
+    sessions.handle({ kind: "editorClosed", node: "track:lead" });
+    await sessions.settle();
+
+    expect(files.get().pluginSounds[0]).toMatchObject({ stateSha256: NEW_STATE });
+  });
 });

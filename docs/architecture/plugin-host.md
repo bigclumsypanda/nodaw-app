@@ -676,7 +676,11 @@ same instance and window; a parameter-only capture leaves the baseline on the
 saved state, so an Undo that drops the overrides plays that state's values
 again. Undo of an override plays the previous value on
 the running plugin at the next processed block; Undo of a state restarts the
-plugin on the earlier state, which closes its window.
+plugin on the earlier state, which closes its window. Closing an editor always
+reads the plugin's state (`capture_live` with `closing`) and keeps it when it
+differs from the state the instance plays: some plugins change settings in
+their own window without marking the state dirty (SWAM's expression MIDI
+mapping), and offline renders start new instances from the saved state.
 
 **Generic parameter view** (Sound drawer → plugin card → Parameters;
 `PluginParameterEditor`): every automatable parameter, searchable, with its
@@ -685,6 +689,15 @@ value and display text; a slider change is a parameter override of the sound
 whole steps) that the running plugin plays without restarting. Overrides
 win over what a disposable instance reports, because some plugins (Surge XT)
 apply parameters only when they next process audio.
+
+**Expression controller** (Sound drawer → plugin card → Expression;
+`set_sound` `expression {cc, fine}`; `PluginExpressionEditor`): the MIDI
+controller a plugin instrument gets the score's expression curve on, kept on
+the project plugin sound (`expression`, absent = CC11 7-bit, one Undo step).
+`PerformanceControlMapper` moves CC11 to that controller; `fine` sends each
+point as a 14-bit pair, the coarse value on the CC and the fine one on CC+32
+right after it (CC 1–31), from the curve's unrounded value — breath-modelled
+instruments set to 14-bit expression (SWAM) ignore a lone coarse controller.
 
 **Track indicators:** a plugin badge on track headers, the plugin card's CPU
 and missed deadlines from the engine telemetry (`EngineTelemetry.plugins`), a
@@ -791,6 +804,12 @@ time, untested on Linux).
   `IPlugFrame` resizes it and is also the Linux `IRunLoop` — the plugin's file
   descriptors and timers are served from the control loop. Windows (HWND) and
   macOS (NSView) embedding are release checklist items.
+- **Editor warm-up.** Audio Modeling's SWAM instruments play silence until
+  their editor has been attached once and its messages pumped. On Windows the
+  helper attaches the editor to a hidden window for 0.5 s on the first
+  activation of such a plugin (`needs_editor_warm_up`, `editor::warm_up`), so
+  offline renders, freezes and live instances sound without a window ever
+  being opened. macOS and Linux do no warm-up yet.
 - **Stdout.** Plugins print freely (banners, logs). The helper keeps the real
   stdout on a private descriptor for the protocol and points descriptor 1 at
   stderr (`main::protocol_output`), for CLAP and VST3 alike.

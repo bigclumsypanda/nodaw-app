@@ -37,7 +37,7 @@ export class RenderPlanCompiler
     const sounds = input.sounds ?? new Map<string, string>();
     const kitted = DrumKitResolver.resolve({ score, performed: input.performed, content, sounds, warnings });
     const ranged = PlayableRangeResolver.resolve({ score, performed: kitted, content, sounds, pluginSounds: input.plugins?.sounds ?? [], warnings });
-    const performed = PerformanceControlMapper.resolve({ score, performed: ranged, content, sounds });
+    const performed = PerformanceControlMapper.resolve({ score, performed: ranged, content, sounds, pluginSounds: input.plugins?.sounds ?? [] });
     const tempo = TempoMapBuilder.build(score, performed);
     const intensity = input.intensity ?? DEFAULT_INTENSITY;
     const packRefs = new Map<string, DependencyRef>();

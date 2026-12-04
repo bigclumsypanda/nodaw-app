@@ -55,7 +55,7 @@ export class PluginHostAdapter
       pruneLibraryStates: (keep) => PluginHostAdapter.call<void>("plugins.library_prune", { request: { keep } }),
       pickSfzLibrary: (kind) => PluginHostAdapter.call<string | null>("plugins.library_pick_sfz", { request: { kind } }),
       addSfzLibrary: (source, origin) => PluginHostAdapter.call<SfizzLibrarySounds>("plugins.library_add_sfz", { request: { source, assistant: origin === "assistant" } }),
-      capturePluginLive: (node: string) => PluginHostAdapter.call<LivePluginCapture>("plugins.capture_live", { request: { node } }),
+      capturePluginLive: (node: string, closing?: boolean) => PluginHostAdapter.call<LivePluginCapture>("plugins.capture_live", { request: { node, closing: closing === true } }),
       snapshotPluginLive: (node: string) => PluginHostAdapter.call<LivePluginSnapshot>("plugins.snapshot_live", { request: { node } }),
 
       listenForPluginEvents: (listener: (event: PluginHostEvent) => void): Promise<() => void> =>

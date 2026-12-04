@@ -1,4 +1,5 @@
 import type { PluginArticulationMap } from "./PluginArticulationMap";
+import type { PluginExpressionControl } from "./PluginExpressionControl";
 
 export interface ProjectPluginPresetOrigin
 {
@@ -18,4 +19,5 @@ export interface ProjectPluginSound
   readonly description: string;
   readonly articulations: PluginArticulationMap | null;
   readonly playableRange?: readonly [number, number];
+  readonly expression?: PluginExpressionControl;
 }

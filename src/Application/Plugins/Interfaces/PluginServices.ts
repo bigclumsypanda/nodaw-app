@@ -4,6 +4,7 @@ import type { FreePluginInstaller } from "../Models/FreePluginInstaller";
 import type { PluginArticulationEditor } from "../Models/PluginArticulationEditor";
 import type { PluginCatalog } from "../Models/PluginCatalog";
 import type { PluginEditorSessions } from "../Models/PluginEditorSessions";
+import type { PluginExpressionEditor } from "../Models/PluginExpressionEditor";
 import type { PluginIndex } from "../Models/PluginIndex";
 import type { PluginLibraryCapture } from "../Models/PluginLibraryCapture";
 import type { PluginManager } from "../Models/PluginManager";
@@ -28,6 +29,7 @@ export interface PluginServices
   readonly telemetry: PluginTelemetryStore;
   readonly presets: PluginTrackAssigner;
   readonly naming: PluginSoundNamer;
+  readonly expression: PluginExpressionEditor;
   readonly library: PluginSoundLibrary;
   readonly articulations: PluginArticulationEditor;
   readonly capture: PluginLibraryCapture;

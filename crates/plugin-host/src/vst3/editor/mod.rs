@@ -24,6 +24,16 @@ pub struct Editor {
 #[cfg(any(target_os = "linux", target_os = "macos", windows))]
 pub use embedded::{close, open, service};
 
+#[cfg(windows)]
+pub use embedded::warm_up;
+
+#[cfg(not(windows))]
+pub fn warm_up(
+    _controller: &ComPtr<vst3::Steinberg::Vst::IEditController>,
+    _settle: std::time::Duration,
+) {
+}
+
 #[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
 pub fn open(
     _controller: &ComPtr<vst3::Steinberg::Vst::IEditController>,

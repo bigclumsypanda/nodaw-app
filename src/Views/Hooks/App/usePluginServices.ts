@@ -7,6 +7,7 @@ import { FreePluginInstaller } from "@/Application/Plugins/Models/FreePluginInst
 import { PluginArticulationEditor } from "@/Application/Plugins/Models/PluginArticulationEditor";
 import { PluginCatalog } from "@/Application/Plugins/Models/PluginCatalog";
 import { PluginEditorSessions } from "@/Application/Plugins/Models/PluginEditorSessions";
+import { PluginExpressionEditor } from "@/Application/Plugins/Models/PluginExpressionEditor";
 import { PluginIndex } from "@/Application/Plugins/Models/PluginIndex";
 import { PluginLibraryCapture } from "@/Application/Plugins/Models/PluginLibraryCapture";
 import { PluginManager } from "@/Application/Plugins/Models/PluginManager";
@@ -53,6 +54,7 @@ export function usePluginServices(bridge: NativeBridge, storage: {
       telemetry: new PluginTelemetryStore(),
       presets: new PluginTrackAssigner({ index, catalog, host: bridge, library }, files),
       naming: new PluginSoundNamer(files),
+      expression: new PluginExpressionEditor(files),
       library,
       articulations,
       capture: new PluginLibraryCapture({ host: bridge, articulations, library }),

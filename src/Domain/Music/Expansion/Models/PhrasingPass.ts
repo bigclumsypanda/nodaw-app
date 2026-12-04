@@ -81,7 +81,15 @@ export class PhrasingPass
   {
     const source = ExpandHelpers.makeSource(input.track, input.section, input.occurrence, input.variant, input.clip.line, 0);
 
-    return points.map((point, index) => ({ kind: "cc", id: `e${idStart + index}`, controller: point.controller, value: point.value, onsetTick: Math.max(input.startTick, point.tick), source }));
+    return points.map((point, index) => ({
+      kind: "cc",
+      id: `e${idStart + index}`,
+      controller: point.controller,
+      value: point.value,
+      ...(point.exact === undefined ? {} : { exact: point.exact }),
+      onsetTick: Math.max(input.startTick, point.tick),
+      source,
+    }));
   }
 
   private static settings(input: ClipExpandInput, output: ClipExpandOutput, diagnostics: ScoreDiagnostic[]): PhrasingSettings

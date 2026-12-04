@@ -31,6 +31,7 @@ export type ControlEvent = {
   readonly id: string;
   readonly controller: number;
   readonly value: number;
+  readonly exact?: number;
   readonly onsetTick: number;
   readonly source: EventSource;
 };

@@ -206,6 +206,24 @@ describe("plugin presets in the music tools", () => {
     expect(files.get().pluginSounds).toHaveLength(1);
   });
 
+  it("set_sound sets the expression controller of the plugin sound a track plays, one Undo step", async () => {
+    const { files, call } = fixture();
+
+    await call("set_sound", { revision: files.scores.revision, sounds: [{ track: "lead", preset: "plugin/test-tone/quiet", expression: { cc: 2 } }] });
+
+    expect(files.get().pluginSounds[0]?.expression).toEqual({ cc: 2, fine: false });
+
+    const fine = await call("set_sound", { revision: files.scores.revision, sounds: [{ track: "lead", expression: { cc: 11, fine: true } }] });
+
+    expect(fine.ok).toBe(true);
+    expect(files.get().pluginSounds[0]?.expression).toEqual({ cc: 11, fine: true });
+
+    files.undo();
+    expect(files.get().pluginSounds[0]?.expression).toEqual({ cc: 2, fine: false });
+
+    expect((await call("set_sound", { revision: files.scores.revision, sounds: [{ track: "lead", expression: { cc: 40, fine: true } }] })).ok).toBe(false);
+  });
+
   it("set_sound declares the plugin of a project sound another song captured", async () => {
     const { files, call } = fixture();
 

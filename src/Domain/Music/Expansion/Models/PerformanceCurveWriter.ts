@@ -30,12 +30,13 @@ export class PerformanceCurveWriter
         const onset = swells[swell];
         const progress = onset === undefined || onset > tick ? 1 : Math.min(1, (tick - onset) / Math.max(1, swellTicks));
         const arc = EXPRESSION_RANGE.low + (EXPRESSION_RANGE.high - EXPRESSION_RANGE.low) * PhraseArc.at(settings.shape, (tick - start) / Math.max(1, end - start));
-        const value = Math.round(arc * (SWELL.from + (1 - SWELL.from) * progress));
+        const exact = arc * (SWELL.from + (1 - SWELL.from) * progress);
+        const value = Math.round(exact);
 
         const due = points.length === 0 || tick - (points.at(-1)?.tick ?? 0) >= step;
 
         if (value !== last && (tick === onset || tick === start || (due && Math.abs(value - last) >= CONTROL_MIN_CHANGE))) {
-          points.push({ tick, controller: 11, value });
+          points.push({ tick, controller: 11, value, exact });
           last = value;
         }
       }

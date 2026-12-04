@@ -5,6 +5,7 @@ import { ScoreParser } from "@/Domain/Music/Score/Models/ScoreParser";
 import type { ScoreCommand } from "@/Domain/Transactions/Types/ScoreCommand";
 
 import { MACRO_NAME_SCHEMA, MACRO_TARGET_SCHEMA } from "../../Config/MacroTargetSchema";
+import { PLUGIN_EXPRESSION_SCHEMA } from "../../Config/ToolSchemaFragments";
 import type { NoDawBoundTool } from "../../Interfaces/NoDawBoundTool";
 import { AgentSoundEffects } from "../../Models/AgentSoundEffects";
 import { GearToolCommands } from "../../Models/GearToolCommands";
@@ -12,6 +13,7 @@ import { MacroCommands } from "../../Models/MacroCommands";
 import type { MusicToolContext } from "../../Models/MusicToolContext";
 import { NewTrackRoles } from "../../Models/NewTrackRoles";
 import { PluginSoundGuidance } from "../../Models/PluginSoundGuidance";
+import { SetSoundExpressions } from "../../Models/SetSoundExpressions";
 import { AgentToolValidation } from "../AgentToolValidation";
 import { MusicToolInput } from "./MusicToolInput";
 import { SetSoundInput } from "./SetSoundInput";
@@ -21,7 +23,7 @@ export class SetSoundTool
   static readonly definition = AgentToolValidation.defineMutationTool({
     name: "set_sound",
     description:
-      "Assign a sound to a track (with `role`, a new track): a library preset from find_sounds (including built-in `sfx/<id>` and installed plugin presets `plugin/<plugin>/<preset>`, which get audible macros automatically, and the user's library sounds `plugin-library/<id>`, copied with their controls and articulations; an effect preset becomes the track's chain: it replaces the instrument chain such as an amp, keeps the instrument and plays after it), a project sound stored by write_sfx (`sfx/<name>`), or a custom patch recipe (`patch` with a recipe text; a recipe starting with `dx` is a six-operator FM voice: `dx algorithm=5 feedback=6 | op1 coarse=1 level=99 rates=96,25,25,67 levels=99,75,0,0 | op2 …`). `amp`/`cab` put the user's own amp capture or cabinet IR (an id from find_sounds source=amp|cab) in place of the chain's amp or cabinet, on any track. `params` set a plugin instrument's own parameters, with its preset or alone for the plugin sound the track plays: by id or exact name (find_sounds details lists them), a number in the plugin's range or its own words like \"800 Hz\"; the result says what the plugin read back. Echo the revision from get_song.",
+      "Assign a sound to a track (with `role`, a new track): a library preset from find_sounds (including built-in `sfx/<id>` and installed plugin presets `plugin/<plugin>/<preset>`, which get audible macros automatically, and the user's library sounds `plugin-library/<id>`, copied with their controls and articulations; an effect preset becomes the track's chain: it replaces the instrument chain such as an amp, keeps the instrument and plays after it), a project sound stored by write_sfx (`sfx/<name>`), or a custom patch recipe (`patch` with a recipe text; a recipe starting with `dx` is a six-operator FM voice: `dx algorithm=5 feedback=6 | op1 coarse=1 level=99 rates=96,25,25,67 levels=99,75,0,0 | op2 …`). `amp`/`cab` put the user's own amp capture or cabinet IR (an id from find_sounds source=amp|cab) in place of the chain's amp or cabinet, on any track. `params` set a plugin instrument's own parameters, with its preset or alone for the plugin sound the track plays: by id or exact name (find_sounds details lists them), a number in the plugin's range or its own words like \"800 Hz\"; the result says what the plugin read back. `expression` {cc, fine} picks the MIDI controller a plugin instrument gets the score's expression curve on (default CC11; 2 for breath-controlled ones such as SWAM; fine: true sends 14-bit pairs on CC and CC+32 for a plugin set to 14-bit expression). Echo the revision from get_song.",
     inputSchema: AgentToolValidation.objectSchema({
       revision: { type: "string", description: "Optional: the score revision you read (get_song); a write against an older one is refused. Omitted: the current score." },
       sounds: {
@@ -47,6 +49,7 @@ export class SetSoundTool
               },
             },
             params: { type: "object", description: "A plugin instrument's parameters by id or name: numbers, or the plugin's own words (\"800 Hz\")." },
+            expression: PLUGIN_EXPRESSION_SCHEMA,
             macros: {
               type: "array",
               description: "User-facing controls; declare them by default.",
@@ -216,13 +219,21 @@ export class SetSoundTool
         const summary = replaced.length === 0 ? "set_sound" : `set_sound; replaced patch ${replaced.join("; ")}`;
 
         const batch = plugins.batch;
+        const expression = SetSoundExpressions.plan(entries, { score, project, batch });
 
-        if (commands.length === 0 && batch === null && skipped.length > 0) {
+        skipped.push(...expression.rejected);
+
+        if (commands.length === 0 && batch === null && expression.expressions.length === 0 && skipped.length > 0) {
           return { ok: false, error: `${[...skipped, ...gear.rejected].join("; ")}. Nothing was applied.` };
         }
 
+        const expressionEdit = SetSoundExpressions.edit(expression.expressions);
+        const expressionDetails = SetSoundExpressions.details(expression.expressions);
+
         if (batch === null) {
-          return context.apply(String(input["revision"]), commands, summary, { keepValid: true, rejected: [...skipped, ...gear.rejected] });
+          const edit = expression.expressions.length === 0 ? {} : { projectEdit: expressionEdit, details: expressionDetails };
+
+          return context.apply(String(input["revision"]), commands, summary, { keepValid: true, rejected: [...skipped, ...gear.rejected], ...edit });
         }
 
         if (context.plugins?.isCurrent(batch) !== true) {
@@ -230,9 +241,10 @@ export class SetSoundTool
         }
 
         return context.apply(String(input["revision"]), commands, summary, {
-          projectEdit: batch.projectEdit,
+          projectEdit: (current) => expressionEdit(batch.projectEdit(current)),
           rejected: [...skipped, ...gear.rejected],
           details: {
+            ...expressionDetails,
             pluginSounds: batch.assigned,
             ...(batch.tuned.length === 0 ? {} : { pluginParams: batch.tuned }),
             guidance: PluginSoundGuidance.of(batch.assigned),

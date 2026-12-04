@@ -117,6 +117,22 @@ pub fn pump() {
 
 impl HostWindow {
     pub fn create(title: &str, size: WindowSize, resizable: bool) -> Result<Self, String> {
+        let window = Self::make(title, size, resizable)?;
+
+        // SAFETY: the window just made.
+        unsafe {
+            ShowWindow(window.window, SW_SHOW);
+            SetForegroundWindow(window.window);
+        }
+
+        Ok(window)
+    }
+
+    pub fn create_hidden(size: WindowSize) -> Result<Self, String> {
+        Self::make("", size, false)
+    }
+
+    fn make(title: &str, size: WindowSize, resizable: bool) -> Result<Self, String> {
         let class = class().ok_or_else(|| fail("the window class did not register"))?;
         let style = if resizable {
             WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN
@@ -145,12 +161,6 @@ impl HostWindow {
 
         if window.is_null() {
             return Err(fail("the window could not be created"));
-        }
-
-        // SAFETY: the window just made.
-        unsafe {
-            ShowWindow(window, SW_SHOW);
-            SetForegroundWindow(window);
         }
 
         Ok(Self {

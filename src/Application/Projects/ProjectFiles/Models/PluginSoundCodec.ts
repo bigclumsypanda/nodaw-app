@@ -3,6 +3,7 @@ import { PLUGIN_ID_PATTERN, SCORE_PLUGIN_SLUG_PATTERN, SCORE_PLUGIN_SOUND_PATTER
 import { PluginArticulationMapCodec } from "@/Domain/Plugins/Models/PluginArticulationMapCodec";
 import { PROJECT_LIMITS } from "@/Domain/Project/Config/ProjectLimits";
 import { PlayableKeyRange } from "@/Domain/Project/Models/PlayableKeyRange";
+import { PluginExpressionControlRules } from "@/Domain/Project/Models/PluginExpressionControlRules";
 import type { ProjectPluginPresetOrigin, ProjectPluginSound } from "@/Domain/Project/Types/ProjectPluginSound";
 
 import type { ProjectTextAssetRequest } from "../Types/ProjectAssetsRequest";
@@ -12,7 +13,7 @@ import { ProjectFieldReader } from "./ProjectFieldReader";
 // The file is untrusted: every field is bounded and unknown fields are refused.
 export class PluginSoundCodec
 {
-  private static readonly FIELDS = ["pluginId", "pluginVersion", "origin", "params", "stateSha256", "description", "articulations", "playableRange"] as const;
+  private static readonly FIELDS = ["pluginId", "pluginVersion", "origin", "params", "stateSha256", "description", "articulations", "playableRange", "expression"] as const;
   private static readonly SHA256 = /^[0-9a-f]{64}$/u;
   private static readonly ENTRY = /^([a-z][a-z0-9-]{0,31})\/([a-z0-9][a-z0-9-]{0,63})\.json$/u;
 
@@ -29,6 +30,7 @@ export class PluginSoundCodec
         description: sound.description,
         ...(sound.articulations === null ? {} : { articulations: sound.articulations }),
         ...(sound.playableRange === undefined ? {} : { playableRange: sound.playableRange }),
+        ...(sound.expression === undefined ? {} : { expression: sound.expression }),
       }),
     };
   }
@@ -62,6 +64,12 @@ export class PluginSoundCodec
       throw new DocumentStoreError("schema_error", `plugin sound '${entry.name}' has an invalid playable range`);
     }
 
+    const expression = fields["expression"] === undefined ? undefined : PluginExpressionControlRules.read(fields["expression"]);
+
+    if (expression === null) {
+      throw new DocumentStoreError("schema_error", `plugin sound '${entry.name}' has an invalid expression controller`);
+    }
+
     return {
       slug: match[1]!,
       name: match[2]!,
@@ -73,6 +81,7 @@ export class PluginSoundCodec
       description: fields["description"] === undefined ? "" : PluginSoundCodec.description(fields["description"]),
       articulations: PluginSoundCodec.articulations(entry.name, fields["articulations"]),
       ...(range === undefined ? {} : { playableRange: range }),
+      ...(expression === undefined ? {} : { expression }),
     };
   }
 

@@ -432,6 +432,8 @@ pub struct EditorRequest {
     pub node: String,
     #[serde(default)]
     pub title: String,
+    #[serde(default)]
+    pub closing: bool,
 }
 
 fn checked_node(node: &str) -> Result<&str, CommandError> {
@@ -467,10 +469,12 @@ pub async fn plugins_close_editor(request: EditorRequest) -> Result<(), CommandE
 #[tauri::command(rename = "plugins.capture_live")]
 pub async fn plugins_capture_live(request: EditorRequest) -> Result<LiveCapture, CommandError> {
     checked_node(&request.node)?;
-    tauri::async_runtime::spawn_blocking(move || capture_live(&hub(), &request.node))
-        .await
-        .map_err(|error| CommandError::service(format!("plugin capture worker failed: {error}")))?
-        .map_err(CommandError::service)
+    tauri::async_runtime::spawn_blocking(move || {
+        capture_live(&hub(), &request.node, request.closing)
+    })
+    .await
+    .map_err(|error| CommandError::service(format!("plugin capture worker failed: {error}")))?
+    .map_err(CommandError::service)
 }
 
 #[tauri::command(rename = "plugins.snapshot_live")]

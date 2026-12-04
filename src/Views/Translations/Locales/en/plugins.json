@@ -213,6 +213,15 @@
     "locate": "Find plugin…",
     "replace": "Replace sound"
   },
+  "expression": {
+    "trigger": "Expression: CC{{cc}}",
+    "triggerFine": "Expression: CC{{cc}}+{{lsb}} (14-bit)",
+    "cc": "Expression controller (CC)",
+    "ccHint": "The MIDI controller this plugin gets the score's expression curve on: 11 for most instruments, 2 for breath-controlled ones such as SWAM.",
+    "fine": "14-bit (fine part on CC+32)",
+    "fineHint": "Sends each value as a coarse and a fine controller, for plugins set to 14-bit expression. Needs a CC from 1 to 31.",
+    "save": "Save"
+  },
   "naming": {
     "trigger": "Name and describe…",
     "edit": "Edit name and description…",

@@ -2173,7 +2173,7 @@ fn an_editor_capture_keeps_the_running_instance() {
         .get(&snapshot.state_sha256.expect("a state"))
         .is_some());
 
-    let clean = capture_live(&plugins.hub, "track:plugin").expect("clean capture");
+    let clean = capture_live(&plugins.hub, "track:plugin", false).expect("clean capture");
 
     assert!(clean.state_sha256.is_none() && clean.changed.contains(&PARAM_ID));
     assert_eq!(plugins.hub.instances()[0].desired(&[]), original);
@@ -2205,7 +2205,7 @@ fn an_editor_capture_keeps_the_running_instance() {
         edits
     }));
 
-    let captured = capture_live(&plugins.hub, "track:plugin").expect("capture");
+    let captured = capture_live(&plugins.hub, "track:plugin", false).expect("capture");
     let sha = captured.state_sha256.clone().expect("a new state");
 
     assert!(
@@ -2218,6 +2218,10 @@ fn an_editor_capture_keeps_the_running_instance() {
         .iter()
         .any(|param| param.id == PARAM_ID && param.value == 0.75));
     assert!(plugins.hub.states().get(&sha).is_some());
+    assert!(capture_live(&plugins.hub, "track:plugin", true)
+        .expect("closing capture")
+        .state_sha256
+        .is_none());
     assert!(EVENTS
         .lock()
         .expect("events")

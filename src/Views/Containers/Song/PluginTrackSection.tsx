@@ -14,6 +14,7 @@ import { DrawerCard } from "./DrawerCard";
 import { DrawerGroup } from "./DrawerGroup";
 import { PluginArticulationDialog } from "./PluginArticulationDialog";
 import { PluginCapturePanel } from "./PluginCapturePanel";
+import { PluginExpressionPopover } from "./PluginExpressionPopover";
 import { PluginLibrarySavePopover } from "./PluginLibrarySavePopover";
 import { PluginLiveControls } from "./PluginLiveControls";
 import { PluginSoundNamePopover } from "./PluginSoundNamePopover";
@@ -73,6 +74,7 @@ export function PluginTrackSection({ track, sound, pluginId, project, song, acti
           <div className="grid grid-cols-2 gap-2 [&>button]:w-full">
             <PluginSoundNamePopover naming={plugins.services.naming} reference={sound} sound={saved} target={target} track={track} />
             {target === "sound" && <PluginArticulationDialog editor={plugins.services.articulations} pluginName={name} sound={saved} track={track} />}
+            {target === "sound" && <PluginExpressionPopover editor={plugins.services.expression} reference={sound} />}
           </div>
         </DrawerGroup>
       )}

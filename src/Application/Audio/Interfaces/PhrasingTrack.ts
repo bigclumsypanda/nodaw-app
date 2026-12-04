@@ -4,4 +4,5 @@ export interface PhrasingTrack
   readonly decays: boolean;
   readonly dynamics: number | null;
   readonly vibrato: number | null;
+  readonly fine?: boolean;
 }

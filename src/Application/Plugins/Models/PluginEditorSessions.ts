@@ -71,7 +71,7 @@ export class PluginEditorSessions
   {
     const node = PluginEditorSessions.node(target);
 
-    await this.flush(node);
+    await this.flush(node, this.open.has(node));
     await this.host.closePluginEditor(node);
     this.closed(node);
   }
@@ -83,7 +83,7 @@ export class PluginEditorSessions
     }
 
     if (event.kind === "editorClosed") {
-      void this.flush(event.node).finally(() => this.closed(event.node));
+      void this.flush(event.node, this.open.has(event.node)).finally(() => this.closed(event.node));
     }
   }
 
@@ -99,29 +99,29 @@ export class PluginEditorSessions
     this.pending.set(node, setTimeout(() => void this.flush(node), this.quietMs));
   }
 
-  private flush(node: string): Promise<void>
+  private flush(node: string, closing = false): Promise<void>
   {
     const timer = this.pending.get(node);
 
-    if (timer === undefined) {
+    if (timer === undefined && !closing) {
       return this.captures;
     }
 
     clearTimeout(timer);
     this.pending.delete(node);
-    this.captures = this.captures.then(() => this.capture(node)).catch((error: unknown) => console.warn(`[nodaw] could not capture the plugin editor of ${node}`, error));
+    this.captures = this.captures.then(() => this.capture(node, closing)).catch((error: unknown) => console.warn(`[nodaw] could not capture the plugin editor of ${node}`, error));
 
     return this.captures;
   }
 
-  private async capture(node: string): Promise<void>
+  private async capture(node: string, closing: boolean): Promise<void>
   {
     if (this.projectFiles.current() === null) {
       return;
     }
 
     const stamp = ProjectStampGuard.stamp(this.projectFiles);
-    const captured = await this.host.capturePluginLive(node);
+    const captured = await this.host.capturePluginLive(node, closing);
 
     if (!ProjectStampGuard.isCurrent(this.projectFiles, stamp)) {
       return;

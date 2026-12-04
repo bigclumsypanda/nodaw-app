@@ -96,9 +96,9 @@ export class FakePluginHost implements PluginHostPort
     return Promise.resolve();
   }
 
-  capturePluginLive(node: string): Promise<LivePluginCapture>
+  capturePluginLive(node: string, closing = false): Promise<LivePluginCapture>
   {
-    this.calls.push(`capture:${node}`);
+    this.calls.push(closing ? `capture:${node}:closing` : `capture:${node}`);
 
     return this.live === null ? Promise.reject(new Error("no capture")) : Promise.resolve(this.live);
   }

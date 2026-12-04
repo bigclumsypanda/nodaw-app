@@ -13,6 +13,7 @@ import { FreePluginInstaller } from "@/Application/Plugins/Models/FreePluginInst
 import { PluginArticulationEditor } from "@/Application/Plugins/Models/PluginArticulationEditor";
 import { PluginCatalog } from "@/Application/Plugins/Models/PluginCatalog";
 import { PluginEditorSessions } from "@/Application/Plugins/Models/PluginEditorSessions";
+import { PluginExpressionEditor } from "@/Application/Plugins/Models/PluginExpressionEditor";
 import { PluginIndex } from "@/Application/Plugins/Models/PluginIndex";
 import { PluginIndexBuilder } from "@/Application/Plugins/Models/PluginIndexBuilder";
 import { PluginLibraryCapture } from "@/Application/Plugins/Models/PluginLibraryCapture";
@@ -480,6 +481,7 @@ describe("SoundDrawer", () => {
       summaries: new PluginSoundSummaries(new PluginParameterEditor(new PluginSoundInspector(index, host), service)),
       presets: new PluginTrackAssigner({ index, catalog, host, library }, service),
       naming: new PluginSoundNamer(service),
+      expression: new PluginExpressionEditor(service),
       articulations: new PluginArticulationEditor({ host, catalog, library }, service),
       capture: new PluginLibraryCapture({ host, articulations: new PluginArticulationEditor({ host, catalog, library }, service), library }),
       measuring: new PresetFingerprinter(index, host, null),
@@ -552,5 +554,17 @@ describe("SoundDrawer", () => {
 
     service.undo();
     expect(service.activeSong().score).toBe(scoreBefore);
+
+    fireEvent.click(screen.getByTestId("plugin-expression"));
+    fireEvent.change(screen.getByTestId("plugin-expression-cc"), { target: { value: "40" } });
+    fireEvent.click(screen.getByTestId("plugin-expression-fine"));
+    fireEvent.click(screen.getByTestId("plugin-expression-save"));
+    expect(screen.getByTestId("plugin-expression-error")).toHaveTextContent("1 to 31");
+
+    fireEvent.change(screen.getByTestId("plugin-expression-cc"), { target: { value: "2" } });
+    fireEvent.click(screen.getByTestId("plugin-expression-save"));
+
+    await waitFor(() => expect(screen.getByTestId("plugin-expression")).toHaveTextContent("CC2+34 (14-bit)"));
+    expect(service.get().pluginSounds.find((sound) => sound.name === "warm")?.expression).toEqual({ cc: 2, fine: true });
   });
 });
